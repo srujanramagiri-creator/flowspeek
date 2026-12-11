@@ -314,6 +314,37 @@ dialog .go2:disabled{opacity:.6}
 .sg .fw:disabled{background:#e6dcfb;color:#6f678f}
 .sg .more{position:absolute;right:4px;top:10px}
 #mnb button{padding:11px;text-align:center;font-weight:600}
+
+/* ---------- calls ---------- */
+.hd .rt{flex:1;min-width:0}
+.calls{display:flex;gap:2px;flex:none}.calls.off .ic{opacity:.45}
+.calls .ic{color:var(--ac)}
+.calls svg,#call svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+#call{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#fff;overflow:hidden;
+ background:radial-gradient(70% 45% at 50% 18%,#6a5cf0aa 0%,transparent 70%),linear-gradient(180deg,#2b2257 0%,#1d0f55 60%,#150a3d 100%)}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;background:#000}
+#call[data-rvis="1"] #rv{opacity:1}
+.cinfo{position:relative;z-index:2;margin-top:max(12vh,calc(40px + env(safe-area-inset-top)));display:grid;justify-items:center;gap:10px;text-align:center;padding:0 20px;transition:opacity .3s}
+.cinfo b{font:800 26px var(--d);letter-spacing:-.01em}.cinfo small{font-size:15px;color:#e1d9ffcc;font-variant-numeric:tabular-nums}
+#cav{width:132px;height:132px;font-size:44px;border:4px solid #ffffff33;background-clip:padding-box;box-shadow:0 0 0 0 #c9bcf766}
+#call[data-state="ring"] #cav{animation:cring 1.8s ease-out infinite}
+@keyframes cring{to{box-shadow:0 0 0 38px #c9bcf700}}
+#call[data-rvis="1"] .cinfo{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;margin:0;gap:2px;text-shadow:0 1px 8px #000a}
+#call[data-rvis="1"] #cav{display:none}#call[data-rvis="1"] .cinfo b{font-size:19px}
+#lv{position:absolute;z-index:3;right:14px;top:calc(70px + env(safe-area-inset-top));width:104px;aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#000;border:2px solid #ffffff55;box-shadow:0 8px 24px #0006;display:none}
+#call[data-video="1"][data-lvis="1"] #lv{display:block}#lv.mir{transform:scaleX(-1)}
+.cbar{position:relative;z-index:4;display:flex;gap:16px;justify-content:center;align-items:center;padding:0 16px calc(34px + env(safe-area-inset-bottom));width:100%}
+.cbar button{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#ffffff26;backdrop-filter:blur(10px);color:#fff;transition:transform .15s,background .2s}
+.cbar button:active{transform:scale(.92)}
+.cbar button[aria-pressed="true"]{background:#fff;color:#1d0f55}
+.cbar .end{background:#e5484d;width:66px;height:66px}.cbar .end svg{transform:rotate(135deg)}
+.cbar .acc{background:#22b573;width:66px;height:66px}
+.cbar .sl{opacity:0}.cbar [aria-pressed="true"] .sl{opacity:1}
+#call:not([data-video="1"]) #ccam,#call:not([data-video="1"]) #cflip{display:none}
+#call[data-dir="out"] #cacc,#call[data-state="connecting"] #cacc,#call[data-state="live"] #cacc{display:none}
+#call[data-dir="in"][data-state="ring"] :is(#cmic,#ccam,#cflip){display:none}
+@media (pointer:fine){#cflip{display:none!important}}
+#toast{z-index:2000}
 </style>
 </head>
 <body>
@@ -391,7 +422,7 @@ dialog .go2:disabled{opacity:.6}
  <section id="chat">
   <div id="empty"><span class="lg" aria-hidden="true"></span><b>Pick a conversation</b>Or search for a classmate and send a request.</div>
   <div id="pane" hidden>
-   <div class="hd"><button class="back" id="bk" aria-label="Back to chats">←</button><span class="av" id="hav"></span><span class="rt"><b id="hn"></b><small id="sub"></small></span></div>
+   <div class="hd"><button class="back" id="bk" aria-label="Back to chats">←</button><span class="av" id="hav"></span><span class="rt"><b id="hn"></b><small id="sub"></small></span><span class="calls" id="calls" hidden><button type="button" class="ic" id="ca" aria-label="Voice call" title="Voice call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><button type="button" class="ic" id="cvd" aria-label="Video call" title="Video call"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button></span></div>
    <div id="msgs" aria-live="polite"></div>
    <form id="cf">
     <label class="ic" title="Send an image" style="cursor:pointer">🖼<input id="img" type="file" accept="image/*" hidden></label>
@@ -436,6 +467,18 @@ dialog .go2:disabled{opacity:.6}
 <dialog id="mn"><div class="sheet" id="mnb"></div></dialog>
 <dialog id="sv" aria-label="Story"></dialog>
 <input type="file" id="sfile" accept="image/*" hidden>
+<div id="call" hidden role="dialog" aria-modal="true" aria-label="Call">
+ <video id="rv" autoplay playsinline></video>
+ <div class="cinfo"><span class="av" id="cav"></span><b id="cnm"></b><small id="cst"></small></div>
+ <video id="lv" autoplay playsinline muted></video>
+ <div class="cbar">
+  <button type="button" id="cmic" aria-label="Mute microphone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/><path class="sl" d="M3 3l18 18"/></svg></button>
+  <button type="button" id="ccam" aria-label="Turn camera off" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><path class="sl" d="M3 3l18 18"/></svg></button>
+  <button type="button" id="cflip" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg></button>
+  <button type="button" id="cacc" class="acc" aria-label="Answer"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+  <button type="button" id="cend" class="end" aria-label="End call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+ </div>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -537,6 +580,7 @@ async function boot(){
   else if(m.sender!==me.id){let r=rooms.find(x=>x.id===m.room_id);if(!r){await loadRooms();r=rooms.find(x=>x.id===m.room_id)}if(r){r.unread=(r.unread||0)+1;render()}}}).subscribe();
 
  sb.channel('notifs').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${me.id}`},()=>{loadAlerts();toast('New security alert.')}).subscribe();
+ initCalls();
  loadAlerts();await loadRooms();await loadLast();route();loadReqDot()}
 async function loadAlerts(){const{data}=await sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(5);
  $('#alerts').innerHTML=(data||[]).map(x=>`<div class="al"><span>🔒 ${esc(x.body)}<small>${new Date(x.created_at).toLocaleString()}</small></span><button data-dn="${x.id}" aria-label="Dismiss">✕</button></div>`).join('')}
@@ -623,7 +667,7 @@ async function open(id){
  if(cur?.id!==id)return;(data||[]).reverse().forEach(addMsg);render();$('#in').focus({preventScroll:true})}
 function head(){if(!cur)return;const dm=cur.kind==='dm',on=dm&&online.has(cur.peer?.id);
  $('#hn').textContent=cur.name||'Chat';$('#sub').textContent=dm?(on?'Online now':'Offline'):'Group room';
- paintAv($('#hav'),dm?cur.peer:null,cur.name,dm);$('#hav').style.cursor=dm&&cur.peer?'pointer':'default';$('#hav').classList.toggle('on',on)}
+ paintAv($('#hav'),dm?cur.peer:null,cur.name,dm);$('#hav').style.cursor=dm&&cur.peer?'pointer':'default';$('#hav').classList.toggle('on',on);$('#calls').hidden=!(dm&&cur.peer);$('#calls').classList.toggle('off',!on)}
 function addMsg(m){const mine=m.sender===me.id,d=document.createElement('div'),box=$('#msgs');d.className='m'+(mine?' me':'');
  d.innerHTML=(!mine&&cur.kind==='group'?`<span class="who">${esc(names[m.sender]||'Classmate')}</span>`:'')
   +(m.image_url?`<img src="${esc(m.image_url)}" alt="Shared image" loading="lazy">`:'')+(m.body?`<span>${esc(m.body)}</span>`:'')
@@ -771,6 +815,132 @@ async function route(){
  if(page==='messages')return setTab(id==='rooms'?'rooms':'chats');
  tab='home';navSync();render();return loadFeed()}
 onpopstate=route;
+
+
+/* ---------- calls: WebRTC, signalling over Supabase Realtime broadcast (no tables needed) ---------- */
+// Add a TURN server below if calls fail between some mobile networks (STUN alone can't cross strict NATs).
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}
+ /* ,{urls:'turn:YOUR_TURN_HOST:443',username:'USER',credential:'PASS'} */]};
+let call=null,inbox=null,ringCtx=null,ringI=null,tickT=null;
+const cap=w=>w[0].toUpperCase()+w.slice(1),dur=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const chanReady=ch=>new Promise((ok,no)=>ch.subscribe(s=>{if(s==='SUBSCRIBED')ok(ch);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')no(new Error('Could not connect. Check your internet.'))}));
+const joinSig=id=>chanReady(sb.channel('call:'+id).on('broadcast',{event:'sig'},({payload})=>onSig(payload).catch(e=>console.warn('call',e))));
+const sendSig=p=>call&&call.sig&&call.sig.send({type:'broadcast',event:'sig',payload:p});
+const media=v=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:v?{facingMode:'user',width:{ideal:1280},height:{ideal:720}}:false});
+const mediaErr=(e,v)=>e&&e.name==='NotAllowedError'?'Allow microphone'+(v?' and camera':'')+' access to make calls.':e&&e.name==='NotFoundError'?'No microphone'+(v?' or camera':'')+' found.':(e&&e.message)||'Call failed.';
+
+function initCalls(){
+ inbox=sb.channel('inbox:'+me.id)
+  .on('broadcast',{event:'invite'},({payload:p})=>onInvite(p))
+  .on('broadcast',{event:'cancel'},({payload:p})=>{if(call&&call.dir==='in'&&call.id===p.id&&call.state==='ring')finish('Missed call from '+call.peer.name.split(' ')[0])})
+  .subscribe()}
+
+async function startCall(video){
+ if(call)return toast('You are already in a call.');
+ if(!cur||cur.kind!=='dm'||!cur.peer)return;
+ const peer=cur.peer,name=cur.name,room=cur.id;
+ if(!online.has(peer.id))return toast(name.split(' ')[0]+' is offline. Calls ring only while they have FlowSpeek open.');
+ if(!navigator.mediaDevices||!window.RTCPeerConnection)return toast('This browser can’t make calls. Try Chrome or Safari.');
+ const id=crypto.randomUUID();
+ call={id,peer:{id:peer.id,name,avatar_url:peer.avatar_url},video,dir:'out',room,state:'ring',ice:[],mic:true,cam:video,rcam:video,facing:'user'};
+ const c=call;showCall();startRing(true);
+ try{
+  c.local=await media(video);if(call!==c)return c.local.getTracks().forEach(t=>t.stop());
+  attachLocal();
+  c.sig=await joinSig(id);if(call!==c)return;
+  c.inb=await chanReady(sb.channel('inbox:'+peer.id));if(call!==c)return;
+  c.inb.send({type:'broadcast',event:'invite',payload:{id,from:me.id,name:me.name,avatar:me.avatar_url||null,video,room}});
+  c.timer=setTimeout(()=>{if(call===c&&c.state==='ring'){sendSig({t:'end'});c.inb.send({type:'broadcast',event:'cancel',payload:{id}});logCall('missed');finish('No answer')}},45000);
+ }catch(e){if(call===c)finish(mediaErr(e,video))}}
+
+function onInvite(p){
+ if(call){const c=sb.channel('call:'+p.id);chanReady(c).then(()=>{c.send({type:'broadcast',event:'sig',payload:{t:'busy'}});setTimeout(()=>sb.removeChannel(c),1500)}).catch(()=>{});return}
+ call={id:p.id,peer:{id:p.from,name:p.name||'Classmate',avatar_url:p.avatar},video:!!p.video,dir:'in',room:p.room,state:'ring',ice:[],mic:true,cam:!!p.video,rcam:!!p.video,facing:'user'};
+ const c=call;showCall();startRing(false);
+ c.timer=setTimeout(()=>{if(call===c&&c.state==='ring')declineCall()},45000)}
+
+async function acceptCall(){
+ const c=call;if(!c||c.state!=='ring'||c.dir!=='in')return;
+ stopRing();clearTimeout(c.timer);c.state='connecting';paintCall();
+ try{
+  c.local=await media(c.video);if(call!==c)return c.local.getTracks().forEach(t=>t.stop());
+  attachLocal();c.sig=await joinSig(c.id);if(call!==c)return;
+  makePC();sendSig({t:'accept'});
+ }catch(e){try{c.sig=c.sig||await joinSig(c.id);sendSig({t:'decline'})}catch{}if(call===c)finish(mediaErr(e,c.video))}}
+
+function declineCall(){const c=call;if(!c)return;sendSig({t:'decline'});if(!c.sig){const s=sb.channel('call:'+c.id);chanReady(s).then(()=>{s.send({type:'broadcast',event:'sig',payload:{t:'decline'}});setTimeout(()=>sb.removeChannel(s),1500)}).catch(()=>{})}finish()}
+
+function hang(msg){const c=call;if(!c)return;
+ if(c.dir==='out'&&c.state==='ring'){c.inb&&c.inb.send({type:'broadcast',event:'cancel',payload:{id:c.id}});sendSig({t:'end'});logCall('missed')}
+ else{sendSig({t:'end'});if(c.dir==='out'&&c.state==='live')logCall('done',Math.round((Date.now()-c.t0)/1000));else if(c.dir==='out')logCall('missed')}
+ finish(msg)}
+
+function makePC(){
+ const c=call,pc=new RTCPeerConnection(ICE);c.pc=pc;
+ c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
+ pc.onicecandidate=e=>e.candidate&&sendSig({t:'ice',c:e.candidate.toJSON()});
+ pc.ontrack=e=>{const v=$('#rv');if(v.srcObject!==e.streams[0])v.srcObject=e.streams[0];v.play().catch(()=>{})};
+ pc.onconnectionstatechange=()=>{if(call!==c)return;const s=pc.connectionState;
+  if(s==='connected'){clearTimeout(c.dc);if(c.state!=='live'){c.state='live';c.t0=Date.now();paintCall();tickT=setInterval(paintCall,1000)}}
+  else if(s==='disconnected'){clearTimeout(c.dc);c.dc=setTimeout(()=>{if(call===c&&pc.connectionState!=='connected')hang('Connection lost')},8000)}
+  else if(s==='failed')hang('Could not connect the call. A TURN server may be needed on this network.')}}
+
+async function flushIce(){const c=call;for(const x of c.ice.splice(0))try{await c.pc.addIceCandidate(x)}catch{}}
+async function onSig(p){
+ const c=call;if(!c)return;
+ switch(p.t){
+  case 'accept':if(c.dir==='out'&&c.state==='ring'){clearTimeout(c.timer);stopRing();c.state='connecting';paintCall();makePC();
+   await c.pc.setLocalDescription(await c.pc.createOffer());sendSig({t:'offer',d:c.pc.localDescription})}break;
+  case 'offer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce();await c.pc.setLocalDescription(await c.pc.createAnswer());sendSig({t:'answer',d:c.pc.localDescription})}break;
+  case 'answer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce()}break;
+  case 'ice':if(c.pc&&c.pc.remoteDescription){try{await c.pc.addIceCandidate(p.c)}catch{}}else c.ice.push(p.c);break;
+  case 'cam':c.rcam=!!p.on;paintCall();break;
+  case 'decline':if(c.dir==='out'){logCall('declined');finish(c.peer.name.split(' ')[0]+' declined the call')}break;
+  case 'busy':if(c.dir==='out'){logCall('missed');finish(c.peer.name.split(' ')[0]+' is on another call')}break;
+  case 'end':if(c.dir==='out')c.state==='live'?logCall('done',Math.round((Date.now()-c.t0)/1000)):logCall('missed');finish(c.state==='live'?'Call ended':'Call cancelled');break}}
+
+function logCall(kind,secs){const c=call;if(!c||c.dir!=='out'||c.logged||!c.room)return;c.logged=1;
+ const v=c.video?'video':'voice',ic=c.video?'📹':'📞';
+ const body=kind==='done'?`${ic} ${cap(v)} call · ${dur(secs||0)}`:kind==='declined'?`${ic} ${cap(v)} call declined`:`${ic} Missed ${v} call`;
+ sb.from('messages').insert({room_id:c.room,sender:me.id,body}).then(({error})=>error&&console.warn(error.message))}
+
+function finish(msg){const c=call;if(!c)return;call=null;
+ clearTimeout(c.timer);clearTimeout(c.dc);clearInterval(tickT);stopRing();
+ c.local&&c.local.getTracks().forEach(t=>t.stop());try{c.pc&&c.pc.close()}catch{}
+ $('#rv').srcObject=null;$('#lv').srcObject=null;$('#call').hidden=true;document.body.classList.remove('incall');
+ setTimeout(()=>{c.sig&&sb.removeChannel(c.sig);c.inb&&sb.removeChannel(c.inb)},700);
+ if(msg)toast(msg)}
+
+/* call UI */
+function attachLocal(){const c=call;if(!c||!c.local)return;const l=$('#lv');l.srcObject=c.local;l.classList.toggle('mir',c.facing==='user');l.play().catch(()=>{});paintCall()}
+function showCall(){const c=call;$('#cnm').textContent=c.peer.name;paintAv($('#cav'),c.peer,c.peer.name);$('#call').hidden=false;document.body.classList.add('incall');paintCall()}
+function paintCall(){const c=call;if(!c)return;const el=$('#call');
+ el.dataset.dir=c.dir;el.dataset.state=c.state;el.dataset.video=c.video?'1':'0';
+ el.dataset.rvis=c.video&&c.state==='live'&&c.rcam?'1':'0';el.dataset.lvis=c.cam?'1':'0';
+ $('#cst').textContent=c.state==='ring'?(c.dir==='out'?'Calling…':`Incoming ${c.video?'video':'voice'} call`):c.state==='connecting'?'Connecting…':dur(Math.round((Date.now()-c.t0)/1000));
+ $('#cend').setAttribute('aria-label',c.dir==='in'&&c.state==='ring'?'Decline':'End call');
+ $('#cmic').setAttribute('aria-pressed',!c.mic);$('#ccam').setAttribute('aria-pressed',!c.cam)}
+
+function startRing(out){stopRing();
+ try{ringCtx=new(window.AudioContext||window.webkitAudioContext)();ringCtx.resume&&ringCtx.resume();
+  const tone=(f,t,d,g)=>{const o=ringCtx.createOscillator(),n=ringCtx.createGain();o.frequency.value=f;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(g,t+.03);n.gain.setValueAtTime(g,t+d-.05);n.gain.linearRampToValueAtTime(0,t+d);o.connect(n);n.connect(ringCtx.destination);o.start(t);o.stop(t+d)};
+  const ring=()=>{if(!ringCtx)return;const t=ringCtx.currentTime;if(out)tone(425,t,1.1,.05);else{tone(880,t,.28,.12);tone(660,t+.32,.28,.12);tone(880,t+.8,.28,.12);tone(660,t+1.12,.28,.12);navigator.vibrate&&navigator.vibrate([300,150,300])}};
+  ring();ringI=setInterval(ring,out?3200:2600)}catch{}}
+function stopRing(){clearInterval(ringI);ringI=null;if(ringCtx){try{ringCtx.close()}catch{}ringCtx=null}navigator.vibrate&&navigator.vibrate(0)}
+
+$('#ca').onclick=()=>startCall(false);
+$('#cvd').onclick=()=>startCall(true);
+$('#cacc').onclick=acceptCall;
+$('#cend').onclick=()=>call&&(call.dir==='in'&&call.state==='ring'?declineCall():hang(call.state==='live'?'Call ended':''));
+$('#cmic').onclick=()=>{const c=call;if(!c||!c.local)return;c.mic=!c.mic;c.local.getAudioTracks().forEach(t=>t.enabled=c.mic);paintCall()};
+$('#ccam').onclick=()=>{const c=call;if(!c||!c.local||!c.video)return;c.cam=!c.cam;c.local.getVideoTracks().forEach(t=>t.enabled=c.cam);sendSig({t:'cam',on:c.cam});paintCall()};
+$('#cflip').onclick=async()=>{const c=call;if(!c||!c.video||!c.local)return;const f=c.facing==='user'?'environment':'user';
+ try{const s=await media(false).then(a=>{a.getTracks().forEach(t=>t.stop());return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:f}}})});
+  const t=s.getVideoTracks()[0],old=c.local.getVideoTracks()[0],snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+  if(snd)await snd.replaceTrack(t);old&&(old.stop(),c.local.removeTrack(old));c.local.addTrack(t);t.enabled=c.cam;c.facing=f;attachLocal()}
+ catch{toast('Could not switch camera.')}};
+addEventListener('beforeunload',()=>{if(call){try{sendSig({t:'end'})}catch{}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call&&!$('#call').hidden)e.preventDefault()});
 
 sb.auth.getSession().then(({data})=>data.session&&boot());
 </script>
