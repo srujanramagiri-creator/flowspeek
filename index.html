@@ -344,7 +344,26 @@ dialog .go2:disabled{opacity:.6}
 #call[data-dir="out"] #cacc,#call[data-state="connecting"] #cacc,#call[data-state="live"] #cacc{display:none}
 #call[data-dir="in"][data-state="ring"] :is(#cmic,#ccam,#cflip){display:none}
 @media (pointer:fine){#cflip{display:none!important}}
-#toast{z-index:2000}
+#cq{display:none;gap:3px;align-items:flex-end;height:14px;margin-top:2px}
+#call[data-state="live"] #cq{display:inline-flex}
+#cq i{width:4px;border-radius:2px;background:#ffffff40;display:block}#cq i:nth-child(1){height:6px}#cq i:nth-child(2){height:10px}#cq i:nth-child(3){height:14px}
+#cq[data-q="2"] i{background:#3ddc97}#cq[data-q="1"] i:nth-child(-n+2){background:#f5c451}#cq[data-q="0"] i:nth-child(1){background:#ff6b6b}
+#toast{z-index:4000}
+/* pre-launch lock */
+body.locked>:not(#gate):not(script){visibility:hidden}
+#gate{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;
+ background:radial-gradient(60% 40% at 50% 20%,#fff6fdcc 0%,transparent 70%),radial-gradient(70% 50% at 0% 0%,#f5c9f0 0%,transparent 60%),linear-gradient(180deg,#e6dafd 0%,#f3dcf8 55%,#d9cafb 100%)}
+#gform{width:min(380px,100%);display:grid;gap:12px;justify-items:center;text-align:center;padding:30px 24px;border-radius:28px;background:#ffffffb8;backdrop-filter:blur(14px);border:1px solid #ffffffcc;box-shadow:0 20px 60px #7a55e033;color:#1d0f55}
+#gform .gl{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6a5cf0,#c64fdc);color:#fff}
+#gform .gl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gform b{font:800 23px/1.2 var(--d);letter-spacing:-.01em}#gform p{color:#5b4f93;font-size:15px}
+#gform input{width:100%;padding:13px 16px;border:1.5px solid #d6c8f6;border-radius:14px;background:#fff;font:inherit;text-align:center;letter-spacing:.08em;color:#1d0f55}
+#gform input:focus{border-color:#7a55e0;outline:0}
+#gform .cta{width:100%;background:linear-gradient(90deg,#6a5cf0,#c64fdc)}#gform .cta:disabled{opacity:.6}
+#ge{min-height:18px;color:#c23a4a;font-size:14px}#gform.bad input{animation:gshake .35s}
+@keyframes gshake{25%{translate:-7px 0}75%{translate:7px 0}}
+#gretry{display:none}#gform.retry #gretry{display:block}#gform.retry #gcode,#gform.retry #gbtn{display:none}
+#lockf{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}#lockf>b{font:700 17px var(--d)}#lockf>b small{font:600 13px var(--b);color:var(--ac)}#lockf>p{font-size:13px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -448,6 +467,15 @@ dialog .go2:disabled{opacity:.6}
      <button class="cta" id="psave">Save changes</button>
     </form>
     <div id="pview" class="pf" hidden></div>
+    <form id="lockf" class="pf" hidden>
+     <b>App lock<small id="lks"></small></b>
+     <p id="lki">Only people with the access code can open FlowSpeek.</p>
+     <label>New access code<input id="lkp" maxlength="64" autocomplete="off" placeholder="At least 6 characters"></label>
+     <button class="cta" id="lkpb">Update access code</button>
+     <label>Unlock date and time<input id="lkd" type="datetime-local"></label>
+     <button type="button" class="cta alt" id="lkdb">Set unlock date and time</button>
+     <button type="button" class="cta alt" id="lkt">Remove lock now</button>
+    </form>
     <form id="pwf" class="pf"><b>Change password</b><label>New password<input id="npw" type="password" required minlength="6" autocomplete="new-password"></label><button class="cta alt" id="pwb">Update password</button></form>
      <div id="sow" class="pf"><button type="button" class="cta alt" id="so">Sign out</button></div>
    </div>
@@ -467,9 +495,20 @@ dialog .go2:disabled{opacity:.6}
 <dialog id="mn"><div class="sheet" id="mnb"></div></dialog>
 <dialog id="sv" aria-label="Story"></dialog>
 <input type="file" id="sfile" accept="image/*" hidden>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
+ <form id="gform" autocomplete="off">
+  <span class="gl"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+  <b id="gt">FlowSpeek is in private preview</b>
+  <p id="gs">Enter the access code your team shared with you.</p>
+  <input id="gcode" type="password" placeholder="Access code" aria-label="Access code" autocomplete="off" required>
+  <button class="cta" id="gbtn">Unlock</button>
+  <button type="button" class="cta" id="gretry">Try again</button>
+  <small id="ge" role="alert"></small>
+ </form>
+</div>
 <div id="call" hidden role="dialog" aria-modal="true" aria-label="Call">
  <video id="rv" autoplay playsinline></video>
- <div class="cinfo"><span class="av" id="cav"></span><b id="cnm"></b><small id="cst"></small></div>
+ <div class="cinfo"><span class="av" id="cav"></span><b id="cnm"></b><small id="cst"></small><span id="cq" data-q="2" title="Connection quality" aria-label="Connection quality"><i></i><i></i><i></i></span></div>
  <video id="lv" autoplay playsinline muted></video>
  <div class="cbar">
   <button type="button" id="cmic" aria-label="Mute microphone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/><path class="sl" d="M3 3l18 18"/></svg></button>
@@ -485,12 +524,18 @@ dialog .go2:disabled{opacity:.6}
 <script>
 // Public browser key (safe here because the database has row level security).
 const SB_URL='https://tpzjzdveipvdxqbtwvey.supabase.co',SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwemp6ZHZlaXB2ZHhxYnR3dmV5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MDI3NjcsImV4cCI6MjExMjQ3ODc2N30.11JyF2kHbVu-GjfDakbkYhXdMwd8zBVMpgH_O4XwPPg';
-const sb=supabase.createClient(SB_URL,SB_KEY);
+// Browser storage can be full or blocked (private mode, many local files sharing one file:// bucket). This never throws.
+const _mem={};
+const safeStore={
+ getItem(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch{}try{const v=sessionStorage.getItem(k);if(v!==null)return v}catch{}return k in _mem?_mem[k]:null},
+ setItem(k,v){try{localStorage.setItem(k,v);delete _mem[k];return}catch{}try{localStorage.removeItem(k)}catch{}try{sessionStorage.setItem(k,v);return}catch{}_mem[k]=v},
+ removeItem(k){try{localStorage.removeItem(k)}catch{}try{sessionStorage.removeItem(k)}catch{}delete _mem[k]}};
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{storage:safeStore}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tints=['#c9bcf7','#f7cdd9','#aee0f8'],tint=n=>tints[[...(n||'?')].reduce((a,c)=>a+c.charCodeAt(0),0)%3];
 const ini=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@adda.college',TAKEN='Those details can\'t be used. Please check your roll number and phone number once again.';
+const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@flowspeek.com',TAKEN='Those details can\'t be used. Please check your roll number and phone number once again.';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)}
 let me,rooms=[],cur=null,roomCh=null,online=new Set(),tab='chats',tt,lt=0,mode='in',names={},fr=[],found=[],draft={},loginName='',last={};
 
@@ -537,7 +582,7 @@ function fillForm(){draft={};$('#pn').value=me.name||'';$('#pbio').value=me.bio|
  $('#bc').textContent=$('#pbio').value.length;paintAv($('#pav'),me,me.name);$('#prm').hidden=!safe(me.avatar_url)}
 function showProf(p){const own=!p||p.id===me.id;p=own?me:p;
  document.body.classList.add('open');$('#empty').hidden=true;$('#pane').hidden=true;$('#prof').hidden=false;navSync();
- $('#pform').hidden=!own;$('#pwf').hidden=!own;$('#sow').hidden=!own;$('#pcam').hidden=!own;$('#pview').hidden=own;$('#pt').textContent=own?'Your profile':p.name;
+ $('#pform').hidden=!own;$('#pwf').hidden=!own;$('#sow').hidden=!own;$('#lockf').hidden=!(own&&lockAdmin);if(own)loadLockAdmin();$('#pcam').hidden=!own;$('#pview').hidden=own;$('#pt').textContent=own?'Your profile':p.name;
  if(own)return fillForm();
  paintAv($('#pav'),p,p.name);
  $('#pview').innerHTML=`<h3>${esc(p.name)}</h3><p class="rl">${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(' · '))}</p>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:''}${p.interests?`<p class="int"><b>Interests</b>${esc(p.interests)}</p>`:''}`}
@@ -580,7 +625,7 @@ async function boot(){
   else if(m.sender!==me.id){let r=rooms.find(x=>x.id===m.room_id);if(!r){await loadRooms();r=rooms.find(x=>x.id===m.room_id)}if(r){r.unread=(r.unread||0)+1;render()}}}).subscribe();
 
  sb.channel('notifs').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${me.id}`},()=>{loadAlerts();toast('New security alert.')}).subscribe();
- initCalls();
+ initCalls();lockAdminInit();
  loadAlerts();await loadRooms();await loadLast();route();loadReqDot()}
 async function loadAlerts(){const{data}=await sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(5);
  $('#alerts').innerHTML=(data||[]).map(x=>`<div class="al"><span>🔒 ${esc(x.body)}<small>${new Date(x.created_at).toLocaleString()}</small></span><button data-dn="${x.id}" aria-label="Dismiss">✕</button></div>`).join('')}
@@ -785,7 +830,7 @@ $('#pp').onclick=async e=>{const t=e.target.closest('[data-p]');if(!t)return;con
  const accept=relation(u)==='in',{error}=await(accept?sb.from('friendships').update({status:'accepted'}).eq('requester',u).eq('addressee',me.id):sb.from('friendships').insert({requester:me.id,addressee:u}));
  if(error){t.disabled=false;return toast(error.message)}
  toast(accept?'You are now friends.':'Request sent.');loadReqDot();if(accept)return route();t.textContent='Requested'};
-$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button><button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView()});
+$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+(lockAdmin?'<button data-m="lock">App lock (admin)</button>':'')+'<button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();if(k==='lock')setTimeout(()=>$('#lockf').scrollIntoView({behavior:'smooth'}),450)});
 $('#bell').onclick=async()=>{const[n,f]=await Promise.all([sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(10),sb.from('friendships').select('requester').eq('addressee',me.id).neq('status','accepted')]);
  const c=f.data?.length||0,list=n.data||[];
  sheet('<b>Notifications</b>'+(c?`<button data-m="req">${c} friend request${c>1?'s':''}</button>`:'')+list.map(x=>`<div>🔒 ${esc(x.body)}</div>`).join('')+(list.length?'<button data-m="read">Mark all as read</button>':'')+(c||list.length?'':'<div class="note">You’re all caught up.</div>'),
@@ -819,14 +864,45 @@ onpopstate=route;
 
 /* ---------- calls: WebRTC, signalling over Supabase Realtime broadcast (no tables needed) ---------- */
 // Add a TURN server below if calls fail between some mobile networks (STUN alone can't cross strict NATs).
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}
- /* ,{urls:'turn:YOUR_TURN_HOST:443',username:'USER',credential:'PASS'} */]};
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun.cloudflare.com:3478']}
+ /* ,{urls:['turn:YOUR_TURN_HOST:443?transport=tcp','turn:YOUR_TURN_HOST:3478'],username:'USER',credential:'PASS'} */],
+ iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'};
+const VCAP={hi:{br:2500000,fps:30,scale:1},lo:{br:600000,fps:15,scale:2}},ABR=64000;
 let call=null,inbox=null,ringCtx=null,ringI=null,tickT=null;
 const cap=w=>w[0].toUpperCase()+w.slice(1),dur=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 const chanReady=ch=>new Promise((ok,no)=>ch.subscribe(s=>{if(s==='SUBSCRIBED')ok(ch);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')no(new Error('Could not connect. Check your internet.'))}));
 const joinSig=id=>chanReady(sb.channel('call:'+id).on('broadcast',{event:'sig'},({payload})=>onSig(payload).catch(e=>console.warn('call',e))));
 const sendSig=p=>call&&call.sig&&call.sig.send({type:'broadcast',event:'sig',payload:p});
-const media=v=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:v?{facingMode:'user',width:{ideal:1280},height:{ideal:720}}:false});
+const media=async v=>{
+ const a={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000};
+ const vid={facingMode:'user',width:{ideal:1280,min:640},height:{ideal:720,min:360},frameRate:{ideal:30,max:30}};
+ try{return await navigator.mediaDevices.getUserMedia({audio:a,video:v?vid:false})}
+ catch(e){if(e&&(e.name==='OverconstrainedError'||e.name==='TypeError'))return navigator.mediaDevices.getUserMedia({audio:true,video:v?{facingMode:'user'}:false});throw e}};
+// Opus tuned for speech: mono, in-band FEC (survives packet loss), no DTX (no clipped words), 64 kbps, 10 ms packets (low latency)
+function tuneSdp(sdp){const m=sdp.match(/a=rtpmap:(\d+) opus\/48000\/2/);if(!m)return sdp;const pt=m[1];
+ const want={minptime:10,useinbandfec:1,usedtx:0,stereo:0,'sprop-stereo':0,maxaveragebitrate:ABR,maxplaybackrate:48000},re=new RegExp('a=fmtp:'+pt+' ([^\\r\\n]*)');
+ const fmt=o=>'a=fmtp:'+pt+' '+Object.entries(o).map(([k,v])=>v===undefined?k:k+'='+v).join(';');
+ if(re.test(sdp))return sdp.replace(re,(_,x)=>fmt(Object.assign(Object.fromEntries(x.split(';').filter(Boolean).map(y=>y.split('='))),want)));
+ return sdp.replace(m[0],m[0]+'\r\n'+fmt(want))}
+async function localDesc(kind){const pc=call.pc,d=kind==='offer'?await pc.createOffer():await pc.createAnswer();await pc.setLocalDescription({type:d.type,sdp:tuneSdp(d.sdp)})}
+async function tuneSenders(){const c=call;if(!c||!c.pc)return;
+ for(const sn of c.pc.getSenders()){if(!sn.track)continue;try{const p=sn.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];const e=p.encodings[0];
+  if(sn.track.kind==='audio'){e.maxBitrate=ABR;e.priority='high';e.networkPriority='high'}
+  else{e.maxBitrate=VCAP.hi.br;e.maxFramerate=VCAP.hi.fps;e.scaleResolutionDownBy=1;e.priority='medium';p.degradationPreference='balanced'}
+  await sn.setParameters(p)}catch(x){console.warn('tune',x)}}}
+async function setVideoCap(low){const c=call;if(!c||!c.pc)return;const sn=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(!sn)return;
+ try{const p=sn.getParameters();if(!p.encodings||!p.encodings.length)return;const k=low?VCAP.lo:VCAP.hi,e=p.encodings[0];e.maxBitrate=k.br;e.maxFramerate=k.fps;e.scaleResolutionDownBy=k.scale;await sn.setParameters(p);c.low=low}catch{}}
+async function qualityTick(){const c=call;if(!c||!c.pc||c.state!=='live')return;
+ try{const st=await c.pc.getStats();let rtt=null,lost=0,tot=0;
+  st.forEach(r=>{if(r.type==='candidate-pair'&&r.nominated&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
+   if(r.type==='inbound-rtp'){lost+=r.packetsLost||0;tot+=(r.packetsReceived||0)+(r.packetsLost||0)}});
+  const dl=lost-(c.pl||0),dt=tot-(c.pt||0);c.pl=lost;c.pt=tot;const lr=dt>0?Math.max(0,dl)/dt:0;
+  const q=(rtt!=null&&rtt>450)||lr>.08?0:(rtt!=null&&rtt>220)||lr>.03?1:2;c.q=q;$('#cq').dataset.q=q;
+  c.bad=q===0?(c.bad||0)+1:0;c.good=q===2?(c.good||0)+1:0;
+  if(c.video&&!c.low&&c.bad>=2){await setVideoCap(true);toast('Weak connection: lowering video quality to keep the call smooth.')}
+  else if(c.video&&c.low&&c.good>=4)await setVideoCap(false)}catch{}}
+let wake=null;
+async function keepAwake(){try{wake=navigator.wakeLock&&await navigator.wakeLock.request('screen')}catch{}}
 const mediaErr=(e,v)=>e&&e.name==='NotAllowedError'?'Allow microphone'+(v?' and camera':'')+' access to make calls.':e&&e.name==='NotFoundError'?'No microphone'+(v?' or camera':'')+' found.':(e&&e.message)||'Call failed.';
 
 function initCalls(){
@@ -877,12 +953,14 @@ function hang(msg){const c=call;if(!c)return;
 
 function makePC(){
  const c=call,pc=new RTCPeerConnection(ICE);c.pc=pc;
- c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
+ c.local.getTracks().forEach(t=>{try{t.contentHint=t.kind==='audio'?'speech':'motion'}catch{}pc.addTrack(t,c.local)});
  pc.onicecandidate=e=>e.candidate&&sendSig({t:'ice',c:e.candidate.toJSON()});
  pc.ontrack=e=>{const v=$('#rv');if(v.srcObject!==e.streams[0])v.srcObject=e.streams[0];v.play().catch(()=>{})};
  pc.onconnectionstatechange=()=>{if(call!==c)return;const s=pc.connectionState;
-  if(s==='connected'){clearTimeout(c.dc);if(c.state!=='live'){c.state='live';c.t0=Date.now();paintCall();tickT=setInterval(paintCall,1000)}}
-  else if(s==='disconnected'){clearTimeout(c.dc);c.dc=setTimeout(()=>{if(call===c&&pc.connectionState!=='connected')hang('Connection lost')},8000)}
+  if(s==='connected'){clearTimeout(c.dc);if(c.state!=='live'){c.state='live';c.t0=Date.now();paintCall();tickT=setInterval(paintCall,1000);tuneSenders();c.qt=setInterval(qualityTick,3000);keepAwake()}}
+  else if(s==='disconnected'){clearTimeout(c.dc);clearTimeout(c.rs);
+   if(c.dir==='out')c.rs=setTimeout(async()=>{if(call===c&&pc.connectionState!=='connected'){try{pc.restartIce();await localDesc('offer');sendSig({t:'offer',d:pc.localDescription})}catch{}}},2500);
+   c.dc=setTimeout(()=>{if(call===c&&pc.connectionState!=='connected')hang('Connection lost')},20000)}
   else if(s==='failed')hang('Could not connect the call. A TURN server may be needed on this network.')}}
 
 async function flushIce(){const c=call;for(const x of c.ice.splice(0))try{await c.pc.addIceCandidate(x)}catch{}}
@@ -890,8 +968,8 @@ async function onSig(p){
  const c=call;if(!c)return;
  switch(p.t){
   case 'accept':if(c.dir==='out'&&c.state==='ring'){clearTimeout(c.timer);stopRing();c.state='connecting';paintCall();makePC();
-   await c.pc.setLocalDescription(await c.pc.createOffer());sendSig({t:'offer',d:c.pc.localDescription})}break;
-  case 'offer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce();await c.pc.setLocalDescription(await c.pc.createAnswer());sendSig({t:'answer',d:c.pc.localDescription})}break;
+   await localDesc('offer');sendSig({t:'offer',d:c.pc.localDescription})}break;
+  case 'offer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce();await localDesc('answer');sendSig({t:'answer',d:c.pc.localDescription})}break;
   case 'answer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce()}break;
   case 'ice':if(c.pc&&c.pc.remoteDescription){try{await c.pc.addIceCandidate(p.c)}catch{}}else c.ice.push(p.c);break;
   case 'cam':c.rcam=!!p.on;paintCall();break;
@@ -905,7 +983,7 @@ function logCall(kind,secs){const c=call;if(!c||c.dir!=='out'||c.logged||!c.room
  sb.from('messages').insert({room_id:c.room,sender:me.id,body}).then(({error})=>error&&console.warn(error.message))}
 
 function finish(msg){const c=call;if(!c)return;call=null;
- clearTimeout(c.timer);clearTimeout(c.dc);clearInterval(tickT);stopRing();
+ clearTimeout(c.timer);clearTimeout(c.dc);clearTimeout(c.rs);clearInterval(c.qt);clearInterval(tickT);stopRing();try{wake&&wake.release()}catch{}wake=null;
  c.local&&c.local.getTracks().forEach(t=>t.stop());try{c.pc&&c.pc.close()}catch{}
  $('#rv').srcObject=null;$('#lv').srcObject=null;$('#call').hidden=true;document.body.classList.remove('incall');
  setTimeout(()=>{c.sig&&sb.removeChannel(c.sig);c.inb&&sb.removeChannel(c.inb)},700);
@@ -935,14 +1013,63 @@ $('#cend').onclick=()=>call&&(call.dir==='in'&&call.state==='ring'?declineCall()
 $('#cmic').onclick=()=>{const c=call;if(!c||!c.local)return;c.mic=!c.mic;c.local.getAudioTracks().forEach(t=>t.enabled=c.mic);paintCall()};
 $('#ccam').onclick=()=>{const c=call;if(!c||!c.local||!c.video)return;c.cam=!c.cam;c.local.getVideoTracks().forEach(t=>t.enabled=c.cam);sendSig({t:'cam',on:c.cam});paintCall()};
 $('#cflip').onclick=async()=>{const c=call;if(!c||!c.video||!c.local)return;const f=c.facing==='user'?'environment':'user';
- try{const s=await media(false).then(a=>{a.getTracks().forEach(t=>t.stop());return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:f}}})});
-  const t=s.getVideoTracks()[0],old=c.local.getVideoTracks()[0],snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:f},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30,max:30}}});
+  const t=s.getVideoTracks()[0];try{t.contentHint='motion'}catch{}const old=c.local.getVideoTracks()[0],snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');
   if(snd)await snd.replaceTrack(t);old&&(old.stop(),c.local.removeTrack(old));c.local.addTrack(t);t.enabled=c.cam;c.facing=f;attachLocal()}
  catch{toast('Could not switch camera.')}};
+document.addEventListener('visibilitychange',()=>{if(call&&call.state==='live'&&document.visibilityState==='visible')keepAwake()});
 addEventListener('beforeunload',()=>{if(call){try{sendSig({t:'end'})}catch{}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call&&!$('#call').hidden)e.preventDefault()});
 
-sb.auth.getSession().then(({data})=>data.session&&boot());
+/* ---------- pre-launch lock: shared access code checked on the server; the admin can change it ---------- */
+let lockSt=null,lockAdmin=false;   // lockAdmin comes from the server (lock_status.is_admin), nothing is hard-coded here
+const isAdmin=()=>lockAdmin;
+async function lockAdminInit(){try{const{data}=await sb.rpc('lock_status');lockAdmin=!!(data&&data.is_admin)}catch{}}
+const tryCode=async c=>{const{data,error}=await sb.rpc('check_lock',{p:c});if(error)throw error;return data===true};
+const fmtDay=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'long'});
+function showGate(err,st,retry){document.body.classList.add('locked');$('#gate').hidden=false;
+ $('#gs').textContent=st&&st.launch_at?`Launching ${fmtDay(st.launch_at)}. Enter the access code your team shared with you.`:'Enter the access code your team shared with you.';
+ $('#ge').textContent=err||'';$('#gform').classList.toggle('retry',!!retry);if(!retry)setTimeout(()=>$('#gcode').focus(),50)}
+async function gateCheck(){
+ let st;
+ try{const{data,error}=await sb.rpc('lock_status');if(error)throw error;st=data}
+ catch(e){
+  if(/PGRST202|could not find the function/i.test((e.code||'')+' '+(e.message||''))){console.warn('FlowSpeek lock SQL is not installed yet, so the app is open.');return true}
+  showGate('Can’t reach the server. Check your internet and try again.',null,true);return false}
+ if(!st||!st.locked)return true;
+ const saved=safeStore.getItem('fs_gate');
+ if(saved){try{if(await tryCode(saved))return true}catch{}safeStore.removeItem('fs_gate')}
+ showGate('',st);return false}
+function startApp(){document.body.classList.remove('locked');$('#gate').hidden=true;sb.auth.getSession().then(({data})=>data.session&&boot())}
+$('#gform').onsubmit=async e=>{e.preventDefault();const c=$('#gcode').value,b=$('#gbtn'),f=$('#gform');if(!c)return;b.disabled=true;f.classList.remove('bad');
+ try{if(await tryCode(c)){safeStore.setItem('fs_gate',c);$('#gcode').value='';startApp()}
+  else{$('#ge').textContent='That code isn’t right.';void f.offsetWidth;f.classList.add('bad');$('#gcode').select()}}
+ catch(x){console.warn('check_lock',x);$('#ge').textContent=/too many/i.test(x.message||'')?x.message:'Couldn’t check the code: '+String((x&&(x.message||x.code))||'unknown error').slice(0,110)}
+ b.disabled=false};
+$('#gretry').onclick=()=>gateCheck().then(ok=>ok&&startApp());
+// if the admin changes the code (or turns the lock on) while someone is inside, they get sent back to the gate
+async function recheck(){if(!me||isAdmin())return;
+ try{const{data:st}=await sb.rpc('lock_status');if(!st||!st.locked)return;const sv=safeStore.getItem('fs_gate');if(sv&&await tryCode(sv))return;safeStore.removeItem('fs_gate');location.reload()}catch{}}
+setInterval(recheck,300000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')recheck()});
+// admin panel (only the admin account sees it; the server checks this again, so editing the page will not help anyone else)
+async function loadLockAdmin(){const{data,error}=await sb.rpc('lock_status');
+ if(error||!data){$('#lks').textContent=' · run flowspeek-lock.sql first';return}
+ lockAdmin=!!data.is_admin;$('#lockf').hidden=!lockAdmin;if(!lockAdmin)return;
+ lockSt=data;const when=data.launch_at?new Date(data.launch_at).toLocaleString([],{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ $('#lks').textContent=data.locked?' · ON':' · OFF';
+ $('#lki').textContent=data.locked?`Locked. It opens for everyone by itself on ${when}.`:data.enabled?`Open for everyone (the unlock time ${when} has passed).`:'Lock is removed. Anyone can open FlowSpeek.';
+ $('#lkt').textContent=data.locked?'Remove lock now':'Turn lock back on';
+ if(data.launch_at){const d=new Date(data.launch_at);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('#lkd').value=d.toISOString().slice(0,16)}}
+async function adminLock(args,okMsg){try{const{error}=await sb.rpc('admin_set_lock',args);if(error)throw error;toast(okMsg);loadLockAdmin();return true}catch(e){toast(e.message||'Could not update the lock.');return false}}
+$('#lockf').onsubmit=async e=>{e.preventDefault();const v=$('#lkp').value.trim();if(v.length<6)return toast('Use at least 6 characters.');
+ if(await adminLock({new_pass:v},'Access code updated. Everyone else needs the new code.')){safeStore.setItem('fs_gate',v);$('#lkp').value=''}};
+$('#lkdb').onclick=()=>{const v=$('#lkd').value;if(!v)return toast('Pick a date and time.');const t=new Date(v);if(t<=new Date())return toast('Pick a time in the future, or use Remove lock now.');adminLock({new_launch:t.toISOString(),new_enabled:true},'Unlock time saved. The lock opens on its own then.')};
+$('#lkt').onclick=()=>{
+ if(lockSt&&lockSt.locked)return adminLock({new_enabled:false},'Lock removed. Anyone can open FlowSpeek now.');
+ const v=$('#lkd').value,t=v&&new Date(v);if(!t||t<=new Date())return toast('Pick a future unlock date and time first, then turn the lock back on.');
+ adminLock({new_enabled:true,new_launch:t.toISOString()},'Lock is back on.')};
+
+gateCheck().then(ok=>ok&&startApp());
 </script>
 </body>
 </html>
