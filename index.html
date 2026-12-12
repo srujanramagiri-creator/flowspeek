@@ -365,6 +365,315 @@ body.locked>:not(#gate):not(script){visibility:hidden}
 @keyframes gshake{25%{translate:-7px 0}75%{translate:7px 0}}
 #gretry{display:none}#gform.retry #gretry{display:block}#gform.retry #gcode,#gform.retry #gbtn{display:none}
 #lockf{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}#lockf>b{font:700 17px var(--d)}#lockf>b small{font:600 13px var(--b);color:var(--ac)}#lockf>p{font-size:13px;color:var(--mut)}
+
+/* =====================================================================
+   g5 MOTION LAYER
+   Language: soft, glassy, springy. Everything animates transform /
+   opacity / translate / scale only (compositor friendly).
+   Entrances on re-rendered lists are gated in JS so they play once per
+   view change, never on every presence / message re-render.
+   ===================================================================== */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.4,0,.2,1)}
+
+/* ---------- shared keyframes ---------- */
+@keyframes fadeUp{from{opacity:0;translate:0 16px}}
+@keyframes dropIn{from{opacity:0;translate:0 -16px}}
+@keyframes popUp{from{opacity:0;scale:.7}}
+@keyframes itemIn{from{opacity:0;translate:0 18px;scale:.97}}
+@keyframes storyIn{from{opacity:0;scale:.55}}
+@keyframes fieldIn{from{opacity:0;translate:0 16px}}
+@keyframes ttlSwap{from{opacity:0;translate:0 -10px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes breathe{50%{opacity:.45}}
+@keyframes bnc{0%,60%,100%{translate:0 0;opacity:.45}30%{translate:0 -5px;opacity:1}}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 #f0489f99}70%,100%{box-shadow:0 0 0 8px #f0489f00}}
+@keyframes onPing{0%{box-shadow:0 0 0 0 #20ad6b88}70%,100%{box-shadow:0 0 0 7px #20ad6b00}}
+@keyframes ringOut{from{scale:.8;opacity:.8}to{scale:1.5;opacity:0}}
+@keyframes wiggle{25%{rotate:-8deg}50%{rotate:7deg}75%{rotate:-4deg}}
+.anim-in{animation:itemIn .55s var(--out) backwards}
+.st-i.anim-in{animation:storyIn .6s var(--spring) backwards}
+
+/* ---------- landing: ambience ---------- */
+.art .disc{animation:drift1 24s ease-in-out infinite alternate;
+ transform:translate3d(calc(var(--px,0)*-22px),calc(var(--py,0)*-16px),0)}
+.art .blob{animation:drift2 28s ease-in-out infinite alternate;
+ transform:translate3d(calc(var(--px,0)*26px),calc(var(--py,0)*18px),0) rotate(-14deg)}
+@keyframes drift1{to{translate:34px 28px;scale:1.05}}
+@keyframes drift2{to{translate:-26px 30px;scale:1.07}}
+.art .st{translate:calc(var(--px,0)*var(--k,34px)) calc(var(--py,0)*var(--k,34px)*.7)}
+.art .st2{--k:18px}.art .st3{--k:-24px}.art .st4{--k:-14px}
+.art .wave path:nth-child(1){animation:swell 7s ease-in-out infinite alternate}
+.art .wave path:nth-child(2){animation:swell 9s -3s ease-in-out infinite alternate-reverse}
+@keyframes swell{from{translate:0 4px}to{translate:0 -9px}}
+.orb{position:absolute;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+ background:radial-gradient(circle at 35% 35%,#fff,#ffffff00 72%);opacity:0;
+ animation:orb var(--t) linear var(--d) infinite}
+@keyframes orb{0%{translate:0 0;opacity:0}12%{opacity:.85}80%{opacity:.5}100%{translate:var(--dx) -112vh;opacity:0}}
+
+/* ---------- landing: hero ---------- */
+.logoW{animation:logoPop 1s .05s var(--spring) backwards}
+@keyframes logoPop{from{opacity:0;scale:.4;rotate:-14deg}}
+.logoW .lg{animation:logoFloat 5.4s 1.1s ease-in-out infinite}
+@keyframes logoFloat{50%{translate:0 -6px}}
+.logoW::before{content:"";position:absolute;inset:-22%;border-radius:50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle,#c9b3ff99 0%,#f5a8ee33 46%,transparent 70%);animation:glow 4.6s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.5;scale:.92}50%{opacity:1;scale:1.08}}
+/* a highlight band sweeps across the wordmark; the brand gradient underneath is unchanged */
+.hero .wm{
+ background-image:linear-gradient(105deg,transparent 42%,#ffffffe6 50%,transparent 58%),
+  linear-gradient(90deg,#3a2a92 0%,#5a3fc8 28%,#e04fc6 52%,#c65fe6 62%,#37a8f2 88%,#2fa0ee 100%);
+ background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:100% 0,0 0;
+ animation:shine 6s 1.6s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0,0 0}42%,100%{background-position:0% 0,0 0}}
+.tag b{animation:dotp 2.4s ease-in-out infinite}.tag b:last-of-type{animation-delay:1.2s}
+@keyframes dotp{50%{scale:1.9;opacity:.5}}
+.bub{animation:flt 5.2s ease-in-out infinite,bubIn .9s var(--spring) .55s backwards}
+.bub.b2{animation-delay:-2.4s,.7s}
+@keyframes bubIn{from{opacity:0;translate:0 16px}}
+
+/* ---------- landing: card + form ---------- */
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),#ffffffb3,#ffffff00 65%);opacity:0;transition:opacity .4s}
+.card:hover::before{opacity:1}
+#af>*{animation:fieldIn .65s var(--out) backwards;animation-delay:calc(.3s + var(--i,0)*.07s)}
+#auth.live #af>*{animation-delay:calc(var(--i,0)*.06s)}
+#af .flip{animation:ttlSwap .45s var(--out) backwards}
+#af input,#af select{transition:border-color .2s,box-shadow .2s,background .2s,translate .3s var(--out)}
+#af input:focus,#af select:focus{translate:0 -1px}
+.in .ic{transition:color .2s,scale .3s var(--spring)}
+.in:focus-within .ic{animation:icPop .45s var(--spring)}
+.fl:focus-within .lb svg{animation:icPop .45s var(--spring)}
+@keyframes icPop{40%{scale:1.3}}
+.go{position:relative;overflow:hidden;isolation:isolate}
+.go::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);
+ translate:-120% 0;animation:sweep 6s 2.6s ease-in-out infinite}
+@keyframes sweep{0%{translate:-120% 0}28%,100%{translate:120% 0}}
+.go::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(100deg,transparent 25%,#ffffff70 50%,transparent 75%);translate:-100% 0}
+.go:disabled::before{opacity:1;animation:loadSweep .95s linear infinite}
+.go:disabled::after{animation:none;opacity:0}
+.go:disabled svg{animation:arrowRun .9s ease-in-out infinite}
+@keyframes loadSweep{to{translate:100% 0}}
+@keyframes arrowRun{0%,100%{translate:0 0}50%{translate:5px 0;opacity:.6}}
+
+/* ---------- pre-launch gate ---------- */
+#gform{animation:rise .7s var(--out) backwards}
+#gform .gl{position:relative}
+#gform .gl::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #a78bfa;animation:ringOut 2.4s ease-out infinite}
+
+/* ---------- app shell ---------- */
+#app{isolation:isolate;overflow:hidden}
+#app::before{content:"";position:absolute;inset:-12%;z-index:-1;pointer-events:none;will-change:transform;
+ background:radial-gradient(34% 30% at 22% 28%,#cdbcfc88,transparent 70%),
+  radial-gradient(30% 28% at 78% 72%,#f9bfe988,transparent 70%),
+  radial-gradient(26% 24% at 72% 18%,#b6d4fa77,transparent 70%);
+ animation:appDrift 26s ease-in-out infinite alternate}
+@keyframes appDrift{from{translate:-2% -1%;scale:1}to{translate:3% 2.5%;scale:1.08}}
+#app.enter .top{animation:dropIn .7s .35s var(--out) backwards}
+#app.enter .sbar{animation:fadeUp .6s .45s var(--out) backwards}
+#app.enter .tabs{animation:fadeUp .6s .5s var(--out) backwards}
+#app.enter .bn{animation:navUp .85s .55s var(--spring) backwards}
+@keyframes navUp{from{opacity:0;translate:0 90px}}
+.curtain{position:fixed;inset:0;z-index:2500;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(60% 40% at 50% 30%,#fff6fdcc 0%,transparent 70%),linear-gradient(180deg,#e6dafd 0%,#f3dcf8 55%,#d9cafb 100%);
+ animation:curtainOut .75s .4s var(--soft) forwards}
+.curtain .lg{width:112px;filter:drop-shadow(0 14px 18px #6a49d540);animation:curtainLogo 1.05s var(--out) both}
+@keyframes curtainOut{to{opacity:0;scale:1.06;visibility:hidden}}
+@keyframes curtainLogo{0%{scale:.55;opacity:0}35%{scale:1.04;opacity:1}100%{scale:1.4;opacity:0}}
+
+/* header buttons */
+.rb svg{transition:rotate .4s var(--spring)}
+#nw:hover svg{rotate:90deg}#gear:hover svg{rotate:70deg}
+#hb:hover svg{animation:beat .7s ease-in-out}
+#bell:hover svg{animation:bellRing .8s ease-in-out;transform-origin:50% 12%}
+@keyframes beat{30%{scale:1.25}60%{scale:.95}}
+@keyframes bellRing{20%{rotate:16deg}40%{rotate:-14deg}60%{rotate:9deg}80%{rotate:-5deg}}
+.rb i,.nv.new::before{animation:dotPing 2s ease-out infinite}
+.bx:hover .lg{animation:wiggle .6s ease-in-out}
+.sbar svg{transition:scale .3s var(--spring),stroke .2s}
+.sbar:focus-within svg{scale:1.15;stroke:#6a35e0}
+
+/* sliding tab underline + bottom-nav bubble */
+.tabs{position:relative}
+.tabs button[aria-selected=true]::after{content:none}
+.tabink{position:absolute;left:0;bottom:0;height:4px;border-radius:4px;pointer-events:none;opacity:0;
+ background:linear-gradient(90deg,#6a35e0,#8f5cf0);width:var(--w,0);translate:var(--x,0) 0;
+ transition:translate .5s var(--spring),width .5s var(--spring),opacity .2s}
+.tabink.on{opacity:1}.tabink:not(.ready){transition:none}
+.bnink{position:absolute;top:8px;bottom:8px;left:0;border-radius:26px;pointer-events:none;opacity:0;z-index:0;
+ width:var(--w,0);translate:var(--x,0) 0;
+ background:linear-gradient(160deg,#ffffffee,#e6d9fdcc);box-shadow:0 8px 18px -10px #7b5be0aa,inset 0 1px 0 #fff;
+ transition:translate .55s var(--spring),width .55s var(--spring),opacity .25s}
+.bnink.on{opacity:1}.bnink:not(.ready){transition:none}
+.nv{z-index:1}
+.nv[aria-current=true]::after{content:none}
+.nv[aria-current=true] svg{animation:navPop .55s var(--spring)}
+@keyframes navPop{0%{scale:.7}60%{scale:1.18}100%{scale:1}}
+
+/* chat list */
+.av{transition:scale .3s var(--spring)}
+button.row:hover .av{scale:1.07}
+.av.on::after{animation:onPing 2.4s ease-out infinite}
+.p-av.on::after{animation:onPing 2.4s ease-out infinite}
+.bdg{animation:badgeP 2.6s ease-in-out infinite}
+@keyframes badgeP{0%,100%{box-shadow:0 0 0 0 #d850cc66}50%{box-shadow:0 0 0 5px #d850cc00}}
+.endst .ill{animation:endFloat 5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes endFloat{50%{translate:0 -8px}}
+.endst .ill g[fill="#fff"] circle{animation:bnc 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.endst .ill g[fill="#fff"] circle:nth-child(2){animation-delay:.18s}
+.endst .ill g[fill="#fff"] circle:nth-child(3){animation-delay:.36s}
+.endst .ill g[fill="#b9a2f4"] path{animation:tw 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.endst .ill g[fill="#b9a2f4"] path:nth-child(2){animation-delay:-1.1s}
+.endst .ill g[fill="#b9a2f4"] path:nth-child(3){animation-delay:-2.2s}
+.endst .ill g[stroke-linecap] path{animation:lineTick 2.8s ease-in-out infinite}
+.endst .ill g[stroke-linecap] path:nth-child(2){animation-delay:.3s}
+.endst .ill g[stroke-linecap] path:nth-child(3){animation-delay:.6s}
+@keyframes lineTick{50%{opacity:.35}}
+.al{animation:fadeUp .5s var(--out) backwards}
+#pp>.note:only-child{animation:breathe 1.3s ease-in-out infinite}
+#feed:empty::before{content:"";display:block;width:min(540px,100%);height:92px;margin:0 auto 11px;animation:breathe 1.3s ease-in-out infinite;
+ background-image:radial-gradient(circle at 36px 36px,#ffffffb8 0 31px,#fff0 32px),radial-gradient(circle at 113px 36px,#ffffffb8 0 31px,#fff0 32px),
+  radial-gradient(circle at 190px 36px,#ffffffb8 0 31px,#fff0 32px),radial-gradient(circle at 267px 36px,#ffffffb8 0 31px,#fff0 32px),
+  radial-gradient(circle at 344px 36px,#ffffffb8 0 31px,#fff0 32px)}
+#feed:empty::after{content:"";display:block;width:min(540px,100%);height:300px;margin:0 auto;border-radius:18px;
+ background:linear-gradient(100deg,#ffffff70 30%,#ffffffd0 50%,#ffffff70 70%) 0 0/200% 100%;animation:shimmer 1.5s linear infinite}
+
+/* ---------- home feed ---------- */
+.st-i.has>button:first-child{position:relative;overflow:hidden}
+.st-i.has>button:first-child::before{content:"";position:absolute;inset:-28%;
+ background:conic-gradient(#ffb13d,#ee2a7b,#8b3df0,#5bb5f2,#ffb13d);animation:spin 5s linear infinite}
+.st-i>button:first-child .fa{position:relative;z-index:1}
+.st-i>button:first-child{transition:scale .3s var(--spring)}
+.st-i>button:first-child:active{scale:.9}
+.pa-r button{position:relative}
+.pa-r svg{transition:transform .2s,fill .2s,stroke .2s}
+.burst svg{animation:heartPop .65s var(--spring)}
+@keyframes heartPop{0%{scale:.5}40%{scale:1.45;rotate:-10deg}70%{scale:.9;rotate:6deg}100%{scale:1;rotate:0deg}}
+.burst::after{content:"";position:absolute;left:0;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;
+ border:2px solid #f45fcd;pointer-events:none;animation:ringBurst .6s ease-out forwards}
+@keyframes ringBurst{from{scale:.4;opacity:.9}to{scale:2.3;opacity:0}}
+.spk{position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;pointer-events:none;
+ background:var(--c);animation:spk .65s var(--out) forwards}
+@keyframes spk{from{translate:0 0;scale:1}to{translate:var(--dx) var(--dy);scale:0;opacity:0}}
+@media(hover:hover){.post{transition:translate .3s var(--out),box-shadow .3s}.post:hover{translate:0 -2px;box-shadow:0 18px 30px -20px #7b5be0cc}}
+
+/* ---------- profile ---------- */
+.p-av::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:conic-gradient(#ff9d8a,#e05bd0,#8b5cf6,#5bb5f2,#ff9d8a);
+ -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));
+ mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:spin 7s linear infinite}
+.sg{transition:translate .3s var(--spring)}.sg:hover{translate:0 -3px}
+.p-hl span{transition:scale .3s var(--spring)}.p-hl button:hover span{scale:1.08}
+#pane:not([hidden]),#prof:not([hidden]){animation:paneIn .45s var(--out) backwards}
+@keyframes paneIn{from{opacity:0;translate:18px 0}}
+#empty .lg{animation:logoFloat 5.4s ease-in-out infinite}
+.hd.swap :is(#hav,.rt){animation:ttlSwap .4s var(--out) backwards}
+
+/* ---------- messages ---------- */
+.m{animation:msgIn .42s var(--spring) backwards;transform-origin:0 100%}
+.m.me{transform-origin:100% 100%}
+@keyframes msgIn{from{opacity:0;scale:.82;translate:0 12px}}
+.m.tb{display:flex;gap:5px;align-items:center;padding:13px 16px;width:max-content}
+.tb i,.td i{display:block;width:7px;height:7px;border-radius:50%;background:#9b8bd8;animation:bnc 1.2s ease-in-out infinite}
+.tb i:nth-child(2),.td i:nth-child(2){animation-delay:.15s}.tb i:nth-child(3),.td i:nth-child(3){animation-delay:.3s}
+.td{display:inline-flex;gap:3px;margin-left:5px;vertical-align:middle}.td i{width:5px;height:5px}
+#sub[data-typing]{color:#6a35e0;font-weight:600}
+#msgs{scroll-behavior:smooth}#msgs[data-load]{scroll-behavior:auto}
+#msgs[data-load]:empty::before{content:"";align-self:flex-start;width:min(260px,62%);height:46px;border-radius:18px 18px 18px 5px;
+ background:linear-gradient(100deg,#ffffff99 30%,#fff 50%,#ffffff99 70%) 0 0/200% 100%;animation:shimmer 1.3s linear infinite}
+#msgs[data-load]:empty::after{content:"";align-self:flex-end;width:min(200px,50%);height:40px;border-radius:18px 18px 5px 18px;
+ background:linear-gradient(100deg,#cfc4f6 30%,#e5dcfc 50%,#cfc4f6 70%) 0 0/200% 100%;animation:shimmer 1.3s .2s linear infinite}
+#msgs:not([data-load]):empty::before{content:"Say hi 👋";margin:auto;padding:10px 18px;border-radius:99px;
+ background:#ffffffa6;color:#6f678f;font-weight:600;animation:msgIn .5s var(--spring) backwards}
+#in{transition:border-color .2s,box-shadow .25s}
+#in:focus{box-shadow:0 0 0 4px #a78bfa30}
+.snd{transition:transform .25s var(--spring),background .2s}
+.snd:hover{transform:rotate(-14deg) scale(1.08)}.snd:active{transform:scale(.92)}
+.snd.fly{animation:sndPulse .55s var(--spring)}
+@keyframes sndPulse{0%{scale:1}35%{scale:.8;rotate:-20deg}70%{scale:1.14;rotate:8deg}100%{scale:1;rotate:0deg}}
+
+/* ---------- buttons: ripple ---------- */
+.go,.cta,.go2,.pill,.p-act button,.sg .fw,.ng button,.snd{position:relative;overflow:hidden}
+.rip{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;pointer-events:none;
+ translate:-50% -50%;background:currentColor;animation:rip .65s var(--out) forwards}
+@keyframes rip{from{scale:0;opacity:.26}to{scale:1;opacity:0}}
+
+/* ---------- toast + dialogs ---------- */
+#toast{transform:translate(-50%,36px) scale(.94);transition:opacity .25s,transform .55s var(--spring)}
+#toast.on{transform:translate(-50%,0) scale(1)}
+dialog{opacity:0;translate:0 26px;scale:.94;
+ transition:opacity .3s var(--soft),translate .45s var(--out),scale .45s var(--spring),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]{opacity:1;translate:0 0;scale:1}
+@starting-style{dialog[open]{opacity:0;translate:0 26px;scale:.94}}
+dialog::backdrop{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);
+ transition:opacity .35s,backdrop-filter .35s,overlay .35s allow-discrete,display .35s allow-discrete}
+dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@starting-style{dialog[open]::backdrop{opacity:0;backdrop-filter:blur(0)}}
+
+/* ---------- calls ---------- */
+#call:not([hidden]){animation:callIn .5s var(--out) backwards}
+@keyframes callIn{from{opacity:0;scale:1.06}}
+#cav::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #c9bcf7;opacity:0;pointer-events:none}
+#call[data-state="ring"] #cav::before{animation:callRing 1.8s .9s ease-out infinite}
+@keyframes callRing{from{scale:1;opacity:.7}to{scale:1.7;opacity:0}}
+#call:not([hidden]) .cbar button{animation:popUp .55s var(--spring) backwards}
+#call:not([hidden]) .cbar button:nth-child(2){animation-delay:.06s}
+#call:not([hidden]) .cbar button:nth-child(3){animation-delay:.12s}
+#call:not([hidden]) .cbar button:nth-child(4){animation-delay:.18s}
+#call:not([hidden]) .cbar button:nth-child(5){animation-delay:.24s}
+#call[data-dir="in"][data-state="ring"] #cacc{animation:accPulse 1.3s ease-in-out infinite}
+#call[data-dir="in"][data-state="ring"] #cacc svg{animation:phoneShake 1.3s ease-in-out infinite}
+@keyframes accPulse{0%,100%{box-shadow:0 0 0 0 #22b57388}60%{box-shadow:0 0 0 16px #22b57300}}
+@keyframes phoneShake{0%,50%,100%{rotate:0deg}10%,30%{rotate:-14deg}20%,40%{rotate:14deg}}
+#call[data-state="live"] #cst::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;
+ background:#3ddc97;vertical-align:middle;animation:breathe 1.6s ease-in-out infinite}
+#call[data-video="1"][data-lvis="1"] #lv{animation:popUp .5s var(--spring)}
+
+/* ---------- mobile: iOS-style push transition ---------- */
+@media(max-width:760px){
+ #chat{transition:transform .42s var(--out)}
+ aside{transition:transform .42s var(--out),opacity .42s var(--out)}
+ body.open aside{transform:translateX(-22%);opacity:.55}
+}
+
+/* pseudo-elements are not covered by the older reduced-motion rule, so cover them too */
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .orb,.curtain{display:none!important}
+}
+
+/* ===== g6 BUSINESS PANEL ===== */
+#bzl{margin-top:6px;font:700 13px var(--b);color:#6a35e0;background:none;border:0;cursor:pointer}
+#biz{position:fixed;inset:0;z-index:2200;overflow:auto;font-family:var(--b);color:var(--ink);background:linear-gradient(180deg,#f1e9ff,#fde8f4 60%,#e3f1fd)}
+#biz[hidden]{display:none}#biz:not([hidden]){animation:fadeUp .4s var(--out) backwards}
+.bz-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#ffffffb8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bz-top .lg{width:34px;height:34px;flex:none}.bz-top b{flex:1;font-size:17px}.bz-top i{font-style:normal;color:#6a35e0}
+.bz-top button{width:36px;height:36px;border-radius:50%;border:0;background:#fff;cursor:pointer;font-size:16px}
+.bz-c{max-width:560px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:12px}
+.bz-c h2{margin:6px 0 0;font-size:26px}.bz-c h3{margin:14px 0 0}.bzm{color:var(--mut);font-size:14px;margin:0}
+#biz input,#biz select,#biz textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1.5px solid #e4d8fb;border-radius:14px;background:#ffffffd9;font:500 15px var(--b);color:var(--ink)}
+#biz input:focus,#biz select:focus,#biz textarea:focus{outline:0;border-color:#8f5cf0;box-shadow:0 0 0 4px #a78bfa30}
+#biz form{display:grid;gap:10px}.bz-p{padding:14px;border:0;border-radius:16px;color:#fff;font:800 16px var(--b);cursor:pointer;background:linear-gradient(90deg,#5a6df0,#8a48ee,#f45fcd)}
+.bz-p:disabled{opacity:.6}.bz-l{background:none;border:0;color:#6a35e0;font:700 14px var(--b);cursor:pointer}
+.bz-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bz-g div,.bz-ad,.bzp>div{background:#ffffffc7;border-radius:16px;padding:12px;box-shadow:0 10px 24px -18px #7b5be0}
+.bz-g b{display:block;font-size:22px}.bz-g small{color:var(--mut);font-size:12px}
+.bz-ad{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}.bz-ad img,.bz-ad .ph0{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#e9defc}
+.bz-ad small{color:var(--mut)}.chip{display:inline-block;padding:2px 9px;border-radius:99px;font:700 11px var(--b);background:#eee;margin-right:6px}
+.chip.pending{background:#fff0c9;color:#8a5a00}.chip.approved{background:#d6f5e3;color:#14774a}.chip.rejected{background:#fde0e0;color:#a32}
+.bz-ad .row2{display:flex;gap:8px;margin-top:6px}.bz-ad .row2 button{border:0;border-radius:10px;padding:6px 12px;background:#f1e9ff;font:700 12px var(--b);cursor:pointer}
+.kinds{display:flex;gap:8px}.kinds button{flex:1;padding:10px;border:1.5px solid #e4d8fb;border-radius:14px;background:#fff;font:700 14px var(--b);cursor:pointer}
+.kinds button[aria-pressed=true]{background:#6a35e0;color:#fff;border-color:#6a35e0}
+.bzp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bzp b,.bzp em,.bzp small{display:block}.bzp em{font-style:normal;font-weight:800;color:#6a35e0;margin:4px 0}.bzp small{font-size:12px;color:var(--mut)}.bzp .hot{outline:2px solid #8f5cf0}
+@media(max-width:520px){.bz-g{grid-template-columns:repeat(2,1fr)}.bzp{grid-template-columns:1fr}}
+/* student feed: sponsored extras */
+.bzc{padding:8px 12px 12px;display:grid;gap:8px}.bzo{padding:8px 12px;border-radius:12px;background:#f4ecff;font-size:14px}.bzo code{background:#fff;padding:1px 7px;border-radius:6px;font-weight:800;letter-spacing:.5px}
+.bzb{display:flex;gap:8px}.bzb button{flex:1;padding:10px;border:0;border-radius:12px;background:#ede4ff;color:#4a25b8;font:700 14px var(--b);cursor:pointer}.bzb button:first-child{background:#25d366;color:#fff}
+
+.bzn{margin-left:6px;min-width:18px;padding:0 6px;border-radius:99px;background:#f0489f;color:#fff;font:800 12px/18px var(--b)}.bzn[hidden]{display:none}
+.bz-r{background:#ffffffd0;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px -18px #7b5be0}.bz-r img{width:100%;max-height:260px;object-fit:cover;display:block}
+.bz-rb{padding:12px;display:grid;gap:6px}.bz-rb p{margin:0;white-space:pre-wrap}.bz-rb small{color:var(--mut)}.bz-rb .row2{display:flex;gap:8px}.bz-rb .row2 button{border:0;border-radius:10px;padding:9px 16px;background:#f1e9ff;font:800 13px var(--b);cursor:pointer}.bz-rb .row2 button:first-child:not(:last-child),.bz-rb .row2 button[data-z=ok]{background:#6a35e0;color:#fff}
 </style>
 </head>
 <body>
@@ -600,12 +909,12 @@ $('#prm').onclick=()=>{draft={remove:true};paintAv($('#pav'),null,$('#pn').value
 $('#pform').onsubmit=async e=>{e.preventDefault();const b=$('#psave');b.disabled=true;
  try{
   let url=me.avatar_url||null;
-  if(draft.blob){const path=`${me.id}/avatar-${Date.now()}.jpg`;const{error}=await sb.storage.from('chat-images').upload(path,draft.blob,{contentType:'image/jpeg'});if(error)throw error;url=sb.storage.from('chat-images').getPublicUrl(path).data.publicUrl}
+  if(draft.blob){const path=`${me.id}/avatar-${Date.now()}.jpg`;const{error}=await sb.storage.from('chat-images').upload(path,draft.blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;url=sb.storage.from('chat-images').getPublicUrl(path).data.publicUrl}
   else if(draft.remove)url=null;
   const patch={name:$('#pn').value.trim(),bio:$('#pbio').value.trim(),interests:$('#pi').value.trim(),branch:$('#pbr').value.trim(),year:+$('#py').value,avatar_url:url};
   if(!patch.name)throw new Error('Name can\'t be empty.');
   const{data,error}=await sb.from('profiles').update(patch).eq('id',me.id).select().single();if(error)throw error;
-  me=data;names[me.id]=me.name;paintMe();fillForm();render();if(cur)head();toast('Profile updated.')
+  if(url!==me.avatar_url)drop(me.avatar_url);me=data;names[me.id]=me.name;paintMe();fillForm();render();if(cur)head();toast('Profile updated.')
  }catch(err){toast(/column|schema cache|PGRST116|no\) rows|0 rows/i.test(err.message)?'Could not save. Run the profile SQL in Supabase first (columns + update policy).':err.message)}
  b.disabled=false};
 $('#pwf').onsubmit=async e=>{e.preventDefault();const b=$('#pwb');b.disabled=true;
@@ -614,20 +923,26 @@ $('#pwf').onsubmit=async e=>{e.preventDefault();const b=$('#pwb');b.disabled=tru
  b.disabled=false};
 
 /* ---------- boot ---------- */
+/* storage: compress before upload, cache for a year, delete files with their rows */
+async function pack(f,max){if(f.type==='image/gif'&&f.size<2e6)return f;const im=await createImageBitmap(f),r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ const make=t=>new Promise(ok=>c.toBlob(ok,t,.76));let b=await make('image/webp');if(b?.type!=='image/webp')b=await make('image/jpeg');if(!b)throw new Error('Could not read that image.');return b}
+async function put(base,blob,ttl='31536000'){const path=base+'.'+blob.type.split('/')[1],{error}=await sb.storage.from('chat-images').upload(path,blob,{contentType:blob.type,cacheControl:ttl});if(error)throw error;return sb.storage.from('chat-images').getPublicUrl(path).data.publicUrl}
+const drop=(...urls)=>{const paths=urls.map(u=>u?.split('/chat-images/')[1]).filter(Boolean);if(paths.length)sb.storage.from('chat-images').remove(paths).then(({error})=>error&&console.warn(error.message))};
+/* online dots: one small call every 90s instead of a campus-wide presence channel */
+async function beat(){if(document.hidden||!me)return;const{data}=await sb.rpc('ping',{ids:rooms.map(r=>r.peer?.id).filter(Boolean)});if(data){online=new Set(data);render();head()}}
 async function boot(){
- const{data:{user}}=await sb.auth.getUser();if(!user)return;loginName=(user.email||'').split('@')[0];
+ const{data:{user}}=await sb.auth.getUser();if(!user)return;if(user.user_metadata?.role==='business')return window.bizStart?window.bizStart(user):(window.__bizPending=user);loginName=(user.email||'').split('@')[0];
  const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
  if(!data)return toast('No profile found for this account. Create it from the sign-up form.');
  me=data;names[me.id]=me.name;$('#auth').hidden=true;$('#app').hidden=false;paintMe();
- const ch=sb.channel('online',{config:{presence:{key:me.id}}});
- ch.on('presence',{event:'sync'},()=>{online=new Set(Object.keys(ch.presenceState()));render();head()}).subscribe(s=>{if(s==='SUBSCRIBED')ch.track({at:Date.now()})});
- sb.channel('msgs').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},async p=>{const m=p.new;
+ setInterval(beat,90000);document.addEventListener('visibilitychange',beat);
+ sb.channel('user:'+me.id,{config:{private:true}}).on('broadcast',{event:'msg'},async({payload:m})=>{
   last[m.room_id]=Date.parse(m.created_at);if(cur&&m.room_id===cur.id){addMsg(m);render()}
   else if(m.sender!==me.id){let r=rooms.find(x=>x.id===m.room_id);if(!r){await loadRooms();r=rooms.find(x=>x.id===m.room_id)}if(r){r.unread=(r.unread||0)+1;render()}}}).subscribe();
 
  sb.channel('notifs').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${me.id}`},()=>{loadAlerts();toast('New security alert.')}).subscribe();
  initCalls();lockAdminInit();
- loadAlerts();await loadRooms();await loadLast();route();loadReqDot()}
+ loadAlerts();await loadRooms();beat();await loadLast();route();loadReqDot()}
 async function loadAlerts(){const{data}=await sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(5);
  $('#alerts').innerHTML=(data||[]).map(x=>`<div class="al"><span>🔒 ${esc(x.body)}<small>${new Date(x.created_at).toLocaleString()}</small></span><button data-dn="${x.id}" aria-label="Dismiss">✕</button></div>`).join('')}
 $('#alerts').onclick=async e=>{const id=e.target.dataset.dn;if(!id)return;await sb.from('notifications').update({read:true}).eq('id',id);e.target.closest('.al').remove()};
@@ -714,20 +1029,23 @@ async function open(id){
 function head(){if(!cur)return;const dm=cur.kind==='dm',on=dm&&online.has(cur.peer?.id);
  $('#hn').textContent=cur.name||'Chat';$('#sub').textContent=dm?(on?'Online now':'Offline'):'Group room';
  paintAv($('#hav'),dm?cur.peer:null,cur.name,dm);$('#hav').style.cursor=dm&&cur.peer?'pointer':'default';$('#hav').classList.toggle('on',on);$('#calls').hidden=!(dm&&cur.peer);$('#calls').classList.toggle('off',!on)}
+/* private chat photos open through short-lived signed links, members only */
+const PRIV='/storage/v1/object/chat-private/',signed=new Map();
+async function openPrivate(img){const p=img.dataset.p;let c=signed.get(p);if(!c||c.t<Date.now()){const{data}=await sb.storage.from('chat-private').createSignedUrl(p,3600);if(!data)return img.alt='Photo unavailable';signed.set(p,c={u:data.signedUrl,t:Date.now()+3e6})}
+ img.onload=()=>{const b=$('#msgs');b.scrollTop=b.scrollHeight};img.src=c.u}
 function addMsg(m){const mine=m.sender===me.id,d=document.createElement('div'),box=$('#msgs');d.className='m'+(mine?' me':'');
  d.innerHTML=(!mine&&cur.kind==='group'?`<span class="who">${esc(names[m.sender]||'Classmate')}</span>`:'')
-  +(m.image_url?`<img src="${esc(m.image_url)}" alt="Shared image" loading="lazy">`:'')+(m.body?`<span>${esc(m.body)}</span>`:'')
+  +(m.image_url?`<img ${m.image_url.includes(PRIV)?`data-p="${esc(m.image_url.split(PRIV)[1])}"`:`src="${esc(m.image_url)}"`} alt="Shared image" loading="lazy">`:'')+(m.body?`<span>${esc(m.body)}</span>`:'')
   +`<time>${new Date(m.created_at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</time>`;
- box.append(d);box.scrollTop=box.scrollHeight}
+ box.append(d);box.scrollTop=box.scrollHeight;const im=d.querySelector('img[data-p]');if(im)openPrivate(im)}
 $('#bk').onclick=goBack;
 $('#cf').onsubmit=async e=>{e.preventDefault();const i=$('#in'),b=i.value.trim();if(!b||!cur)return;i.value='';
  const{error}=await sb.from('messages').insert({room_id:cur.id,sender:me.id,body:b});if(error){toast(error.message);i.value=b}};
 $('#in').oninput=()=>{if(roomCh&&Date.now()-lt>1200){lt=Date.now();roomCh.send({type:'broadcast',event:'typing',payload:{u:me.id,n:me.name}})}};
 $('#img').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!cur)return;
  if(!f.type.startsWith('image/')||f.size>5e6)return toast('Pick an image under 5 MB.');
- const p=`${me.id}/${Date.now()}-${f.name.replace(/[^\w.]/g,'_')}`;
- const{error}=await sb.storage.from('chat-images').upload(p,f);if(error)return toast(error.message);
- const{error:e2}=await sb.from('messages').insert({room_id:cur.id,sender:me.id,image_url:sb.storage.from('chat-images').getPublicUrl(p).data.publicUrl});if(e2)toast(e2.message)};
+ let url;const room=cur.id;try{const blob=await pack(f,1080),path=`${room}/${me.id}/${Date.now()}.${blob.type.split('/')[1]}`,{error}=await sb.storage.from('chat-private').upload(path,blob,{contentType:blob.type});if(error)throw error;url=SB_URL+PRIV+path}catch(err){return toast(err.message)}
+ const{error:e2}=await sb.from('messages').insert({room_id:room,sender:me.id,image_url:url});if(e2)toast(e2.message)};
 
 /* ---------- home feed ---------- */
 let posts=[],stories=[],admins=new Set(),sample=false,cmPost=null;
@@ -743,7 +1061,7 @@ function card(p){const ad=p.is_ad,name=ad?p.sponsor_name||'Sponsored':p.author?.
  img=p.img||safe(p.image_url),pic=img?`<img class="pic" src="${img}" alt="${ad?'Advertisement from '+esc(name):'Photo shared by '+esc(name)}" loading="lazy">`:'',
  link=/^https?:\/\//i.test(p.link_url||'')?p.link_url:'';
  const btn=(a,label,c,on)=>`<button data-a="${a}" aria-label="${label}" ${on===undefined?'':`aria-pressed="${!!on}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[a]}</svg>${c===undefined?'':num(c)}</button>`;
- return `<article class="post" data-id="${p.id}"><div class="ph">${face(who,name)}<div><b>${esc(name)}</b>${p.verified||(!ad&&admins.has(p.author_id))?'<span class="vf" title="Verified">✓</span>':''}<small>${ad?'Sponsored':ago(Date.parse(p.created_at))+(p.location?' • '+esc(p.location):'')}</small></div><button class="more" data-a="menu" aria-label="Post options">⋮</button></div>${p.body?`<p>${esc(p.body)}</p>`:''}${ad&&link?`<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${pic||'Learn more'}</a>`:pic}${ad?'':`<div class="pa-r">${btn('like','Like',p.n[0],p.liked)}${btn('comment','Comments',p.n[1])}${btn('share','Share',p.n[2])}${btn('save','Save',undefined,p.saved)}</div>`}</article>`}
+ return `<article class="post" data-id="${p.id}"><div class="ph">${face(who,name)}<div><b>${esc(name)}</b>${p.verified||(!ad&&admins.has(p.author_id))?'<span class="vf" title="Verified">✓</span>':''}<small>${ad?'Sponsored':ago(Date.parse(p.created_at))+(p.location?' • '+esc(p.location):'')}</small></div><button class="more" data-a="menu" aria-label="Post options">⋮</button></div>${p.body?`<p>${esc(p.body)}</p>`:''}${ad&&link?`<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${pic||'Learn more'}</a>`:pic}${p.cta||''}${ad?'':`<div class="pa-r">${btn('like','Like',p.n[0],p.liked)}${btn('comment','Comments',p.n[1])}${btn('share','Share',p.n[2])}${btn('save','Save',undefined,p.saved)}</div>`}</article>`}
 function paintFeed(){const by={};stories.forEach(s=>(by[s.author_id]??=[]).push(s));
  const bubble=(id,p,label,mine)=>`<div class="st-i ${by[id]||sample&&!mine?'has':''}"><button data-a="${by[id]?'story':mine?'add':'sample'}" data-u="${id}" aria-label="${mine?'Your story':'Story from '+esc(label)}">${face(p,p.name)}</button>${mine?'<button class="pl" data-a="add" aria-label="Add story">+</button>':''}<small>${esc(label)}</small></div>`;
  const others=sample?['srujan_07','dreamy.vibes','king_raj','vibesonly'].map(n=>bubble(n,{name:n},n)):Object.keys(by).filter(i=>i!==me.id).map(i=>bubble(i,by[i][0].author,by[i][0].author.name));
@@ -759,13 +1077,10 @@ async function loadFeed(){
  posts=data.map(p=>({...p,n:['likes','comments','shares'].map(k=>p[k]?.[0]?.count||0),liked:has(l,p.id),saved:has(v,p.id)}));paintFeed()}
 async function upload(file,tag){
  if(!file?.size)return null;if(!file.type.startsWith('image/')||file.size>10e6)throw new Error('Pick an image under 10 MB.');
- const im=await createImageBitmap(file),r=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
- const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.85)),path=`${me.id}/${tag}-${Date.now()}.jpg`;
- const{error}=await sb.storage.from('chat-images').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;
- return sb.storage.from('chat-images').getPublicUrl(path).data.publicUrl}
+ return put(`${me.id}/${tag}-${Date.now()}`,await pack(file,tag==='logo'?320:1080),tag==='story'?'86400':undefined)}
 function showStory(list,i){const d=$('#sv'),s=list[i];if(!s)return d.close();
  d.innerHTML=`<i></i><header>${esc(s.author.name)}<span>${s.author_id===me.id?'<button data-del>Delete</button> ':''}<button aria-label="Close story">✕</button></span></header><img src="${safe(s.image_url)}" alt="Story">`;
- if(!d.open)d.showModal();d.onclick=async e=>{if(e.target.closest('[data-del]')){if(!confirm('Delete this story?'))return;const{data,error}=await sb.from('stories').delete().eq('id',s.id).select();if(error||!data?.length)return toast('Couldn’t delete. Run flowspeek-profile.sql first.');d.close();return route()}e.target.closest('button')?d.close():showStory(list,i+1)};d.querySelector('i').onanimationend=()=>showStory(list,i+1)}
+ if(!d.open)d.showModal();d.onclick=async e=>{if(e.target.closest('[data-del]')){if(!confirm('Delete this story?'))return;const{data,error}=await sb.from('stories').delete().eq('id',s.id).select();if(error||!data?.length)return toast('Couldn’t delete. Run flowspeek-profile.sql first.');drop(s.image_url);d.close();return route()}e.target.closest('button')?d.close():showStory(list,i+1)};d.querySelector('i').onanimationend=()=>showStory(list,i+1)}
 async function comments(){const{data}=await sb.from('post_comments').select('*,user:profiles!post_comments_user_fkey(name)').eq('post_id',cmPost.id).order('created_at').limit(100);
  $('#cl').innerHTML=(data||[]).map(c=>`<div><b>${esc(c.user?.name||'Classmate')}</b> ${esc(c.body)}</div>`).join('')||'<div class="note">No comments yet.</div>'}
 $('#feed').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,p=posts.find(x=>x.id===t.closest('.post')?.dataset.id);
@@ -777,8 +1092,8 @@ $('#feed').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;c
   const{error}=await(on?tb.insert({post_id:p.id,user_id:me.id}):tb.delete().eq('post_id',p.id).eq('user_id',me.id));if(error){p[key]=on;toast('That didn’t save. Try again.');loadFeed()}return}
  if(a==='share'){const text=p.body||p.image_url;try{if(navigator.share)await navigator.share({title:'FlowSpeek',text});else{await navigator.clipboard.writeText(text);toast('Post copied.')}}catch{return}
   await sb.from('post_shares').upsert({post_id:p.id,user_id:me.id},{ignoreDuplicates:true});return loadFeed()}
- if(a==='menu'){const own=p.author_id===me.id||admins.has(me.id);$('#mnb').innerHTML=(p.is_ad?'':'<button class="go2" data-m="view">View profile</button>')+(own?'<button data-m="del">Delete post</button>':'')+'<button data-x>Cancel</button>';
-  $('#mnb').onclick=async ev=>{const m=ev.target.dataset.m;if(ev.target.matches('button'))$('#mn').close();if(m==='view')go('profile/'+p.author_id);if(m==='del'&&confirm('Delete this post?')){const{error}=await sb.from('posts').delete().eq('id',p.id);if(error)return toast(error.message);loadFeed()}};$('#mn').showModal()}};
+ if(a==='menu'){const own=!p._biz&&(p.author_id===me.id||admins.has(me.id));$('#mnb').innerHTML=(p.is_ad?'':'<button class="go2" data-m="view">View profile</button>')+(own?'<button data-m="del">Delete post</button>':'')+'<button data-x>Cancel</button>';
+  $('#mnb').onclick=async ev=>{const m=ev.target.dataset.m;if(ev.target.matches('button'))$('#mn').close();if(m==='view')go('profile/'+p.author_id);if(m==='del'&&confirm('Delete this post?')){const{error}=await sb.from('posts').delete().eq('id',p.id);if(error)return toast(error.message);drop(p.image_url,p.sponsor_logo_url);loadFeed()}};$('#mn').showModal()}};
 function compose(){if(sample)return toast('Run flowspeek-feed.sql first, then you can post.');$('#adl').hidden=!admins.has(me.id);$('#pc').showModal()}
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-x]'))d.close()}));
 $('#pf2').onchange=e=>{if(e.target.name==='is_ad')$('#adf').hidden=!e.target.checked};
@@ -788,7 +1103,7 @@ $('#pf2').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b
   const{error}=await sb.from('posts').insert({author_id:me.id,body,image_url:await upload(f.get('pic'),'post'),location:f.get('location').trim()||null,is_ad:ad,sponsor_name:ad?f.get('sponsor').trim():null,link_url:ad&&f.get('link')||null,sponsor_logo_url:ad?await upload(f.get('logo'),'logo'):null});
   if(error)throw error;e.target.reset();$('#adf').hidden=true;$('#pc').close();toast('Posted.');loadFeed()}catch(err){toast(err.message)}b.disabled=false};
 $('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const{error}=await sb.from('stories').insert({author_id:me.id,image_url:await upload(f,'story')});if(error)throw error;toast('Story added. On home for 24 hours, on your profile until you delete it.');route()}catch(err){toast(err.message)}};
+ try{const{error}=await sb.from('stories').insert({author_id:me.id,image_url:await upload(f,'story')});if(error)throw error;toast('Story added. It disappears after 24 hours.');route()}catch(err){toast(err.message)}};
 $('#cmf').onsubmit=async e=>{e.preventDefault();const i=e.target.c,body=i.value.trim();if(!body)return;const{error}=await sb.from('post_comments').insert({post_id:cmPost.id,user_id:me.id,body});if(error)return toast(error.message);i.value='';await comments();loadFeed()};
 
 /* ---------- profile page ---------- */
@@ -814,7 +1129,7 @@ async function loadProfile(id){
   sug=[...new Map([...(b.data||[]),...(a.data||[])].map(x=>[x.id,x])).values()].filter(x=>['none','in'].includes(relation(x.id))&&!skip.includes(x.id)).slice(0,2);
   $('#bdot').hidden=!(incoming.length||$('#alerts').children.length)}
  const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
- const acts=own?`<button data-p="edit">${icon('edit')}Edit Profile</button><button data-p="req">${icon('req')}Requests</button>`
+ const acts=own?`<button data-p="edit">${icon('edit')}Edit Profile</button><button data-p="req">${icon('req')}Requests</button>${(ad.data?.length||lockAdmin)?'<button data-bzad="1">📢 Ad approvals<span class="bzn" hidden></span></button>':''}`
   :rel==='friend'?`<button data-p="msg" data-u="${id}">Message</button>`:`<button data-p="follow" data-u="${id}" ${rel==='sent'?'disabled':''}>${rel==='sent'?'Requested':'Follow'}</button>`;
  const hl=(own?'<button data-p="add"><span>+</span>Add Story</button>':'')+mine.map((s,i)=>`<button data-p="story" data-i="${i}"><span style="background-image:url(${safe(s.image_url)})"></span>Story-${i+1}</button>`).join('');
  box.innerHTML=`<div class="p-h"><div class="p-av ${own||online.has(id)?'on':''}">${face(p,p.name)}</div><div><h2>${esc(p.name)}${ad.data?.length?'<span class="vf" title="Verified">✓</span>':''}</h2><div class="p-st"><div><b>${num(pc.count||0)}</b>Posts</div><button ${own?'data-p="friends"':''}><b>${typeof friends==='number'?num(friends):friends}</b>Friends</button></div></div></div>
@@ -1071,6 +1386,247 @@ $('#lkt').onclick=()=>{
  adminLock({new_enabled:true,new_launch:t.toISOString()},'Lock is back on.')};
 
 gateCheck().then(ok=>ok&&startApp());
+</script>
+<script>
+/* =====================================================================
+   g5 MOTION LAYER (js)
+   Purely additive: observes the DOM the app already renders and adds
+   classes / small effects. Wrapped so a failure here can never break
+   the chat app itself.
+   ===================================================================== */
+(()=>{try{
+const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),FINE=matchMedia('(pointer:fine)');
+const reduced=()=>RM.matches;
+const app=q('#app'),auth=q('#auth'),list=q('#list'),feed=q('#feed'),pp=q('#pp'),msgs=q('#msgs'),sub=q('#sub');
+let enterAt=-1e9;
+const page=()=>app.dataset.page||'home';
+const curTab=()=>typeof tab==='string'?tab:'';
+const curId=()=>(typeof cur!=='undefined'&&cur)?cur.id:'';
+const shake=el=>{if(!el||reduced()||!el.animate)return;
+ el.animate([{translate:'0 0'},{translate:'-10px 0'},{translate:'9px 0'},{translate:'-6px 0'},{translate:'3px 0'},{translate:'0 0'}],{duration:480,easing:'ease-out'})};
+
+/* ---------- landing: floating orbs, form stagger, mode swap, error shake ---------- */
+const art=q('.art');
+if(art&&!reduced()){for(let i=0;i<9;i++){const o=document.createElement('span');o.className='orb';
+ o.style.cssText=`--x:${(6+i*10.5+Math.random()*4).toFixed(1)}%;--s:${8+Math.floor(Math.random()*16)}px;--t:${14+Math.floor(Math.random()*10)}s;--d:-${Math.floor(Math.random()*20)}s;--dx:${Math.floor(Math.random()*80-40)}px`;
+ art.append(o)}}
+qa('#af>*').forEach((el,i)=>el.style.setProperty('--i',i));
+setTimeout(()=>auth.classList.add('live'),1800);
+const replay=el=>{if(!el)return;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')};
+q('#as')?.addEventListener('click',()=>['#ah','#asub','#abt','.swt'].forEach(s=>replay(q(s))));
+const toastEl=q('#toast');
+if(toastEl)new MutationObserver(()=>{if(toastEl.classList.contains('on')&&!auth.hidden)shake(q('.card'))}).observe(toastEl,{attributes:true,attributeFilter:['class']});
+
+/* pointer parallax for the landing art + a soft light that follows the cursor over the card */
+if(FINE.matches&&!reduced()&&art){
+ let tx=0,ty=0,cx=0,cy=0,raf=0;const card=q('.card');
+ const step=()=>{cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;art.style.setProperty('--px',cx.toFixed(3));art.style.setProperty('--py',cy.toFixed(3));
+  raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.002?requestAnimationFrame(step):0};
+ addEventListener('pointermove',e=>{if(auth.hidden)return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;
+  if(card){const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  if(!raf)raf=requestAnimationFrame(step)},{passive:true});
+}
+
+/* ---------- auth -> app: a short welcome curtain, then the shell cascades in ---------- */
+const curtain=()=>{const c=document.createElement('div');c.className='curtain';c.setAttribute('aria-hidden','true');
+ c.innerHTML='<span class="lg"></span>';document.body.append(c);setTimeout(()=>c.remove(),1400)};
+new MutationObserver(()=>{if(app.hidden||app.classList.contains('enter'))return;
+ app.classList.add('enter');enterAt=performance.now();if(!reduced())curtain();setTimeout(()=>app.classList.remove('enter'),2600)}
+).observe(app,{attributes:true,attributeFilter:['hidden']});
+
+/* ---------- entrances that play once per view change (not on every re-render) ---------- */
+const wait=()=>Math.max(0,enterAt+620-performance.now())/1000;
+function stagger(nodes,{step=.05,cap=9,offset=0,elapsed=0,cls='anim-in'}={}){
+ if(reduced())return;const w=wait()+offset;
+ [...nodes].forEach((el,i)=>{if(el.nodeType!==1)return;el.style.animationDelay=(w+Math.min(i,cap)*step-elapsed).toFixed(3)+'s';el.classList.add(cls)})}
+let epoch=0,sigList=null,listAt=0,feedEp=-1,ppEp=-1;
+// every route() call re-sets data-page, which is our signal that the user navigated
+new MutationObserver(()=>{epoch++;if(['home','profile','edit'].includes(page()))sigList=null})
+ .observe(app,{attributes:true,attributeFilter:['data-page']});
+// chat list / rooms / find / requests: animate when the visible list changes, but keep a
+// presence-driven re-render in the first second on the same timeline instead of cutting it off
+new MutationObserver(()=>{const s=page()+'|'+curTab(),now=performance.now();
+ if(s!==sigList){sigList=s;listAt=now;stagger(list.children)}
+ else if(now-listAt<1100)stagger(list.children,{elapsed:(now-listAt)/1000});
+ qa('#list .ill').forEach(el=>el.style.animationDelay=`-${(performance.now()%5000).toFixed(0)}ms`)
+}).observe(list,{childList:true});
+new MutationObserver(()=>{if(feedEp===epoch||!feed.querySelector('.stories,.post'))return;feedEp=epoch;
+ stagger(feed.querySelectorAll('.st-i'),{step:.06,cap:8});
+ stagger([...feed.children].filter(el=>!el.classList.contains('stories')),{step:.08,cap:6,offset:.18})
+}).observe(feed,{childList:true});
+// profile: sections cascade in, stat numbers count up
+const countUp=el=>{const t=el.textContent.trim();if(!/^\d+$/.test(t)||+t<2||reduced())return;
+ const n=+t,t0=performance.now(),d=800;el.textContent='0';
+ (function f(now){const p=Math.min(1,(now-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
+new MutationObserver(()=>{if(ppEp===epoch||!pp.querySelector('.p-h'))return;ppEp=epoch;
+ stagger(pp.children,{step:.07,cap:7});stagger(pp.querySelectorAll('.sgs>*,.p-hl>*'),{step:.05,cap:6,offset:.3});
+ qa('#pp .p-st b').forEach(countUp)
+}).observe(pp,{childList:true});
+
+/* ---------- sliding indicators (tab underline, bottom-nav bubble) ---------- */
+function ink(host,cls,find,pad){if(!host)return;
+ const el=document.createElement('i');el.className=cls;el.setAttribute('aria-hidden','true');cls==='bnink'?host.prepend(el):host.append(el);
+ let placed=false;
+ const place=()=>{const a=find();if(!a||!a.offsetWidth){el.classList.remove('on');return}
+  el.style.setProperty('--x',(a.offsetLeft+pad)+'px');el.style.setProperty('--w',(a.offsetWidth-pad*2)+'px');el.classList.add('on');
+  if(!placed){placed=true;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('ready')))}};
+ new MutationObserver(place).observe(host,{attributes:true,subtree:true,attributeFilter:['aria-selected','aria-current']});
+ if(window.ResizeObserver)new ResizeObserver(place).observe(host);
+ addEventListener('resize',place);place()}
+const tabs=q('.tabs'),bn=q('.bn');
+ink(tabs,'tabink',()=>tabs.querySelector('button[aria-selected=true]'),6);
+ink(bn,'bnink',()=>bn.querySelector('.nv[aria-current=true]'),7);
+
+/* ---------- chat: skeleton while loading, messages, typing, header ---------- */
+if(typeof open==='function'&&msgs){const _open=open;let pending=0;
+ open=async function(id){pending++;msgs.dataset.load='1';
+  try{return await _open.apply(this,arguments)}finally{if(--pending<=0){pending=0;delete msgs.dataset.load}}}}
+// first load stacks up many bubbles at once: only the last dozen animate, in a quick cascade
+new MutationObserver(recs=>{const added=[];
+ recs.forEach(r=>r.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.classList.contains('tb'))added.push(n)}));
+ if(!added.length)return;hideTyping();
+ if(added.length>3){const keep=12;added.forEach((n,i)=>{const k=added.length-i;
+  if(k>keep)n.style.animation='none';else n.style.animationDelay=((keep-k)*.035).toFixed(3)+'s'})}
+}).observe(msgs,{childList:true});
+let tb=null;
+function showTyping(){if(tb&&tb.isConnected)return;
+ tb=document.createElement('div');tb.className='m tb';tb.setAttribute('aria-hidden','true');tb.innerHTML='<i></i><i></i><i></i>';
+ const near=msgs.scrollHeight-msgs.scrollTop-msgs.clientHeight<140;msgs.append(tb);if(near)msgs.scrollTop=msgs.scrollHeight}
+function hideTyping(){if(tb){tb.remove();tb=null}}
+if(sub)new MutationObserver(()=>{const t=sub.textContent;
+ if(/ is typing…$/.test(t)){const name=t.replace(/ is typing…$/,'');sub.textContent='';sub.append(document.createTextNode(name+' is typing'));
+  const d=document.createElement('span');d.className='td';d.innerHTML='<i></i><i></i><i></i>';sub.append(d);sub.dataset.typing='1';showTyping()}
+ else if(!sub.querySelector('.td')){delete sub.dataset.typing;hideTyping()}
+}).observe(sub,{childList:true,characterData:true,subtree:true});
+// header swaps when the conversation changes (head() also runs on presence, so compare ids)
+let lastRoom='';const hn=q('#hn');
+if(hn)new MutationObserver(()=>{const id=curId();if(id===lastRoom)return;lastRoom=id;
+ const hd=q('#pane .hd');if(hd){hd.classList.remove('swap');void hd.offsetWidth;hd.classList.add('swap')}}
+).observe(hn,{childList:true,characterData:true,subtree:true});
+q('#cf')?.addEventListener('submit',()=>{if(!q('#in').value.trim())return;const b=q('.snd');b.classList.remove('fly');void b.offsetWidth;b.classList.add('fly')},true);
+
+/* ---------- tactile: ripple on buttons, burst on like / save ---------- */
+const RIP='.go,.cta,.go2,.pill,.p-act button,.sg .fw,.ng button,.snd';
+document.addEventListener('pointerdown',e=>{if(reduced())return;const b=e.target.closest&&e.target.closest(RIP);if(!b||b.disabled)return;
+ const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,x=document.createElement('span');
+ x.className='rip';x.style.cssText=`--s:${s}px;--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px`;b.append(x);
+ x.addEventListener('animationend',()=>x.remove());setTimeout(()=>x.remove(),900)},{passive:true});
+const COLS=['#8f6cf0','#f45fcd','#5bb5f2','#ffb13d'];
+function burst(btn){if(reduced())return;btn.classList.remove('burst');void btn.offsetWidth;btn.classList.add('burst');
+ for(let i=0;i<8;i++){const s=document.createElement('i'),a=i/8*Math.PI*2+Math.random()*.4,d=22+Math.random()*10;
+  s.className='spk';s.style.cssText=`--dx:${(Math.cos(a)*d).toFixed(1)}px;--dy:${(Math.sin(a)*d).toFixed(1)}px;--c:${COLS[i%4]}`;
+  btn.append(s);setTimeout(()=>s.remove(),750)}
+ setTimeout(()=>btn.classList.remove('burst'),800)}
+// the app's own handler swaps the post's HTML before this runs, so look the button up again.
+// Only burst when the state really flipped off -> on (sample mode leaves posts unchanged).
+let wasOn=false;
+feed.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a=like],[data-a=save]');
+ wasOn=!!t&&t.getAttribute('aria-pressed')==='true'},true);
+feed.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a=like],[data-a=save]');if(!t||wasOn)return;
+ const id=t.closest('.post')?.dataset.id;if(!id)return;
+ const n=feed.querySelector(`.post[data-id="${CSS.escape(id)}"] [data-a="${t.dataset.a}"]`);
+ if(n&&n.getAttribute('aria-pressed')==='true')burst(n)});
+}catch(err){console.warn('FlowSpeek motion layer:',err)}})();
+</script>
+<script>
+/* ===== g6 BUSINESS PANEL (js) ===== */
+(()=>{try{
+const q=s=>document.querySelector(s),H=esc,ADS={};
+const CATS=['Food & Cafe','Fitness & Sports','Print & Stationery','Hostels & PG','Salon & Beauty','Coaching','Clothing','Other'];
+const B={view:'auth',mode:'in',kind:'post',ads:[],ev:{},prof:null,pend:[],user:null};
+const root=document.createElement('section');root.id='biz';root.hidden=true;
+root.innerHTML='<div class="bz-top"><span class="lg"></span><b>flowspeek <i>for business</i></b><button data-z="out" title="Sign out" hidden>⎋</button><button data-z="x" aria-label="Close">✕</button></div><div id="bzb"></div>';
+document.body.append(root);
+const go2=u=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.click()};
+const cnt=(id,t)=>(B.ev[id]||[]).filter(x=>x===t).length,tot=t=>B.ads.reduce((n,a)=>n+cnt(a.id,t),0);
+const shrink=f=>pack(f,1080);
+const adRow=(a,rev)=>`<div class="bz-ad">${a.image_url?`<img src="${H(a.image_url)}" alt="">`:'<div class="ph0"></div>'}<div><span class="chip ${a.status}">${a.status}</span><span class="chip">${a.kind}</span><b>${H(a.title||a.biz_name)}</b>
+<small>${rev?H(a.biz_name)+' · ':''}${rev?'':`👁 ${cnt(a.id,'view')} · 💬 ${cnt(a.id,'wa')} · 📞 ${cnt(a.id,'call')} · 📍 ${cnt(a.id,'map')}`}</small>
+<div class="row2">${rev?`<button data-z="ok" data-i="${a.id}">Approve</button><button data-z="no" data-i="${a.id}">Reject</button>`:`<button data-z="del" data-i="${a.id}">Delete</button>`}</div></div></div>`;
+const revRow=a=>`<div class="bz-r">${a.image_url?`<img src="${H(a.image_url)}" alt="">`:''}<div class="bz-rb"><div><span class="chip ${a.status}">${a.status}</span><span class="chip">${a.kind}</span></div><small>${H(a.biz_name)} · ${H(new Date(a.created_at).toLocaleDateString())}</small><b>${H(a.title||'')}</b>${a.body?`<p>${H(a.body)}</p>`:''}${a.offer_text?`<div class="bzo">🎟 ${H(a.offer_text)}${a.offer_code?' · code '+H(a.offer_code):''}</div>`:''}${a.event_at?`<div class="bzo">📅 ${H(new Date(a.event_at).toLocaleString())}${a.venue?' · '+H(a.venue):''}</div>`:''}<small>${[a.whatsapp&&'WhatsApp '+H(a.whatsapp),a.phone&&'Call '+H(a.phone)].filter(Boolean).join(' · ')}</small>
+<div class="row2">${a.status!=='approved'?`<button data-z="ok" data-i="${a.id}">Approve</button>`:''}${a.status!=='rejected'?`<button data-z="no" data-i="${a.id}">${a.status==='approved'?'Take down':'Reject'}</button>`:''}</div></div></div>`;
+const V={
+auth:()=>`<div class="bz-c"><h2>${B.mode==='in'?'Business sign in':'Advertise to local students'}</h2><p class="bzm">Reach college students near you. Free during the pilot.</p>
+<form id="bza">${B.mode==='up'?`<input name="name" placeholder="Shop / business name" required maxlength="40"><select name="category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input name="whatsapp" inputmode="tel" placeholder="WhatsApp number with country code, e.g. 919876543210" required><input name="phone" inputmode="tel" placeholder="Call number (optional)"><input name="address" placeholder="Area, e.g. Hanamkonda"><input name="maps" type="url" placeholder="Google Maps link (optional)">`:''}
+<input name="email" type="email" placeholder="Email" required autocomplete="email"><input name="pw" type="password" minlength="6" placeholder="Password" required><button class="bz-p">${B.mode==='in'?'Sign in':'Create business account'}</button></form>
+<p class="bzm"><button class="bz-l" data-z="mode">${B.mode==='in'?'New here? Create a business account':'Have an account? Sign in'}</button></p></div>`,
+dash:()=>`<div class="bz-c"><h2>${H(B.prof?.name||'Your business')}</h2><div class="bz-g"><div><b>${tot('view')}</b><small>Views</small></div><div><b>${tot('wa')}</b><small>WhatsApp</small></div><div><b>${tot('call')}</b><small>Calls</small></div><div><b>${tot('map')}</b><small>Directions</small></div></div>
+<button class="bz-p" data-z="new">＋ Create an ad</button><h3>Your ads</h3>${B.ads.map(a=>adRow(a)).join('')||'<p class="bzm">No ads yet. New ads are reviewed before students see them.</p>'}
+<h3>Plans</h3><div class="bzp"><div><b>Starter</b><em>Free</em><small>1 live ad · basic stats</small></div><div class="hot"><b>Growth</b><em>₹499/mo</em><small>5 live ads · offers &amp; events · priority review</small></div><div><b>Pro</b><em>₹1,499/mo</em><small>Unlimited ads · top-of-feed slot · monthly report</small></div></div><p class="bzm">Preview only. Everything is free during the pilot and no payments are taken.</p></div>`,
+form:()=>{const p=B.prof||{},k=B.kind;return`<div class="bz-c"><button class="bz-l" data-z="back" style="justify-self:start">← Back</button><h2>New ad</h2>
+<div class="kinds">${['post','offer','event'].map(x=>`<button type="button" data-z="kind" data-k="${x}" aria-pressed="${x===k}">${{post:'Post',offer:'Offer',event:'Event'}[x]}</button>`).join('')}</div>
+<form id="bzf"><input name="title" placeholder="Headline" required maxlength="60"><textarea name="body" rows="3" maxlength="300" placeholder="Caption"></textarea><input name="img" type="file" accept="image/*">
+${k==='offer'?'<input name="offer_text" placeholder="Offer, e.g. 20% off for students" required maxlength="50"><input name="offer_code" placeholder="Code to show at the shop, e.g. FLOW20" maxlength="20">':''}
+${k==='event'?'<input name="event_at" type="datetime-local" required><input name="venue" placeholder="Venue" maxlength="60">':''}
+<input name="whatsapp" value="${H(p.whatsapp||'')}" placeholder="WhatsApp (with country code)"><input name="phone" value="${H(p.phone||'')}" placeholder="Call number"><input name="maps" value="${H(p.maps_url||'')}" type="url" placeholder="Google Maps link">
+<button class="bz-p">Submit for review</button></form><p class="bzm">An admin approves every ad before students can see it.</p></div>`},
+review:()=>`<div class="bz-c"><h2>Ad approvals</h2><div class="kinds">${['pending','approved','rejected'].map(r=>`<button type="button" data-z="rv" data-r="${r}" aria-pressed="${B.rv===r}">${{pending:'Pending',approved:'Live',rejected:'Rejected'}[r]}</button>`).join('')}</div>${B.pend.map(revRow).join('')||'<p class="bzm">Nothing here.</p>'}</div>`};
+const rend=()=>{q('#bzb').innerHTML=V[B.view]();root.querySelector('[data-z=out]').hidden=!B.user||B.admin;q('#bzb').scrollTop=0;root.scrollTo(0,0)};
+async function loadMine(){const u=B.user.id,[a]=await Promise.all([sb.from('biz_ads').select('*').eq('biz_id',u).order('created_at',{ascending:false})]);
+ B.ads=a.data||[];B.ev={};if(B.ads.length){const{data}=await sb.rpc('biz_stats');(data||[]).forEach(e=>B.ev[e.ad_id]=(B.ev[e.ad_id]||[]).concat(Array(+e.n).fill(e.type)))}}
+async function bizStart(user){B.user=user;root.hidden=false;document.body.style.overflow='hidden';
+ let{data:p}=await sb.from('biz_profiles').select('*').eq('id',user.id).maybeSingle();const m=user.user_metadata||{};
+ if(!p){const row={id:user.id,name:m.name||'My business',category:m.category,whatsapp:m.whatsapp,phone:m.phone,address:m.address,maps_url:m.maps};const r=await sb.from('biz_profiles').upsert(row).select().single();p=r.data||row}
+ B.prof=p;await loadMine();B.view='dash';rend()}
+window.bizStart=bizStart;if(window.__bizPending)bizStart(window.__bizPending);
+async function bizOpen(){root.hidden=false;document.body.style.overflow='hidden';const{data:{user}}=await sb.auth.getUser();
+ if(user&&user.user_metadata?.role==='business')return bizStart(user);
+ if(user){const{data}=await sb.from('app_admins').select('user_id').eq('user_id',user.id);if(data&&data.length)return openReview();toast('Sign in with a business account to continue.')}
+ B.view='auth';rend()}
+async function loadRev(){B.pend=(await sb.from('biz_ads').select('*').eq('status',B.rv).order('created_at',{ascending:B.rv==='pending'})).data||[]}
+async function openReview(){const{data:{user}}=await sb.auth.getUser();B.user=user;B.admin=true;B.rv='pending';root.hidden=false;document.body.style.overflow='hidden';B.view='review';await loadRev();rend()}
+async function badge(){const n=q('.bzn');if(!n)return;const{count}=await sb.from('biz_ads').select('id',{count:'exact',head:true}).eq('status','pending');n.textContent=count||'';n.hidden=!count}
+q('#pp').addEventListener('click',e=>{if(e.target.closest('[data-bzad]'))openReview()});
+new MutationObserver(badge).observe(q('#pp'),{childList:true});
+const close=()=>{B.admin=false;badge();root.hidden=true;document.body.style.overflow='';if(location.hash==='#biz')history.replaceState(null,'',location.pathname)};
+root.addEventListener('click',async e=>{const b=e.target.closest('[data-z]');if(!b)return;const z=b.dataset.z;
+ if(z==='x')return close();
+ if(z==='out'){await sb.auth.signOut();B.user=null;close();return location.reload()}
+ if(z==='rv'){B.rv=b.dataset.r;await loadRev();return rend()}
+ if(z==='mode'){B.mode=B.mode==='in'?'up':'in';return rend()}
+ if(z==='new'){B.kind='post';B.view='form';return rend()}
+ if(z==='back'){B.view=B.user?.user_metadata?.role==='business'?'dash':'review';return rend()}
+ if(z==='kind'){B.kind=b.dataset.k;const t=q('#bzf [name=title]').value,c=q('#bzf [name=body]').value;rend();q('#bzf [name=title]').value=t;q('#bzf [name=body]').value=c;return}
+ if(z==='del'&&confirm('Delete this ad?')){const{error}=await sb.from('biz_ads').delete().eq('id',b.dataset.i);if(error)return toast(error.message);drop(B.ads.find(a=>a.id===b.dataset.i)?.image_url);await loadMine();return rend()}
+ if(z==='ok'||z==='no'){const{error}=await sb.from('biz_ads').update({status:z==='ok'?'approved':'rejected'}).eq('id',b.dataset.i);if(error)return toast(error.message);
+  B.pend=B.pend.filter(a=>a.id!==b.dataset.i);toast(z==='ok'?'Approved — it is live.':'Not live.');rend()}});
+root.addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),btn=e.target.querySelector('.bz-p');btn.disabled=true;
+ try{
+  if(e.target.id==='bza'){let r;
+   if(B.mode==='in'){r=await sb.auth.signInWithPassword({email:f.email,password:f.pw});if(r.error)throw r.error;
+    const{data:{user}}=await sb.auth.getUser();if(user.user_metadata?.role!=='business'){await sb.auth.signOut();throw Error('This is not a business account. Use the student sign in.')}return bizStart(user)}
+   r=await sb.auth.signUp({email:f.email,password:f.pw,options:{data:{role:'business',name:f.name,category:f.category,whatsapp:f.whatsapp,phone:f.phone,address:f.address,maps:f.maps}}});if(r.error)throw r.error;
+   if(r.data.session)return bizStart(r.data.user);toast('Account created. Confirm your email, then sign in.');B.mode='in';return rend()}
+  if(e.target.id==='bzf'){let image_url=null;const file=e.target.img.files[0];
+   if(file){const blob=await shrink(file),url=await put(`${B.user.id}/ad-${Date.now()}`,blob);image_url=url}
+   const row={biz_id:B.user.id,biz_name:B.prof.name,kind:B.kind,title:f.title,body:f.body||null,image_url,whatsapp:f.whatsapp||null,phone:f.phone||null,maps_url:f.maps||null,status:'pending'};
+   if(B.kind==='offer'){row.offer_text=f.offer_text;row.offer_code=f.offer_code||null}
+   if(B.kind==='event'){row.event_at=new Date(f.event_at).toISOString();row.venue=f.venue||null}
+   const{error}=await sb.from('biz_ads').insert(row);if(error)throw error;toast('Sent for review. It goes live once approved.');await loadMine();B.view='dash';rend()}
+ }catch(err){toast(err.message||'Something went wrong');btn.disabled=false}});
+/* entry points: link on the sign-in page, and #biz (admins review ads here) */
+const sw=q('#as')?.closest('p');if(sw){const l=document.createElement('p');l.className='sw';l.innerHTML='<button type="button" id="bzl">Own a local business? Advertise on flowspeek →</button>';sw.after(l);l.onclick=bizOpen}
+addEventListener('hashchange',()=>{if(location.hash==='#biz')bizOpen()});if(location.hash==='#biz')setTimeout(bizOpen,300);
+/* student feed: approved ads appear as Sponsored cards, one in every five */
+const cta=a=>`<div class="bzc">${a.offer_text?`<div class="bzo">🎟 Student offer: <b>${H(a.offer_text)}</b>${a.offer_code?` · code <code>${H(a.offer_code)}</code>`:''}</div>`:''}${a.event_at?`<div class="bzo">📅 ${H(new Date(a.event_at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'}))}${a.venue?' · '+H(a.venue):''}</div>`:''}
+<div class="bzb">${a.whatsapp?`<button data-bz="wa" data-ad="${a.id}">WhatsApp</button>`:''}${a.phone?`<button data-bz="call" data-ad="${a.id}">Call</button>`:''}${a.maps_url?`<button data-bz="map" data-ad="${a.id}">Directions</button>`:''}</div></div>`;
+const mapAd=a=>(ADS[a.id]=a,{_biz:1,id:'ad-'+a.id,is_ad:true,sponsor_name:a.biz_name,body:[a.title,a.body].filter(Boolean).join('\n'),image_url:a.image_url,created_at:a.created_at,n:[0,0,0],cta:cta(a)});
+const DEMO=mapAd({id:'demo',_demo:1,biz_name:'Brew & Bite Café',title:'Student offer ☕',body:'Cold coffee + sandwich combo, 2 minutes from campus.',offer_text:'20% off',offer_code:'FLOW20',whatsapp:'919999999999',phone:'919999999999',maps_url:'https://maps.google.com',created_at:new Date().toISOString()});
+let bizAds=null;
+async function loadAds(){const{data,error}=await sb.from('biz_ads').select('*').eq('status','approved').order('created_at',{ascending:false}).limit(12);return error?[]:data.map(mapAd)}
+const _pf=paintFeed;
+paintFeed=function(){posts=posts.filter(p=>!p._biz);
+ if(bizAds===null){bizAds=[];loadAds().then(a=>{bizAds=a;if(a.length)paintFeed()})}
+ (bizAds.length?bizAds:sample?[DEMO]:[]).forEach((a,i)=>{posts.splice(Math.min(2+i*5,posts.length),0,a)});
+ return _pf.apply(this,arguments)};
+const log=(id,type)=>{const a=ADS[id];if(!a||a._demo||typeof me==='undefined'||!me)return;sb.from('biz_events').insert({ad_id:id,type}).then(()=>{})};
+const feed=q('#feed');
+feed.addEventListener('click',e=>{const b=e.target.closest('[data-bz]');if(!b)return;const a=ADS[b.dataset.ad],t=b.dataset.bz;if(!a)return;log(a.id,t);
+ const u=t==='wa'?'https://wa.me/'+String(a.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent('Hi! I saw your ad on flowspeek 👋'):t==='call'?'tel:'+String(a.phone).replace(/[^\d+]/g,''):/^https?:\/\//i.test(a.maps_url||'')?a.maps_url:'';if(u)go2(u)});
+const seen=new Set(),io=window.IntersectionObserver&&new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const id=en.target.dataset.id.slice(3);if(!seen.has(id)){seen.add(id);log(id,'view')}io.unobserve(en.target)}),{threshold:.6});
+if(io)new MutationObserver(()=>feed.querySelectorAll('.post[data-id^="ad-"]').forEach(p=>io.observe(p))).observe(feed,{childList:true});
+}catch(err){console.warn('FlowSpeek business panel:',err)}})();
 </script>
 </body>
 </html>
