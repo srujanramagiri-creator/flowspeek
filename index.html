@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FlowSpeek: private chat and community app for college students</title>
 <meta name="theme-color" content="#e8dcfd">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FlowSpeek"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="FlowSpeek is a free chat and community app for college students. Message classmates, join rooms, share posts and stories, and find student offers.">
 <link rel="canonical" href="https://flowspeek.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -1117,7 +1120,7 @@ $('#pp').onclick=async e=>{const t=e.target.closest('[data-p]');if(!t)return;con
  const accept=relation(u)==='in',{error}=await(accept?sb.from('friendships').update({status:'accepted'}).eq('requester',u).eq('addressee',me.id):sb.from('friendships').insert({requester:me.id,addressee:u}));
  if(error){t.disabled=false;return toast(error.message)}
  toast(accept?'You are now friends.':'Request sent.');loadReqDot();if(accept)return route();t.textContent='Requested'};
-$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+'<button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();});
+$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+'<button data-m="notif">Notifications &amp; install</button><button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();if(k==='notif')return window.fsNotif&&window.fsNotif();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();});
 $('#bell').onclick=async()=>{const[n,f]=await Promise.all([sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(10),sb.from('friendships').select('requester').eq('addressee',me.id).neq('status','accepted')]);
  const c=f.data?.length||0,list=n.data||[];
  sheet('<b>Notifications</b>'+(c?`<button data-m="req">${c} friend request${c>1?'s':''}</button>`:'')+list.map(x=>`<div>🔒 ${esc(x.body)}</div>`).join('')+(list.length?'<button data-m="read">Mark all as read</button>':'')+(c||list.length?'':'<div class="note">You’re all caught up.</div>'),
@@ -1690,6 +1693,61 @@ function newPassword(){
 const _lr=loadRooms;let askedFor;
 loadRooms=async function(){await _lr.apply(this,arguments);if(askedFor===me.id)return;askedFor=me.id;
  const{data:{session}}=await sb.auth.getSession();if(session?.user?.user_metadata?.must_change)newPassword()};
+})();
+</script>
+<script>
+/* Install + push notifications. Needs sw.js, manifest.webmanifest and the icons next to this file, plus flowspeek_push_setup_v1.sql and the send-push function. */
+(()=>{
+const VAPID='BNQ3FyhdwRPr1iWODulseSF5aI3dgEHmiROVov3jXJuD1Bs5-8dgpXb0zXWcnntrgZt3MmIQ4KjCXgmht6PlaBc';   // the PUBLIC key from: npx web-push generate-vapid-keys
+const CAN='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!/^PASTE/.test(VAPID);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let reg=null,deferred=null;
+safeStore.setItem('fs_visits',(+safeStore.getItem('fs_visits')||0)+1);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ navigator.serviceWorker.register('sw.js').then(r=>{reg=r}).catch(e=>console.warn('FlowSpeek service worker',e));
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='nav'&&typeof me!=='undefined'&&me)go(e.data.page)})}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+addEventListener('appinstalled',()=>{deferred=null});
+const key=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const ready=()=>Promise.race([reg?Promise.resolve(reg):navigator.serviceWorker.ready,new Promise((_,no)=>setTimeout(()=>no(new Error('Notifications need a moment. Try again.')),4000))]);
+const current=async()=>(await ready()).pushManager.getSubscription();
+async function subscribe(){const r=await ready(),s=(await r.pushManager.getSubscription())||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(VAPID)}),j=s.toJSON();
+ const{error}=await sb.rpc('register_push',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ua:navigator.userAgent.slice(0,200)});if(error)throw error;safeStore.setItem('fs_push','1')}
+async function unsubscribe(){const s=await current();if(s){await sb.rpc('unregister_push',{p_endpoint:s.endpoint});await s.unsubscribe()}safeStore.setItem('fs_push','0')}
+const DEF={dms:true,requests:true,comments:true,likes:true};
+const getPrefs=async()=>{const{data}=await sb.from('push_prefs').select('*').eq('user_id',me.id).maybeSingle();return{...DEF,...(data||{})}};
+const dlg=h=>{const d=document.createElement('dialog');d.className='e2e';d.innerHTML=h;document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d};
+window.fsNotif=()=>{const d=dlg('<form method="dialog"><h3>Notifications</h3><p>Loading…</p></form>'),f=d.querySelector('form');
+ const paint=async()=>{
+  const perm=CAN?Notification.permission:'none',sub=CAN&&perm==='granted'?await current().catch(()=>null):null,on=!!sub&&safeStore.getItem('fs_push')!=='0',pr=await getPrefs().catch(()=>DEF);
+  let h='<h3>Notifications</h3>';
+  if(ios&&!standalone)h+='<p>On iPhone, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open FlowSpeek from your Home Screen and come back here to turn notifications on.</p>';
+  else if(!CAN)h+='<p>Notifications aren’t available in this browser.</p>';
+  else if(perm==='denied')h+='<p>Notifications are blocked for this site. Allow them in your browser’s site settings, then come back.</p>';
+  else h+=`<button type="button" class="go" id="np">${on?'Turn off on this device':'Turn on notifications'}</button>`;
+  if(on)h+=[['dms','Messages'],['requests','Friend requests'],['comments','Comments on my posts'],['likes','Likes on my posts']].map(([k,l])=>`<label><input type="checkbox" data-k="${k}" ${pr[k]?'checked':''}> ${l}</label>`).join('');
+  if(deferred&&!standalone)h+='<button type="button" id="ni">Install FlowSpeek</button>';
+  f.innerHTML=h+'<button value="">Close</button>';
+  const np=f.querySelector('#np');if(np)np.onclick=async()=>{np.disabled=true;
+   try{if(on)await unsubscribe();else if(Notification.permission==='granted'||await Notification.requestPermission()==='granted')await subscribe()}catch(x){toast(x.message||'Could not change notifications.')}paint()};
+  f.querySelectorAll('[data-k]').forEach(c=>c.onchange=async()=>{const{error}=await sb.from('push_prefs').upsert({user_id:me.id,[c.dataset.k]:c.checked});if(error){toast(error.message);c.checked=!c.checked}});
+  const ni=f.querySelector('#ni');if(ni)ni.onclick=async()=>{const p=deferred;deferred=null;p.prompt();await p.userChoice.catch(()=>{});paint()}};
+ paint()};
+function banner(text,yes,run){if(document.getElementById('pushask'))return;const b=document.createElement('div');b.id='pushask';b.setAttribute('role','region');b.setAttribute('aria-label','Notifications');
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:2500;width:min(92vw,400px);display:grid;gap:10px;padding:14px 16px;border-radius:20px;background:#fffafbf2;border:1px solid #e4d9fb;box-shadow:0 14px 40px #6c35de30;color:#2b2257;font:600 14px/1.4 inherit;backdrop-filter:blur(12px)';
+ b.innerHTML=`<span>${text}</span><span style="display:flex;gap:8px"><button type="button" data-y style="flex:1;padding:10px;border-radius:12px;background:#6c35de;color:#fff;font:700 14px inherit">${yes}</button><button type="button" data-n style="padding:10px 14px;border-radius:12px;background:#f1e9ff;font:600 14px inherit">Not now</button></span>`;
+ b.querySelector('[data-y]').onclick=()=>{b.remove();run()};b.querySelector('[data-n]').onclick=()=>{b.remove();safeStore.setItem('fs_pushask',String(Date.now()+7*864e5))};document.body.append(b)}
+async function sync(){
+ for(let i=0;i<20&&!(typeof me!=='undefined'&&me);i++)await new Promise(r=>setTimeout(r,500));if(typeof me==='undefined'||!me)return;
+ if(ios&&!standalone){if((+safeStore.getItem('fs_visits')||0)>=2&&Date.now()>=(+safeStore.getItem('fs_pushask')||0))banner('Install FlowSpeek on your Home Screen to get notifications.','Show me',window.fsNotif);return}
+ if(!CAN)return;
+ if(Notification.permission==='granted'){if(safeStore.getItem('fs_push')!=='0')try{await subscribe()}catch(x){console.warn('FlowSpeek push',x)}return}
+ if(Notification.permission==='default'&&(+safeStore.getItem('fs_visits')||0)>=2&&Date.now()>=(+safeStore.getItem('fs_pushask')||0))banner('Get notified about messages and friend requests?','Turn on',window.fsNotif)}
+sb.auth.onAuthStateChange((ev,ses)=>{if(ses&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))setTimeout(sync,2000)});
+/* a shared phone must stop getting the previous person's alerts */
+const _so=sb.auth.signOut.bind(sb.auth);
+sb.auth.signOut=async(...a)=>{try{if(CAN){const s=await current();if(s)await sb.rpc('unregister_push',{p_endpoint:s.endpoint})}}catch{}return _so(...a)};
 })();
 </script>
 </body>
