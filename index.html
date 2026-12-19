@@ -326,6 +326,16 @@ dialog .go2:disabled{opacity:.6}
 .sg .fw:disabled{background:#e6dcfb;color:#6f678f}
 .sg .more{position:absolute;right:4px;top:10px}
 #mnb button{padding:11px;text-align:center;font-weight:600}
+#mnb{gap:4px}
+#mnb.ms{gap:2px;padding:2px}
+#mnb.ms button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 16px;border-radius:16px;text-align:left;font:600 16px var(--b);color:var(--ink);transition:background .15s,transform .15s}
+#mnb.ms button svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--ac)}
+#mnb.ms button:hover{background:#f1e9ff}#mnb.ms button:active{transform:scale(.98);background:#e8dcff}
+#mnb.ms button:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+#mnb.ms button[data-m=out],#mnb.ms button[data-m=out] svg{color:#c2335a}#mnb.ms button[data-m=out]:hover{background:#fde7ee}
+#mnb.ms button[data-x]{justify-content:center;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 16px 16px;color:var(--mut)}
+#mnb.ms>b{padding:8px 16px 4px;font:800 18px var(--d)}#mnb.ms>div{padding:8px 16px;font-size:14px}
+@media(prefers-reduced-motion:reduce){#mnb.ms button{transition:none}}
 
 /* ---------- calls ---------- */
 .hd .rt{flex:1;min-width:0}
@@ -770,7 +780,6 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
      <button class="cta" id="psave">Save changes</button>
     </form>
     <div id="pview" class="pf" hidden></div>
-    </form>
     <form id="pwf" class="pf"><b>Change password</b><label>New password<input id="npw" type="password" required minlength="6" autocomplete="new-password"></label><button class="cta alt" id="pwb">Update password</button></form>
      <div id="sow" class="pf"><button type="button" class="cta alt" id="so">Sign out</button></div>
    </div>
@@ -819,7 +828,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tints=['#c9bcf7','#f7cdd9','#aee0f8'],tint=n=>tints[[...(n||'?')].reduce((a,c)=>a+c.charCodeAt(0),0)%3];
 const ini=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@flowspeek.com',TAKEN='Those details can\'t be used. Please check your roll number and phone number once again.';
+const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@flowspeek.com',TAKEN_NAME='That name is already taken. Add your surname or a number.',TAKEN='Those details can\'t be used. Please check your roll number and phone number once again.';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)}
 let me,rooms=[],cur=null,roomCh=null,online=new Set(),tab='chats',tt,lt=0,mode='in',names={},fr=[],found=[],draft={},loginName='',last={};
 
@@ -833,7 +842,10 @@ $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),pw
  try{
   if(mode==='in'){
    if(!h)throw new Error('Enter your name.');
-   const{error}=await sb.auth.signInWithPassword({email:mail(h),password:pw});if(error)throw error}
+   let found=null;try{const r=await sb.rpc('login_email',{p_name:name});if(!r.error&&typeof r.data==='string'&&r.data)found=r.data}catch{}
+   let bad=null;
+   for(const email of new Set([found,mail(h)].filter(Boolean))){const{error}=await sb.auth.signInWithPassword({email,password:pw});bad=error;if(!error)break}
+   if(bad)throw bad}
   else{
    const email=f.get('email').trim().toLowerCase(),roll=f.get('roll').replace(/\s+/g,'').toUpperCase(),phone=f.get('phone').replace(/\D/g,'').slice(-10),branch=f.get('branch').trim(),year=+f.get('year');
    if(h.length<3)throw new Error('Use at least 3 English letters or numbers in your name.');
@@ -842,6 +854,7 @@ $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),pw
    if(!/^[6-9]\d{9}$/.test(phone))throw new Error('Enter a valid 10-digit phone number.');
    const{data:taken,error:ce}=await sb.rpc('identity_check',{p_roll:roll,p_phone:phone,p_email:email});if(ce)throw ce;
    if(taken)throw new Error(TAKEN);
+   try{const r=await sb.rpc('name_available',{p_name:name});if(!r.error&&r.data===false)throw new Error(TAKEN_NAME)}catch(x){if(x.message===TAKEN_NAME)throw x}
    const{data,error}=await sb.auth.signUp({email:mail(h),password:pw,options:{data:{name,branch,year,roll,phone,email}}});if(error)throw error;
    if(!data.session)throw new Error('Turn off "Confirm email" in Supabase Auth > Providers > Email, then try again.');
    const{error:ue}=await sb.rpc('finish_signup',{p_name:name,p_branch:branch,p_year:year,p_roll:roll,p_phone:phone,p_email:email});
@@ -862,7 +875,7 @@ function toSquare(file,size=512){return new Promise((ok,no)=>{const im=new Image
   c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);URL.revokeObjectURL(u);
   c.toBlob(b=>b?ok(b):no(new Error('Could not read that image.')),'image/jpeg',.88)};
  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Could not read that image.'))};im.src=u})}
-function fillForm(){draft={};$('#pn').value=me.name||'';$('#pbio').value=me.bio||'';$('#pi').value=me.interests||'';$('#pbr').value=me.branch||'';$('#py').value=me.year||1;$('#pr').value=me.roll||'';$('#pph').value=me.phone||'';$('#pl').value=loginName;
+function fillForm(){draft={};$('#pn').value=me.name||'';$('#pbio').value=me.bio||'';$('#pi').value=me.interests||'';$('#pbr').value=me.branch||'';$('#py').value=me.year||1;$('#pr').value=me.roll||'';$('#pph').value=me.phone||'';$('#pl').value=handle(me.name)||loginName;
  $('#bc').textContent=$('#pbio').value.length;paintAv($('#pav'),me,me.name);$('#prm').hidden=!safe(me.avatar_url)}
 function showProf(p){const own=!p||p.id===me.id;p=own?me:p;
  document.body.classList.add('open');$('#empty').hidden=true;$('#pane').hidden=true;$('#prof').hidden=false;navSync();
@@ -887,9 +900,11 @@ $('#pform').onsubmit=async e=>{e.preventDefault();const b=$('#psave');b.disabled
   else if(draft.remove)url=null;
   const patch={name:$('#pn').value.trim(),bio:$('#pbio').value.trim(),interests:$('#pi').value.trim(),branch:$('#pbr').value.trim(),year:+$('#py').value,avatar_url:url};
   if(!patch.name)throw new Error('Name can\'t be empty.');
+  if(handle(patch.name)!==handle(me.name)){if(!handle(patch.name))throw new Error('Use letters or numbers in your name.');
+   const r=await sb.rpc('name_available',{p_name:patch.name});if(!r.error&&r.data===false)throw new Error(TAKEN_NAME)}
   const{data,error}=await sb.from('profiles').update(patch).eq('id',me.id).select('id,name,roll,branch,year,avatar_url,bio,interests').single();if(error)throw error;
   if(url!==me.avatar_url)drop(me.avatar_url);me={...me,...data};names[me.id]=me.name;paintMe();fillForm();render();if(cur)head();toast('Profile updated.')
- }catch(err){toast(/column|schema cache|PGRST116|no\) rows|0 rows/i.test(err.message)?'Could not save. Run the profile SQL in Supabase first (columns + update policy).':err.message)}
+ }catch(err){toast(/name_taken/i.test(err.message)?TAKEN_NAME:/column|schema cache|PGRST116|no\) rows|0 rows/i.test(err.message)?'Could not save. Run the profile SQL in Supabase first (columns + update policy).':err.message)}
  b.disabled=false};
 $('#pwf').onsubmit=async e=>{e.preventDefault();const b=$('#pwb');b.disabled=true;
  const{error}=await sb.auth.updateUser({password:$('#npw').value});
@@ -1066,7 +1081,7 @@ $('#feed').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;c
   const{error}=await(on?tb.insert({post_id:p.id,user_id:me.id}):tb.delete().eq('post_id',p.id).eq('user_id',me.id));if(error){p[key]=on;toast('That didn’t save. Try again.');loadFeed()}return}
  if(a==='share'){const text=p.body||p.image_url;try{if(navigator.share)await navigator.share({title:'FlowSpeek',text});else{await navigator.clipboard.writeText(text);toast('Post copied.')}}catch{return}
   await sb.from('post_shares').upsert({post_id:p.id,user_id:me.id},{ignoreDuplicates:true});return loadFeed()}
- if(a==='menu'){const own=!p._biz&&(p.author_id===me.id||admins.has(me.id));$('#mnb').innerHTML=(p.is_ad?'':'<button class="go2" data-m="view">View profile</button>')+(own?'<button data-m="del">Delete post</button>':'')+'<button data-x>Cancel</button>';
+ if(a==='menu'){const own=!p._biz&&(p.author_id===me.id||admins.has(me.id));$('#mnb').className='sheet';$('#mnb').innerHTML=(p.is_ad?'':'<button class="go2" data-m="view">View profile</button>')+(own?'<button data-m="del">Delete post</button>':'')+'<button data-x>Cancel</button>';
   $('#mnb').onclick=async ev=>{const m=ev.target.dataset.m;if(ev.target.matches('button'))$('#mn').close();if(m==='view')go('profile/'+p.author_id);if(m==='del'&&confirm('Delete this post?')){const{error}=await sb.from('posts').delete().eq('id',p.id);if(error)return toast(error.message);drop(p.image_url,p.sponsor_logo_url);loadFeed()}};$('#mn').showModal()}};
 function compose(){if(sample)return toast('Run flowspeek-feed.sql first, then you can post.');$('#adl').hidden=!admins.has(me.id);$('#pc').showModal()}
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target.closest('[data-x]'))d.close()}));
@@ -1110,20 +1125,32 @@ async function loadProfile(id){
  <p class="p-bio">${esc(p.bio||(own?'Add a bio from Edit Profile ✨':''))}</p>${sub?`<p class="p-sub">${esc(sub)}</p>`:''}${p.interests?`<p class="p-sub">${esc(p.interests)}</p>`:''}
  <div class="p-act">${acts}</div>${hl?`<div class="p-hl">${hl}</div>`:''}
  ${own?`<div class="p-sh"><h3>Suggestions</h3><button data-p="all">See All ›</button></div><div class="sgs">${sug.map(x=>`<div class="sg"><button class="more" data-p="more" data-u="${x.id}" aria-label="Options for ${esc(x.name)}">⋮</button>${face(x,x.name)}<b>${esc(x.name)}</b><small>${incoming.includes(x.id)?'Follows you':'Suggested for you'}</small><button class="fw" data-p="follow" data-u="${x.id}">Follow</button></div>`).join('')}</div>${sug.length?'':'<div class="note">No new suggestions right now.</div>'}`:''}`}
-function sheet(html,run){const b=$('#mnb');b.innerHTML=html+'<button data-x>Close</button>';b.onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(!e.target.closest('button'))return;$('#mn').close();if(k)run(k)};$('#mn').showModal()}
+function menuSheet(html,run){const b=$('#mnb');b.className='sheet ms';b.innerHTML=html+'<button type="button" data-x>Close</button>';
+ b.onclick=e=>{const btn=e.target.closest('button');if(!btn)return;const k=btn.dataset.m;$('#mn').close();if(k)run(k)};$('#mn').showModal()}
+$('#mn').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.currentTarget.close()});
 $('#pp').onclick=async e=>{const t=e.target.closest('[data-p]');if(!t)return;const{p:a,u,i}=t.dataset;
  if(a==='edit')return go('profile/edit');if(a==='req')return go('find/requests');if(a==='friends'||a==='all')return go('find');
  if(a==='add')return $('#sfile').click();if(a==='story')return showStory(mine,+i);
- if(a==='more')return sheet('<button data-m="view">View profile</button><button data-m="hide">Hide suggestion</button>',k=>{if(k==='view')return go('profile/'+u);try{localStorage[hiddenKey()]=JSON.stringify([...hiddenIds(),u])}catch{}route()});
+ if(a==='more')return menuSheet('<button type="button" data-m="view">View profile</button><button type="button" data-m="hide">Hide suggestion</button>',k=>{if(k==='view')return go('profile/'+u);try{localStorage[hiddenKey()]=JSON.stringify([...hiddenIds(),u])}catch{}route()});
  t.disabled=true;
  if(a==='msg'){const{data,error}=await sb.rpc('open_dm',{other:u});if(error){t.disabled=false;return toast(error.message)}await loadRooms();return go('messages/'+data)}
  const accept=relation(u)==='in',{error}=await(accept?sb.from('friendships').update({status:'accepted'}).eq('requester',u).eq('addressee',me.id):sb.from('friendships').insert({requester:me.id,addressee:u}));
  if(error){t.disabled=false;return toast(error.message)}
  toast(accept?'You are now friends.':'Request sent.');loadReqDot();if(accept)return route();t.textContent='Requested'};
-$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+'<button data-m="notif">Notifications &amp; install</button><button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();if(k==='notif')return window.fsNotif&&window.fsNotif();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();});
+$('#gear').onclick=()=>menuSheet(
+  '<button type="button" data-m="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.100 2.100 0 0 0-3-3L5 17z"/><path d="M14.500 7.500l3 3"/></svg><span>Edit profile</span></button>'+
+  '<button type="button" data-m="pw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Change password</span></button>'+
+  '<button type="button" data-m="notif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/></svg><span>Notifications &amp; install</span></button>'+
+  '<button type="button" data-m="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg><span>Sign out</span></button>',
+ k=>{
+  if(k==='out')return $('#so').click();
+  if(k==='notif'){if(typeof window.fsNotif==='function')return window.fsNotif();return toast('Notifications are not ready yet. Try again in a moment.')}
+  go('profile/edit');
+  if(k==='pw')requestAnimationFrame(()=>{const f=$('#pwf');if(!f||f.hidden)return;f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('#npw').focus({preventScroll:true})});
+ });
 $('#bell').onclick=async()=>{const[n,f]=await Promise.all([sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(10),sb.from('friendships').select('requester').eq('addressee',me.id).neq('status','accepted')]);
  const c=f.data?.length||0,list=n.data||[];
- sheet('<b>Notifications</b>'+(c?`<button data-m="req">${c} friend request${c>1?'s':''}</button>`:'')+list.map(x=>`<div>🔒 ${esc(x.body)}</div>`).join('')+(list.length?'<button data-m="read">Mark all as read</button>':'')+(c||list.length?'':'<div class="note">You’re all caught up.</div>'),
+ menuSheet('<b>Notifications</b>'+(c?`<button data-m="req">${c} friend request${c>1?'s':''}</button>`:'')+list.map(x=>`<div>🔒 ${esc(x.body)}</div>`).join('')+(list.length?'<button data-m="read">Mark all as read</button>':'')+(c||list.length?'':'<div class="note">You’re all caught up.</div>'),
  async k=>{if(k==='req')return go('find/requests');const{error}=await sb.from('notifications').update({read:true}).in('id',list.map(x=>x.id));if(error)return toast(error.message);$('#alerts').innerHTML='';$('#bdot').hidden=!c})};
 $('#pback').onclick=()=>goBack();
 
@@ -1747,7 +1774,7 @@ async function sync(){
 sb.auth.onAuthStateChange((ev,ses)=>{if(ses&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION'))setTimeout(sync,2000)});
 /* a shared phone must stop getting the previous person's alerts */
 const _so=sb.auth.signOut.bind(sb.auth);
-sb.auth.signOut=async(...a)=>{try{if(CAN){const s=await current();if(s)await sb.rpc('unregister_push',{p_endpoint:s.endpoint})}}catch{}return _so(...a)};
+sb.auth.signOut=async(...a)=>{try{if(CAN){const s=await Promise.race([current(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(s)await sb.rpc('unregister_push',{p_endpoint:s.endpoint})}}catch{}return _so(...a)};
 })();
 </script>
 </body>
