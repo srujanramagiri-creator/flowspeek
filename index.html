@@ -358,21 +358,6 @@ dialog .go2:disabled{opacity:.6}
 #cq i{width:4px;border-radius:2px;background:#ffffff40;display:block}#cq i:nth-child(1){height:6px}#cq i:nth-child(2){height:10px}#cq i:nth-child(3){height:14px}
 #cq[data-q="2"] i{background:#3ddc97}#cq[data-q="1"] i:nth-child(-n+2){background:#f5c451}#cq[data-q="0"] i:nth-child(1){background:#ff6b6b}
 #toast{z-index:4000}
-/* pre-launch lock */
-body.locked>:not(#gate):not(#adm):not(#admbtn):not(script){visibility:hidden}
-#gate{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;
- background:radial-gradient(60% 40% at 50% 20%,#fff6fdcc 0%,transparent 70%),radial-gradient(70% 50% at 0% 0%,#f5c9f0 0%,transparent 60%),linear-gradient(180deg,#e6dafd 0%,#f3dcf8 55%,#d9cafb 100%)}
-#gform{width:min(380px,100%);display:grid;gap:12px;justify-items:center;text-align:center;padding:30px 24px;border-radius:28px;background:#ffffffb8;backdrop-filter:blur(14px);border:1px solid #ffffffcc;box-shadow:0 20px 60px #7a55e033;color:#1d0f55}
-#gform .gl{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6a5cf0,#c64fdc);color:#fff}
-#gform .gl svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#gform b{font:800 23px/1.2 var(--d);letter-spacing:-.01em}#gform p{color:#5b4f93;font-size:15px}
-#gform input{width:100%;padding:13px 16px;border:1.5px solid #d6c8f6;border-radius:14px;background:#fff;font:inherit;text-align:center;letter-spacing:.08em;color:#1d0f55}
-#gform input:focus{border-color:#7a55e0;outline:0}
-#gform .cta{width:100%;background:linear-gradient(90deg,#6a5cf0,#c64fdc)}#gform .cta:disabled{opacity:.6}
-#ge{min-height:18px;color:#c23a4a;font-size:14px}#gform.bad input{animation:gshake .35s}
-@keyframes gshake{25%{translate:-7px 0}75%{translate:7px 0}}
-#gretry{display:none}#gform.retry #gretry{display:block}#gform.retry #gcode,#gform.retry #gbtn{display:none}
-#lockf{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}#lockf>b{font:700 17px var(--d)}#lockf>b small{font:600 13px var(--b);color:var(--ac)}#lockf>p{font-size:13px;color:var(--mut)}
 
 /* =====================================================================
    g5 MOTION LAYER
@@ -465,11 +450,6 @@ body.locked>:not(#gate):not(#adm):not(#admbtn):not(script){visibility:hidden}
 .go:disabled svg{animation:arrowRun .9s ease-in-out infinite}
 @keyframes loadSweep{to{translate:100% 0}}
 @keyframes arrowRun{0%,100%{translate:0 0}50%{translate:5px 0;opacity:.6}}
-
-/* ---------- pre-launch gate ---------- */
-#gform{animation:rise .7s var(--out) backwards}
-#gform .gl{position:relative}
-#gform .gl::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #a78bfa;animation:ringOut 2.4s ease-out infinite}
 
 /* ---------- app shell ---------- */
 #app{isolation:isolate;overflow:hidden}
@@ -787,14 +767,6 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
      <button class="cta" id="psave">Save changes</button>
     </form>
     <div id="pview" class="pf" hidden></div>
-    <form id="lockf" class="pf" hidden>
-     <b>App lock<small id="lks"></small></b>
-     <p id="lki">Only people with the access code can open FlowSpeek.</p>
-     <label>New access code<input id="lkp" maxlength="64" autocomplete="off" placeholder="At least 6 characters"></label>
-     <button class="cta" id="lkpb">Update access code</button>
-     <label>Unlock date and time<input id="lkd" type="datetime-local"></label>
-     <button type="button" class="cta alt" id="lkdb">Set unlock date and time</button>
-     <button type="button" class="cta alt" id="lkt">Remove lock now</button>
     </form>
     <form id="pwf" class="pf"><b>Change password</b><label>New password<input id="npw" type="password" required minlength="6" autocomplete="new-password"></label><button class="cta alt" id="pwb">Update password</button></form>
      <div id="sow" class="pf"><button type="button" class="cta alt" id="so">Sign out</button></div>
@@ -815,17 +787,6 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
 <dialog id="mn"><div class="sheet" id="mnb"></div></dialog>
 <dialog id="sv" aria-label="Story"></dialog>
 <input type="file" id="sfile" accept="image/*" hidden>
-<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
- <form id="gform" autocomplete="off">
-  <span class="gl"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-  <b id="gt">FlowSpeek is in private preview</b>
-  <p id="gs">Enter the access code your team shared with you.</p>
-  <input id="gcode" type="password" placeholder="Access code" aria-label="Access code" autocomplete="off" required>
-  <button class="cta" id="gbtn">Unlock</button>
-  <button type="button" class="cta" id="gretry">Try again</button>
-  <small id="ge" role="alert"></small>
- </form>
-</div>
 <div id="call" hidden role="dialog" aria-modal="true" aria-label="Call">
  <video id="rv" autoplay playsinline></video>
  <div class="cinfo"><span class="av" id="cav"></span><b id="cnm"></b><small id="cst"></small><span id="cq" data-q="2" title="Connection quality" aria-label="Connection quality"><i></i><i></i><i></i></span></div>
@@ -902,7 +863,7 @@ function fillForm(){draft={};$('#pn').value=me.name||'';$('#pbio').value=me.bio|
  $('#bc').textContent=$('#pbio').value.length;paintAv($('#pav'),me,me.name);$('#prm').hidden=!safe(me.avatar_url)}
 function showProf(p){const own=!p||p.id===me.id;p=own?me:p;
  document.body.classList.add('open');$('#empty').hidden=true;$('#pane').hidden=true;$('#prof').hidden=false;navSync();
- $('#pform').hidden=!own;$('#pwf').hidden=!own;$('#sow').hidden=!own;$('#lockf').hidden=!(own&&lockAdmin);if(own)loadLockAdmin();$('#pcam').hidden=!own;$('#pview').hidden=own;$('#pt').textContent=own?'Your profile':p.name;
+ $('#pform').hidden=!own;$('#pwf').hidden=!own;$('#sow').hidden=!own;$('#pcam').hidden=!own;$('#pview').hidden=own;$('#pt').textContent=own?'Your profile':p.name;
  if(own)return fillForm();
  paintAv($('#pav'),p,p.name);
  $('#pview').innerHTML=`<h3>${esc(p.name)}</h3><p class="rl">${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(' · '))}</p>${p.bio?`<p class="bio">${esc(p.bio)}</p>`:''}${p.interests?`<p class="int"><b>Interests</b>${esc(p.interests)}</p>`:''}`}
@@ -1156,7 +1117,7 @@ $('#pp').onclick=async e=>{const t=e.target.closest('[data-p]');if(!t)return;con
  const accept=relation(u)==='in',{error}=await(accept?sb.from('friendships').update({status:'accepted'}).eq('requester',u).eq('addressee',me.id):sb.from('friendships').insert({requester:me.id,addressee:u}));
  if(error){t.disabled=false;return toast(error.message)}
  toast(accept?'You are now friends.':'Request sent.');loadReqDot();if(accept)return route();t.textContent='Requested'};
-$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+(lockAdmin?'<button data-m="lock">App lock (admin)</button>':'')+'<button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();if(k==='lock')setTimeout(()=>$('#lockf').scrollIntoView({behavior:'smooth'}),450)});
+$('#gear').onclick=()=>sheet('<button data-m="edit">Edit profile</button><button data-m="pw">Change password</button>'+'<button data-m="out">Sign out</button>',k=>{if(k==='out')return $('#so').click();go('profile/edit');if(k==='pw')$('#pwf').scrollIntoView();});
 $('#bell').onclick=async()=>{const[n,f]=await Promise.all([sb.from('notifications').select('*').eq('read',false).order('created_at',{ascending:false}).limit(10),sb.from('friendships').select('requester').eq('addressee',me.id).neq('status','accepted')]);
  const c=f.data?.length||0,list=n.data||[];
  sheet('<b>Notifications</b>'+(c?`<button data-m="req">${c} friend request${c>1?'s':''}</button>`:'')+list.map(x=>`<div>🔒 ${esc(x.body)}</div>`).join('')+(list.length?'<button data-m="read">Mark all as read</button>':'')+(c||list.length?'':'<div class="note">You’re all caught up.</div>'),
@@ -1347,55 +1308,12 @@ document.addEventListener('visibilitychange',()=>{if(call&&call.state==='live'&&
 addEventListener('beforeunload',()=>{if(call){try{sendSig({t:'end'})}catch{}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call&&!$('#call').hidden)e.preventDefault()});
 
-/* ---------- pre-launch lock: shared access code checked on the server; the admin can change it ---------- */
-let lockSt=null,lockAdmin=false;   // lockAdmin comes from the server (lock_status.is_admin), nothing is hard-coded here
-const isAdmin=()=>lockAdmin;
+/* ---------- admin flag: the server says whether this account is the admin (used for ad approvals) ---------- */
+let lockAdmin=false;
 async function lockAdminInit(){try{const{data}=await sb.rpc('lock_status');lockAdmin=!!(data&&data.is_admin)}catch{}}
-const tryCode=async c=>{const{data,error}=await sb.rpc('check_lock',{p:c});if(error)throw error;return data===true};
-const fmtDay=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'long'});
-function showGate(err,st,retry){document.body.classList.add('locked');$('#gate').hidden=false;
- $('#gs').textContent=st&&st.launch_at?`Launching ${fmtDay(st.launch_at)}. Enter the access code your team shared with you.`:'Enter the access code your team shared with you.';
- $('#ge').textContent=err||'';$('#gform').classList.toggle('retry',!!retry);if(!retry)setTimeout(()=>$('#gcode').focus(),50)}
-async function gateCheck(){
- let st;
- try{const{data,error}=await sb.rpc('lock_status');if(error)throw error;st=data}
- catch(e){
-  if(/PGRST202|could not find the function/i.test((e.code||'')+' '+(e.message||''))){console.warn('FlowSpeek lock SQL is not installed yet, so the app is open.');return true}
-  showGate('Can’t reach the server. Check your internet and try again.',null,true);return false}
- if(!st||!st.locked)return true;
- const saved=safeStore.getItem('fs_gate');
- if(saved){try{if(await tryCode(saved))return true}catch{}safeStore.removeItem('fs_gate')}
- showGate('',st);return false}
-function startApp(){document.body.classList.remove('locked');$('#gate').hidden=true;sb.auth.getSession().then(({data})=>data.session&&boot())}
-$('#gform').onsubmit=async e=>{e.preventDefault();const c=$('#gcode').value,b=$('#gbtn'),f=$('#gform');if(!c)return;b.disabled=true;f.classList.remove('bad');
- try{if(await tryCode(c)){safeStore.setItem('fs_gate',c);$('#gcode').value='';startApp()}
-  else{$('#ge').textContent='That code isn’t right.';void f.offsetWidth;f.classList.add('bad');$('#gcode').select()}}
- catch(x){console.warn('check_lock',x);$('#ge').textContent=/too many/i.test(x.message||'')?x.message:'Couldn’t check the code: '+String((x&&(x.message||x.code))||'unknown error').slice(0,110)}
- b.disabled=false};
-$('#gretry').onclick=()=>gateCheck().then(ok=>ok&&startApp());
-// if the admin changes the code (or turns the lock on) while someone is inside, they get sent back to the gate
-async function recheck(){if(!me||isAdmin())return;
- try{const{data:st}=await sb.rpc('lock_status');if(!st||!st.locked)return;const sv=safeStore.getItem('fs_gate');if(sv&&await tryCode(sv))return;safeStore.removeItem('fs_gate');location.reload()}catch{}}
-setInterval(recheck,300000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')recheck()});
-// admin panel (only the admin account sees it; the server checks this again, so editing the page will not help anyone else)
-async function loadLockAdmin(){const{data,error}=await sb.rpc('lock_status');
- if(error||!data){$('#lks').textContent=' · run flowspeek-lock.sql first';return}
- lockAdmin=!!data.is_admin;$('#lockf').hidden=!lockAdmin;if(!lockAdmin)return;
- lockSt=data;const when=data.launch_at?new Date(data.launch_at).toLocaleString([],{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}):'';
- $('#lks').textContent=data.locked?' · ON':' · OFF';
- $('#lki').textContent=data.locked?`Locked. It opens for everyone by itself on ${when}.`:data.enabled?`Open for everyone (the unlock time ${when} has passed).`:'Lock is removed. Anyone can open FlowSpeek.';
- $('#lkt').textContent=data.locked?'Remove lock now':'Turn lock back on';
- if(data.launch_at){const d=new Date(data.launch_at);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$('#lkd').value=d.toISOString().slice(0,16)}}
-async function adminLock(args,okMsg){try{const{error}=await sb.rpc('admin_set_lock',args);if(error)throw error;toast(okMsg);loadLockAdmin();return true}catch(e){toast(e.message||'Could not update the lock.');return false}}
-$('#lockf').onsubmit=async e=>{e.preventDefault();const v=$('#lkp').value.trim();if(v.length<6)return toast('Use at least 6 characters.');
- if(await adminLock({new_pass:v},'Access code updated. Everyone else needs the new code.')){safeStore.setItem('fs_gate',v);$('#lkp').value=''}};
-$('#lkdb').onclick=()=>{const v=$('#lkd').value;if(!v)return toast('Pick a date and time.');const t=new Date(v);if(t<=new Date())return toast('Pick a time in the future, or use Remove lock now.');adminLock({new_launch:t.toISOString(),new_enabled:true},'Unlock time saved. The lock opens on its own then.')};
-$('#lkt').onclick=()=>{
- if(lockSt&&lockSt.locked)return adminLock({new_enabled:false},'Lock removed. Anyone can open FlowSpeek now.');
- const v=$('#lkd').value,t=v&&new Date(v);if(!t||t<=new Date())return toast('Pick a future unlock date and time first, then turn the lock back on.');
- adminLock({new_enabled:true,new_launch:t.toISOString()},'Lock is back on.')};
-
-gateCheck().then(ok=>ok&&startApp());
+/* FlowSpeek is live: no access gate. Clear any old saved code and start straight away. */
+try{safeStore.removeItem('fs_gate')}catch{}
+sb.auth.getSession().then(({data})=>data.session&&boot());
 </script>
 <script>
 /* =====================================================================
@@ -1680,7 +1598,7 @@ async function unlock(){
    catch(x){err.textContent=x.name==='OperationError'?'Wrong chat password.':x.message;q('.go').disabled=false}};
   d.onclose=()=>{d.remove();done(E.k);if(E.k&&cur?.kind==='dm')open(cur.id)}})}
 
-async function pubById(id){let k=E.pubs.get(id);if(!k){k=must(await (AC||sb).from('user_keys').select('*').eq('id',id).maybeSingle());if(k)E.pubs.set(id,k)}return k}
+async function pubById(id){let k=E.pubs.get(id);if(!k){k=must(await sb.from('user_keys').select('*').eq('id',id).maybeSingle());if(k)E.pubs.set(id,k)}return k}
 async function shared(row){const n=E.k.id+row.id;let k=E.shared.get(n);if(!k){k=await C.deriveKey({name:'ECDH',public:await C.importKey('jwk',row.ecdh,DH,false,[])},E.k.d,GCM,false,['encrypt','decrypt']);E.shared.set(n,k)}return k}
 const verify=async(row,sig,text)=>C.verify(SIG,await C.importKey('jwk',row.sign,DS,false,['verify']),un(sig),te.encode(text));
 
@@ -1699,7 +1617,7 @@ async function decode(m){const e=JSON.parse(m.body.slice(4)),mine=m.sender===me.
  if(by.user_id!==m.sender||sender!==m.sender||room!==m.room_id||(x.p?.h||'')!==h||!await verify(by,x.sig,x.signed))throw new Error('bad signature');
  return{id:m.id,room,text,p:x.p,signed:x.signed,sig:x.sig,key:e.a}}
 
-async function photoURL(p){let u=E.urls.get(p.path);if(u)return u;const data=must(await (AC||sb).storage.from('chat-private').download(p.path));
+async function photoURL(p){let u=E.urls.get(p.path);if(u)return u;const data=must(await sb.storage.from('chat-private').download(p.path));
  const raw=await C.decrypt({name:'AES-GCM',iv:un(p.iv)},await C.importKey('raw',un(p.k),'AES-GCM',false,['decrypt']),await data.arrayBuffer());
  if(b64(await C.digest('SHA-256',raw))!==p.h)throw new Error('changed file');E.urls.set(p.path,u=URL.createObjectURL(new Blob([raw],{type:p.type})));return u}
 
@@ -1739,16 +1657,6 @@ more.onclick=()=>{const peer=cur.peer,room=cur.id,was=E.blocked.has(peer.id),lis
    must(await sb.from('reports').insert({reporter:me.id,accused:peer.id,room_id:room,reason:d.querySelector('textarea').value,items}));toast('Report sent.')}
  }catch(x){toast(x.message)}}};
 
-async function review(){const r=must(await (AC||sb).from('reports').select('*').eq('status','open').order('created_at').limit(1))[0];if(!r)return toast('No open reports.');
- const who=must(await (AC||sb).from('profiles').select('id,name').in('id',[r.reporter,r.accused])),name=id=>esc(who.find(p=>p.id===id)?.name||'Unknown');
- const rows=await Promise.all(r.items.map(async it=>{try{const[room,sender,text,h,at]=JSON.parse(it.signed),k=await pubById(it.key);
-   const ok=k?.user_id===r.accused&&sender===r.accused&&room===r.room_id&&(it.p?.h||'')===h&&await verify(k,it.sig,it.signed);
-   const img=it.p?`<img alt="Reported photo" src="${await photoURL(it.p)}">`:'';
-   return`<div class="ev"><b>${ok?'✓ Verified':'✗ NOT verified'}</b> <small>${new Date(at).toLocaleString()}</small><br>${esc(text)}${img}</div>`}catch{return'<div class="ev"><b>✗ Could not check this item</b></div>'}}));
- const d=sheet(`<form method="dialog"><h3>${name(r.accused)}</h3><p>Reported by ${name(r.reporter)}: ${esc(r.reason||'No note')}</p>${rows.join('')}<button value="3">Suspend 3 days</button><button value="7">Suspend 7 days</button><button value="-1">Ban</button><button value="0">Dismiss report</button><button value="">Close</button></form>`);
- d.onclose=async()=>{d.remove();if(!d.returnValue)return;const n=+d.returnValue;try{
-  if(n)must(await (AC||sb).from('suspensions').upsert({user_id:r.accused,until:n<0?'infinity':new Date(Date.now()+n*864e5).toISOString()}));
-  must(await (AC||sb).from('reports').update({status:n?'actioned':'dismissed'}).eq('id',r.id));await review()}catch(x){toast(x.message)}}}
 
 let startedFor;const _rooms=loadRooms;
 loadRooms=async function(){await _rooms.apply(this,arguments);if(startedFor===me.id)return;startedFor=me.id;
@@ -1757,90 +1665,6 @@ loadRooms=async function(){await _rooms.apply(this,arguments);if(startedFor===me
  if(u&&(u==='infinity'||new Date(u)>new Date()))toast('Your account is suspended. You can read, but not post or message.');else ensureKeys()};
 const _out=sb.auth.signOut.bind(sb.auth);
 sb.auth.signOut=async(...a)=>{if(me)await idb('readwrite',s=>s.delete(me.id)).catch(()=>{});E.k=null;E.log.clear();E.urls.clear();asked=startedFor=null;return _out(...a)};
-</script>
-<script>
-/* Admin panel at #admin: its own sign-in and session, separate from any student account */
-let AC=null;
-(()=>{let root,sa,tab='ads',st='pending';
-const q=s=>root.querySelector(s),ok=(r)=>{if(r.error)throw r.error;return r.data};
-const css=`#adm{position:fixed;inset:0;z-index:99999;overflow:auto;background:linear-gradient(160deg,#f1e9ff,#fdeaf6 60%,#e8f0ff);color:#251b55;font:15px/1.5 inherit}
-#adm *{box-sizing:border-box}#adm header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px max(16px,calc(50% - 360px));background:#fbf8ffcc;backdrop-filter:blur(14px);border-bottom:1px solid #e4d9fb}
-#adm nav{display:flex;gap:6px;flex-wrap:wrap}#adm main{max-width:720px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:14px}
-#adm button,#adm input,#adm select{font:inherit;padding:10px 14px;border-radius:14px;border:1px solid #d9ccfa;background:#fff;color:inherit}#adm button{cursor:pointer;font-weight:600}
-#adm button:focus-visible,#adm input:focus-visible{outline:3px solid #6c35de66;outline-offset:2px}#adm .on,#adm .go{background:#6c35de;border-color:#6c35de;color:#fff}#adm .bad{color:#b3261e}
-#adm .card{background:#fff;border-radius:22px;padding:16px;display:grid;gap:8px;box-shadow:0 10px 30px #6c35de14}#adm .card img{max-width:100%;max-height:260px;border-radius:14px;object-fit:cover}
-#adm .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#adm small,#adm .muted{color:#6b5f9a}#adm h2,#adm h3,#adm p{margin:0}#adm form{display:grid;gap:10px}
-#adm .login{max-width:360px;margin:12vh auto;padding:22px 18px;width:calc(100% - 32px)}#adm .pill{padding:2px 10px;border-radius:99px;background:#efe7ff;font-size:12px}#adm a.btn{display:inline-block;padding:10px 14px;border-radius:14px;background:#6c35de;color:#fff;font-weight:600;text-decoration:none;text-align:center}#adm b{overflow-wrap:anywhere}`;
-document.head.append(Object.assign(document.createElement('style'),{textContent:css}));
-
-async function enter(){
- if(!root){root=Object.assign(document.createElement('div'),{id:'adm'});root.setAttribute('role','dialog');root.setAttribute('aria-label','flowspeek admin');document.body.append(root)}
- root.hidden=false;document.body.style.overflow='hidden';
- sa??=supabase.createClient(SB_URL,SB_KEY,{auth:{storageKey:'flowspeek-admin',storage:safeStore}});
- const{data:{session}}=await sa.auth.getSession();if(!session)return login();
- const{data}=await sa.rpc('is_admin');if(data!==true){await sa.auth.signOut();return login('That account isn’t an admin.')}
- AC=sa;show()}
-function leave(){if(root)root.hidden=true;document.body.style.overflow=''}
-const ADMIN_EMAIL='admin+hq@flowspeek.com';
-function login(err=''){
- root.innerHTML=`<form class="login card"><h2>Admin</h2><p class="muted">Enter the admin password to continue.</p><input id="pw" type="password" required placeholder="Password" aria-label="Admin password" autocomplete="current-password" autofocus><p class="bad" role="alert">${esc(err)}</p><button class="go">Continue</button><button type="button" id="bk">Back to flowspeek</button></form>`;
- q('#bk').onclick=()=>{location.hash='';leave()};
- q('form').onsubmit=async e=>{e.preventDefault();const go=q('.go');go.disabled=true;go.textContent='Checking…';
-  const{error}=await sa.auth.signInWithPassword({email:ADMIN_EMAIL,password:q('#pw').value});
-  if(error){q('.bad').textContent='Wrong password.';go.disabled=false;go.textContent='Continue';q('#pw').select()}else enter()}}
-async function show(){
- const[{count:np},{count:nr},{count:nz}]=await Promise.all([sa.from('biz_ads').select('id',{count:'exact',head:true}).eq('status','pending'),sa.from('reports').select('id',{count:'exact',head:true}).eq('status','open'),sa.from('reset_requests').select('id',{count:'exact',head:true}).eq('status','open')]);
- const T=[['ads','Ads'+(np?` (${np})`:'')],['launch','Launch'],['reports','Reports'+(nr?` (${nr})`:'')],['resets','Resets'+(nz?` (${nz})`:'')],['susp','Suspended']];
- root.innerHTML=`<header><b>flowspeek admin</b><nav aria-label="Admin sections">${T.map(([k,v])=>`<button data-t="${k}" class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''}>${v}</button>`).join('')}</nav><span class="row"><button id="bk">Exit</button><button id="so">Sign out</button></span></header><main id="mn" aria-live="polite"></main>`;
- root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;show()});
- q('#bk').onclick=()=>{location.hash='';leave()};q('#so').onclick=async()=>{await sa.auth.signOut();AC=null;login()};
- try{await({ads,launch,reports,resets,susp}[tab])()}catch(x){q('#mn').innerHTML=`<p class="card bad">${esc(x.message)}</p>`}}
-
-async function ads(){const m=q('#mn'),rows=ok(await sa.from('biz_ads').select('*').eq('status',st).order('created_at',{ascending:st==='pending'}).limit(50));
- m.innerHTML=`<div class="row">${['pending','approved','rejected'].map(s=>`<button data-s="${s}" class="${s===st?'on':''}">${s}</button>`).join('')}</div>`+(rows.map(a=>`<article class="card"><div class="row"><b>${esc(a.biz_name)}</b><span class="pill">${esc(a.kind)}</span><small>${new Date(a.created_at).toLocaleString()}</small></div>
-  ${/^https:/.test(a.image_url||'')?`<img src="${esc(a.image_url)}" alt="Ad image from ${esc(a.biz_name)}" loading="lazy">`:''}<p><b>${esc(a.title||'')}</b></p><p>${esc(a.body||'')}</p>
-  ${a.offer_text?`<p>🎟 ${esc(a.offer_text)} ${a.offer_code?'· code '+esc(a.offer_code):''}</p>`:''}${a.event_at?`<p>📅 ${new Date(a.event_at).toLocaleString()} ${esc(a.venue||'')}</p>`:''}
-  <small>WhatsApp ${esc(a.whatsapp||'-')} · Call ${esc(a.phone||'-')} ${/^https?:/.test(a.maps_url||'')?`· <a href="${esc(a.maps_url)}" target="_blank" rel="noopener">Map</a>`:''}</small>
-  <div class="row">${st!=='approved'?`<button class="go" data-a="approved" data-id="${a.id}">Approve</button>`:''}${st!=='rejected'?`<button data-a="rejected" data-id="${a.id}">Reject</button>`:''}<button data-a="del" data-id="${a.id}" data-img="${esc(a.image_url||'')}">Delete</button></div></article>`).join('')||`<p class="card muted">No ${st} ads.</p>`);
- m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{st=b.dataset.s;show()});
- m.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{
-  if(b.dataset.a==='del'){if(!confirm('Delete this ad for good?')){b.disabled=false;return}ok(await sa.from('biz_ads').delete().eq('id',b.dataset.id));const p=b.dataset.img.split('/chat-images/')[1];if(p)await sa.storage.from('chat-images').remove([p])}
-  else ok(await sa.from('biz_ads').update({status:b.dataset.a}).eq('id',b.dataset.id));show()}catch(x){toast(x.message);b.disabled=false}})}
-
-async function launch(){const m=q('#mn'),s=ok(await sa.rpc('lock_status')),when=s.launch_at?new Date(s.launch_at):null,loc=when?new Date(when-when.getTimezoneOffset()*6e4).toISOString().slice(0,16):'';
- const set=async(a,msg)=>{try{ok(await sa.rpc('admin_set_lock',a));toast(msg);show()}catch(x){toast(x.message)}};
- m.innerHTML=`<section class="card"><h2>${s.locked?'🔒 Locked':'🟢 Open to everyone'}</h2><p class="muted">${s.locked?`Students need the access code. It opens by itself on ${when.toLocaleString()}.`:'Anyone can sign in right now.'}</p></section>
- <form class="card" id="lf"><h3>Launch time</h3><input type="datetime-local" id="ld" value="${loc}" required aria-label="Launch date and time"><button class="go">${s.locked?'Change launch time':'Lock app until this time'}</button></form>
- ${s.locked?'<section class="card"><button id="op">Open for everyone now</button></section>':''}
- <form class="card" id="cf2"><h3>Access code</h3><p class="muted">Students enter this while the app is locked.</p><input id="nc" minlength="6" required placeholder="New access code (6+ characters)" aria-label="New access code" autocomplete="off"><button>Save code</button></form>`;
- q('#lf').onsubmit=e=>{e.preventDefault();const t=new Date(q('#ld').value);if(t<=new Date())return toast('Pick a time in the future.');set({new_launch:t.toISOString(),new_enabled:true},'Saved. The app unlocks by itself then.')};
- q('#op')?.addEventListener('click',()=>set({new_enabled:false},'The app is open to everyone.'));
- q('#cf2').onsubmit=e=>{e.preventDefault();set({new_pass:q('#nc').value.trim()},'Access code updated.')}}
-
-async function reports(){const n=(await sa.from('reports').select('id',{count:'exact',head:true}).eq('status','open')).count;
- q('#mn').innerHTML=`<section class="card"><h2>${n} open report${n===1?'':'s'}</h2><p class="muted">Each message is checked against the sender’s digital signature.</p><button class="go" id="rv" ${n?'':'disabled'}>Review next report</button></section>`;
- q('#rv').onclick=async()=>{await review();show()}}
-
-async function resets(){const rows=ok(await sa.from('reset_requests').select('*').eq('status','open').order('created_at').limit(30));
- q('#mn').innerHTML=rows.map(r=>`<article class="card" data-id="${r.id}"><div class="row"><b>${esc(r.name)}</b><span class="pill">${esc(r.roll)}</span><small>${new Date(r.created_at).toLocaleString()}</small></div><p>📞 ${esc(r.phone)}</p><p class="muted">Message this number first and make sure it is really them. Send the temporary password only to this number.</p><div class="row"><button class="go" data-m="make">Create temporary password</button><button data-m="no">Reject</button></div><div class="out" aria-live="polite"></div></article>`).join('')||'<p class="card muted">No reset requests.</p>';
- q('#mn').querySelectorAll('article').forEach(a=>{
-  a.querySelector('[data-m=no]').onclick=async()=>{try{ok(await sa.from('reset_requests').update({status:'rejected'}).eq('id',a.dataset.id));show()}catch(x){toast(x.message)}};
-  a.querySelector('[data-m=make]').onclick=async e=>{e.target.disabled=true;try{const{data,error}=await sa.functions.invoke('admin-reset',{body:{request_id:a.dataset.id}});if(error)throw error;if(data.error)throw new Error(data.error);
-   const msg=`Hi ${data.name}, your FlowSpeek temporary password is ${data.temp}  Sign in with it, then choose your own password.`,ph=String(data.phone).replace(/\D/g,'').slice(-10);
-   a.querySelector('.out').innerHTML=`<p class="card"><small>Temporary password. It is shown only once.</small><b>${esc(data.temp)}</b></p><a class="btn" href="https://wa.me/91${ph}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send on WhatsApp</a>`;e.target.hidden=true;a.querySelector('[data-m=no]').hidden=true}
-  catch(x){toast(x.message);e.target.disabled=false}}})}
-async function susp(){const rows=ok(await sa.from('suspensions').select('*').order('until',{ascending:false}));
- const who=rows.length?ok(await sa.from('profiles').select('id,name').in('id',rows.map(r=>r.user_id))):[];
- q('#mn').innerHTML=rows.map(r=>{const forever=new Date(r.until).getFullYear()>3000,over=!forever&&new Date(r.until)<new Date();return`<div class="card row"><b>${esc(who.find(p=>p.id===r.user_id)?.name||'Unknown')}</b><span class="pill">${forever?'Banned':over?'Ended':'Until '+new Date(r.until).toLocaleDateString()}</span><button data-u="${r.user_id}">Lift</button></div>`}).join('')||'<p class="card muted">Nobody is suspended.</p>';
- q('#mn').querySelectorAll('[data-u]').forEach(b=>b.onclick=async()=>{try{ok(await sa.from('suspensions').delete().eq('user_id',b.dataset.u));show()}catch(x){toast(x.message)}})}
-
-const btn=Object.assign(document.createElement('button'),{id:'admbtn',type:'button',textContent:'Admin'});btn.setAttribute('aria-label','Open admin panel');
-btn.style.cssText='position:fixed;z-index:3500;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));padding:8px 18px;border-radius:99px;border:1px solid #d9ccfa;background:#fbf8ffee;color:#6c35de;font:600 13px/1.2 inherit;cursor:pointer;box-shadow:0 6px 20px #6c35de22';
-btn.onclick=()=>location.hash==='#admin'?enter():(location.hash='admin');document.body.append(btn);
-const sync=()=>{btn.hidden=!!($('#auth')?.hidden&&$('#gate')?.hidden)};sync();
-['#auth','#gate'].forEach(i=>$(i)&&new MutationObserver(sync).observe($(i),{attributes:true,attributeFilter:['hidden','class']}));
-addEventListener('hashchange',()=>location.hash==='#admin'?enter():leave());if(location.hash==='#admin')setTimeout(enter,200);
-})();
 </script>
 <script>
 /* Forgot password (admin-assisted) and the forced new password after a reset */
