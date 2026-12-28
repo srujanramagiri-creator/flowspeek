@@ -336,6 +336,12 @@ dialog .go2:disabled{opacity:.6}
 #mnb.ms button[data-x]{justify-content:center;margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 16px 16px;color:var(--mut)}
 #mnb.ms>b{padding:8px 16px 4px;font:800 18px var(--d)}#mnb.ms>div{padding:8px 16px;font-size:14px}
 @media(prefers-reduced-motion:reduce){#mnb.ms button{transition:none}}
+.am{gap:10px}.am[open]{display:grid}.am h3{font:800 20px var(--d)}.am .amc{color:var(--mut);font-size:14px}
+.am .aml{max-height:min(46dvh,360px);overflow:auto;display:grid;align-content:start;gap:2px}
+.am .row{display:flex;align-items:center;gap:12px;padding:8px 6px;border-radius:14px}
+.am .amin{color:var(--mut);font-weight:600;font-size:14px;white-space:nowrap}
+.am .done{padding:12px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700}
+#addm{color:var(--ac)}#addm svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---------- calls ---------- */
 .hd .rt{flex:1;min-width:0}
@@ -704,17 +710,13 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
    <form id="af">
     <div class="ttl"><h2 id="ah">Welcome back</h2><p class="sub" id="asub">Good to see you again! <span class="wave">👋</span></p></div>
     <label class="fl"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3"/><path d="M4 20.2c0-3.9 3.6-6.2 8-6.2s8 2.3 8 6.2c0 .6-.4 1-1 1H5c-.6 0-1-.4-1-1z"/></svg>Name</span><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.3"/><path d="M4 20.2c0-3.9 3.6-6.2 8-6.2s8 2.3 8 6.2c0 .6-.4 1-1 1H5c-.6 0-1-.4-1-1z"/></svg><input name="name" required maxlength="40" autocomplete="username" placeholder="As friends know you"></span></label>
-    <label class="fl su"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v10a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17V7a2.5 2.5 0 0 1 2.5-2.5zm.3 2.3 7.2 5.2 7.2-5.2z" fill-rule="evenodd"/></svg>Email</span><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 4.5h15A2.5 2.5 0 0 1 22 7v10a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17V7a2.5 2.5 0 0 1 2.5-2.5zm.3 2.3 7.2 5.2 7.2-5.2z" fill-rule="evenodd"/></svg><input name="email" type="email" maxlength="80" autocomplete="email" placeholder="you@gmail.com"></span></label>
-    <div class="two su">
-     <label class="fl"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 1.5 9 12 14.5 22.5 9z"/><path d="M5.5 12.6v4c0 1.5 2.9 3.4 6.5 3.4s6.5-1.9 6.5-3.4v-4L12 16z"/></svg>Branch</span><span class="in noic"><input name="branch" placeholder="CSE"></span></label>
-     <label class="fl"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5a1 1 0 0 1 1 1V5h8V3.5a1 1 0 1 1 2 0V5h.5A2.5 2.5 0 0 1 21 7.5V9H3V7.5A2.5 2.5 0 0 1 5.5 5H6V3.5a1 1 0 0 1 1-1z"/><path d="M3 10.5h18v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z"/></svg>Year</span><span class="in"><select name="year"><option>1</option><option>2</option><option>3</option><option>4</option></select></span></label>
-    </div>
-    <label class="fl su"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm3.5 4.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zM5.6 16.2c.3-1.6 1.5-2.4 2.9-2.4s2.6.8 2.9 2.4zm8.4-6.6h4.4v1.7H14zm0 3.3h4.4v1.7H14z" fill-rule="evenodd"/></svg>Roll number</span><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm3.5 4.2a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6zM5.6 16.2c.3-1.6 1.5-2.4 2.9-2.4s2.6.8 2.9 2.4zm8.4-6.6h4.4v1.7H14zm0 3.3h4.4v1.7H14z" fill-rule="evenodd"/></svg><input name="roll" maxlength="20" autocomplete="off" placeholder="e.g. 22A91A0512"></span></label>
-    <label class="fl su"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4 0 .8-.3 1.1L8.8 9.4a14 14 0 0 0 5.8 5.8l1.6-1.5c.3-.3.7-.4 1.1-.3l3.4.8c.5.1.8.5.8 1v2.2c0 1.7-1.4 3-3 2.9C10.9 19.8 4.2 13.1 3.7 5.5c-.1-1.6 1.2-3 2.9-3z"/></svg>Phone number</span><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4 0 .8-.3 1.1L8.8 9.4a14 14 0 0 0 5.8 5.8l1.6-1.5c.3-.3.7-.4 1.1-.3l3.4.8c.5.1.8.5.8 1v2.2c0 1.7-1.4 3-3 2.9C10.9 19.8 4.2 13.1 3.7 5.5c-.1-1.6 1.2-3 2.9-3z"/></svg><input name="phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit mobile number"></span></label>
+                <label class="fl su"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4 0 .8-.3 1.1L8.8 9.4a14 14 0 0 0 5.8 5.8l1.6-1.5c.3-.3.7-.4 1.1-.3l3.4.8c.5.1.8.5.8 1v2.2c0 1.7-1.4 3-3 2.9C10.9 19.8 4.2 13.1 3.7 5.5c-.1-1.6 1.2-3 2.9-3z"/></svg>Phone number</span><span class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 2.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4 0 .8-.3 1.1L8.8 9.4a14 14 0 0 0 5.8 5.8l1.6-1.5c.3-.3.7-.4 1.1-.3l3.4.8c.5.1.8.5.8 1v2.2c0 1.7-1.4 3-3 2.9C10.9 19.8 4.2 13.1 3.7 5.5c-.1-1.6 1.2-3 2.9-3z"/></svg><input name="phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit mobile number"></span></label>
     <label class="fl"><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 10.5V7.6a4.8 4.8 0 0 1 9.6 0v2.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11.2" rx="3.4"/><circle cx="12" cy="15" r="1.7" fill="#fff"/></svg>Password</span><span class="in pw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 10.5V7.6a4.8 4.8 0 0 1 9.6 0v2.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11.2" rx="3.4"/><circle cx="12" cy="15" r="1.7" fill="#fff"/></svg><input name="pw" id="pwi" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter your password"><button type="button" class="eye" id="eye" aria-label="Show password" aria-pressed="false"><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A9.7 9.7 0 0 1 12 5c5 0 8.5 3.6 10 7-.6 1.4-1.6 2.9-3 4.1M6.6 6.7C4.5 8 3 10 2 12c1.5 3.4 5 7 10 7 1.5 0 2.9-.3 4.1-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c1.5-3.4 5-7 10-7s8.5 3.6 10 7c-1.5 3.4-5 7-10 7S3.5 15.4 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+    <label class="su lgck"><input type="checkbox" name="agree" id="agree"><span>I am 18 or older and I agree to the <a data-legal="terms">Terms of Use</a> and <a data-legal="privacy">Privacy Policy</a>.<small>We keep your name and phone number to run your account and keep the community safe. Direct messages are end-to-end encrypted. You can download or delete your data any time. <a data-legal="privacy">Read the full notice</a>.</small></span></label>
     <button class="go" id="ab"><span id="abt">Sign in</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
     <p class="sw"><span class="swt"><span id="at">New here?</span> <button type="button" id="as">Create an account</button></span></p>
    </form>
+   <nav class="lgl" aria-label="Legal"><button type="button" data-legal="terms">Terms</button><button type="button" data-legal="privacy">Privacy</button><button type="button" data-legal="guidelines">Guidelines</button><button type="button" data-legal="contact">Contact</button></nav>
   </section>
  </div>
 </main>
@@ -754,7 +756,7 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
  <section id="chat">
   <div id="empty"><span class="lg" aria-hidden="true"></span><b>Pick a conversation</b>Or search for a classmate and send a request.</div>
   <div id="pane" hidden>
-   <div class="hd"><button class="back" id="bk" aria-label="Back to chats">←</button><span class="av" id="hav"></span><span class="rt"><b id="hn"></b><small id="sub"></small></span><span class="calls" id="calls" hidden><button type="button" class="ic" id="ca" aria-label="Voice call" title="Voice call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><button type="button" class="ic" id="cvd" aria-label="Video call" title="Video call"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button></span></div>
+   <div class="hd"><button class="back" id="bk" aria-label="Back to chats">←</button><span class="av" id="hav"></span><span class="rt"><b id="hn"></b><small id="sub"></small></span><span class="calls" id="calls" hidden><button type="button" class="ic" id="ca" aria-label="Voice call" title="Voice call"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><button type="button" class="ic" id="cvd" aria-label="Video call" title="Video call"><svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button></span><button type="button" class="ic" id="addm" aria-label="Add members" title="Add members" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button></div>
    <div id="msgs" aria-live="polite"></div>
    <form id="cf">
     <label class="ic" title="Send an image" style="cursor:pointer">🖼<input id="img" type="file" accept="image/*" hidden></label>
@@ -828,7 +830,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tints=['#c9bcf7','#f7cdd9','#aee0f8'],tint=n=>tints[[...(n||'?')].reduce((a,c)=>a+c.charCodeAt(0),0)%3];
 const ini=n=>(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
-const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@flowspeek.com',TAKEN_NAME='That name is already taken. Add your surname or a number.',TAKEN='Those details can\'t be used. Please check your roll number and phone number once again.';
+const handle=n=>n.trim().toLowerCase().replace(/[^a-z0-9]+/g,'.').replace(/^\.+|\.+$/g,''),mail=h=>h+'@flowspeek.com',TAKEN_NAME='That name is already taken. Add your surname or a number.',NOT_LISTED='That roll number is not on the college list yet. Check it, or tap Contact below and we will sort it out.',TAKEN='That phone number is in use by another account. Sign in instead, or use Forgot password.';
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3500)}
 let me,rooms=[],cur=null,roomCh=null,online=new Set(),tab='chats',tt,lt=0,mode='in',names={},fr=[],found=[],draft={},loginName='',last={};
 
@@ -836,7 +838,7 @@ let me,rooms=[],cur=null,roomCh=null,online=new Set(),tab='chats',tt,lt=0,mode='
 $('#as').onclick=()=>{mode=mode==='in'?'up':'in';const up=mode==='up';$('#auth').dataset.mode=mode;
  $('#ah').textContent=up?'Join your college':'Welcome back';$('#asub').innerHTML=up?'Takes under a minute <span class="wave">✨</span>':'Good to see you again! <span class="wave">👋</span>';$('#abt').textContent=up?'Create account':'Sign in';
  $('#at').textContent=up?'Already in?':'New here?';$('#as').textContent=up?'Sign in':'Create an account';
- ['email','roll','phone'].forEach(n=>$('#af').querySelector(`[name=${n}]`).required=up);$('#af').querySelector('[name=pw]').autocomplete=up?'new-password':'current-password'};
+ ['phone'].forEach(n=>$('#af').querySelector(`[name=${n}]`).required=up);$('#af').querySelector('[name=pw]').autocomplete=up?'new-password':'current-password'};
 $('#eye').onclick=()=>{const p=$('#pwi'),show=p.type==='password';p.type=show?'text':'password';$('#eye').setAttribute('aria-pressed',show);$('#eye').setAttribute('aria-label',show?'Hide password':'Show password');p.focus()};
 $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),pw=f.get('pw'),b=$('#ab'),name=f.get('name').trim(),h=handle(name);b.disabled=true;
  try{
@@ -847,20 +849,20 @@ $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),pw
    for(const email of new Set([found,mail(h)].filter(Boolean))){const{error}=await sb.auth.signInWithPassword({email,password:pw});bad=error;if(!error)break}
    if(bad)throw bad}
   else{
-   const email=f.get('email').trim().toLowerCase(),roll=f.get('roll').replace(/\s+/g,'').toUpperCase(),phone=f.get('phone').replace(/\D/g,'').slice(-10),branch=f.get('branch').trim(),year=+f.get('year');
+   if(!f.get('agree'))throw new Error('Please confirm you are 18 or older and accept the Terms and Privacy Policy.');
+   const phone=f.get('phone').replace(/\D/g,'').slice(-10),roll='U'+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');   /* invisible placeholder: the real roll is only stored if the student verifies later */
    if(h.length<3)throw new Error('Use at least 3 English letters or numbers in your name.');
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Enter your email.');
-   if(roll.length<4)throw new Error('Enter your roll number.');
    if(!/^[6-9]\d{9}$/.test(phone))throw new Error('Enter a valid 10-digit phone number.');
-   const{data:taken,error:ce}=await sb.rpc('identity_check',{p_roll:roll,p_phone:phone,p_email:email});if(ce)throw ce;
+   const{data:taken,error:ce}=await sb.rpc('identity_check',{p_phone:phone});if(ce)throw ce;
    if(taken)throw new Error(TAKEN);
    try{const r=await sb.rpc('name_available',{p_name:name});if(!r.error&&r.data===false)throw new Error(TAKEN_NAME)}catch(x){if(x.message===TAKEN_NAME)throw x}
-   const{data,error}=await sb.auth.signUp({email:mail(h),password:pw,options:{data:{name,branch,year,roll,phone,email}}});if(error)throw error;
+   const{data,error}=await sb.auth.signUp({email:mail(h),password:pw,options:{data:{name,roll,phone}}});if(error)throw error;
    if(!data.session)throw new Error('Turn off "Confirm email" in Supabase Auth > Providers > Email, then try again.');
-   const{error:ue}=await sb.rpc('finish_signup',{p_name:name,p_branch:branch,p_year:year,p_roll:roll,p_phone:phone,p_email:email});
-   if(ue){await sb.auth.signOut();throw new Error(/duplicate|unique/i.test(ue.message)?TAKEN:ue.message)}}
+   const{error:ue}=await sb.rpc('finish_signup',{p_name:name,p_phone:phone});
+   if(ue){await sb.auth.signOut();throw new Error(/roll_not_allowed/i.test(ue.message)?NOT_LISTED:/duplicate|unique/i.test(ue.message)?TAKEN:ue.message)}
+   await window.fsRecordConsent?.()}
   await boot()
- }catch(err){toast(/invalid login/i.test(err.message)?'Name or password is wrong.':/already|registered/i.test(err.message)?'That name is already taken. Add your surname or a number.':/rate limit/i.test(err.message)?'Supabase is trying to send a confirmation email. Turn off "Confirm email" in Supabase Auth > Providers > Email.':/identity_check|finish_signup|function|column|schema cache/i.test(err.message)?'Run the verification SQL in Supabase first.':err.message)}
+ }catch(err){toast(/invalid login/i.test(err.message)?'Name or password is wrong.':/already|registered/i.test(err.message)?'That name is already taken. Add your surname or a number.':/rate limit/i.test(err.message)?'Supabase is trying to send a confirmation email. Turn off "Confirm email" in Supabase Auth > Providers > Email.':/identity_check|finish_signup|function|column|schema cache/i.test(err.message)?'Run flowspeek_students_v2.sql in Supabase first.':err.message)}
  b.disabled=false};
 $('#so').onclick=()=>sb.auth.signOut().then(()=>{history.replaceState(null,'',location.pathname);location.reload()});
 
@@ -869,7 +871,7 @@ const safe=u=>typeof u==='string'&&u.startsWith(SB_URL+'/storage/')&&/^[\w:\/.\-
 const avs=(p,n)=>{const u=safe(p&&p.avatar_url);return u?`style="background:url(${u}) center/cover"`:`style="background:${tint(n)}"`};
 const avt=(p,n)=>safe(p&&p.avatar_url)?'':ini(n);
 function paintAv(el,p,name,tinted=true){const u=safe(p&&p.avatar_url);el.style.background=u?`url(${u}) center/cover`:tinted?tint(name):'';el.textContent=u?'':tinted?ini(name):'#'}
-function paintMe(){paintAv($('#mav'),me,me.name);$('#me').textContent=`${me.name} · ${me.roll}`}
+function paintMe(){paintAv($('#mav'),me,me.name);$('#me').textContent=me.name}
 function toSquare(file,size=512){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);
  im.onload=()=>{const s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=size;
   c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,size,size);URL.revokeObjectURL(u);
@@ -902,7 +904,7 @@ $('#pform').onsubmit=async e=>{e.preventDefault();const b=$('#psave');b.disabled
   if(!patch.name)throw new Error('Name can\'t be empty.');
   if(handle(patch.name)!==handle(me.name)){if(!handle(patch.name))throw new Error('Use letters or numbers in your name.');
    const r=await sb.rpc('name_available',{p_name:patch.name});if(!r.error&&r.data===false)throw new Error(TAKEN_NAME)}
-  const{data,error}=await sb.from('profiles').update(patch).eq('id',me.id).select('id,name,roll,branch,year,avatar_url,bio,interests').single();if(error)throw error;
+  const{data,error}=await sb.from('profiles').update(patch).eq('id',me.id).select('id,name,branch,year,avatar_url,bio,interests,verified').single();if(error)throw error;
   if(url!==me.avatar_url)drop(me.avatar_url);me={...me,...data};names[me.id]=me.name;paintMe();fillForm();render();if(cur)head();toast('Profile updated.')
  }catch(err){toast(/name_taken/i.test(err.message)?TAKEN_NAME:/column|schema cache|PGRST116|no\) rows|0 rows/i.test(err.message)?'Could not save. Run the profile SQL in Supabase first (columns + update policy).':err.message)}
  b.disabled=false};
@@ -921,8 +923,13 @@ const drop=(...urls)=>{const paths=urls.map(u=>u?.split('/chat-images/')[1]).fil
 async function beat(){if(document.hidden||!me)return;const{data}=await sb.rpc('ping',{ids:rooms.map(r=>r.peer?.id).filter(Boolean)});if(data){online=new Set(data);render();head()}}
 async function boot(){
  const{data:{user}}=await sb.auth.getUser();if(!user)return;if(user.user_metadata?.role==='business')return window.bizStart?window.bizStart(user):(window.__bizPending=user);loginName=(user.email||'').split('@')[0];
- const{data}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
- if(!data)return toast('No profile found for this account. Create it from the sign-up form.');
+ let data=null,why=null;
+ const read=async()=>{const r=await sb.rpc('my_profile'),row=Array.isArray(r.data)?r.data[0]:r.data;if(!r.error&&row?.id)return row;   /* own row incl. private phone/email */
+  const f=await sb.from('profiles').select('id,name,branch,year,avatar_url,bio,interests,verified').eq('id',user.id).maybeSingle();why=f.error;return f.data};   /* safe columns only: select('*') is refused once private columns are locked */
+ data=await read();
+ if(!data&&!why){const m=user.user_metadata||{};if(m.name&&m.phone){   /* sign-up never finished: finish it now */
+  const{error}=await sb.rpc('finish_signup',{p_name:m.name,p_phone:m.phone});why=error;if(!error)data=await read()}}
+ if(!data){console.error('Profile load failed',user.id,why);return toast(why?'Signed in, but your profile could not load: '+why.message:'Signed in, but your profile is missing (ID '+user.id.slice(0,8)+').')}
  me=data;names[me.id]=me.name;$('#auth').hidden=true;$('#app').hidden=false;paintMe();
  setInterval(beat,90000);document.addEventListener('visibilitychange',beat);
  sb.channel('user:'+me.id,{config:{private:true}}).on('broadcast',{event:'msg'},async({payload:m})=>{
@@ -940,7 +947,7 @@ async function loadRooms(){
  const old=Object.fromEntries(rooms.map(r=>[r.id,r.unread]));
  rooms=(data||[]).map(x=>x.room).filter(Boolean);
  const dms=rooms.filter(r=>r.kind==='dm').map(r=>r.id);
- if(dms.length){const{data:o}=await sb.from('room_members').select('room_id,p:profiles(id,name,roll,avatar_url,bio,interests,branch,year)').in('room_id',dms).neq('user_id',me.id);
+ if(dms.length){const{data:o}=await sb.from('room_members').select('room_id,p:profiles(id,name,avatar_url,bio,interests,branch,year,verified)').in('room_id',dms).neq('user_id',me.id);
   (o||[]).forEach(x=>{const r=rooms.find(r=>r.id===x.room_id);if(r&&x.p){r.peer=x.p;r.name=x.p.name}})}
  rooms.forEach(r=>r.unread=old[r.id]||0)}
 
@@ -948,7 +955,7 @@ async function loadRooms(){
 const PAGES={chats:'messages',rooms:'messages/rooms',find:'find'};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(PAGES[b.dataset.t]));
 function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
- const qb=$('#q');qb.value='';qb.placeholder={chats:'Search chats…',rooms:'Search rooms…',find:'Search by name or roll number'}[t]||'Search…';
+ const qb=$('#q');qb.value='';qb.placeholder={chats:'Search chats…',rooms:'Search rooms…',find:'Search by name'}[t]||'Search…';
   if(t==='chats')render();if(t==='rooms')groups();if(t==='find')find();navSync();loadReqDot()}
 const endState=(t,s)=>`<div class="endst"><svg class="ill" viewBox="0 0 230 170" aria-hidden="true"> <defs><linearGradient id="ilP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a2fb"/><stop offset="1" stop-color="#7a66e4"/></linearGradient> <linearGradient id="ilK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4ec"/><stop offset="1" stop-color="#f79ad9"/></linearGradient> <linearGradient id="ilH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs> <ellipse cx="118" cy="152" rx="70" ry="7" fill="#7b5be0" opacity=".14"/> <path d="M112 66h56a26 26 0 0 1 26 26v18a26 26 0 0 1-26 26h-6l8 22-32-22h-26a26 26 0 0 1-26-26V92a26 26 0 0 1 26-26z" fill="url(#ilK)"/> <path d="M66 28h70a26 26 0 0 1 26 26v30a26 26 0 0 1-26 26H92l-28 22 4-23A26 26 0 0 1 40 84V54a26 26 0 0 1 26-26z" fill="url(#ilP)"/> <path d="M66 28h70a26 26 0 0 1 26 26v6C130 48 80 50 40 62V54a26 26 0 0 1 26-26z" fill="url(#ilH)"/> <g fill="#fff"><circle cx="76" cy="68" r="7.5"/><circle cx="101" cy="66" r="7.5"/><circle cx="126" cy="64" r="7.5"/></g> <g fill="#b9a2f4"><path d="M30 38c.5 4 3 6.500 7 7-4 .5-6.500 3-7 7-.5-4-3-6.500-7-7 4-.5 6.500-3 7-7z"/><path d="M200 112c.4 3.300 2.700 5.600 6 6-3.300.4-5.600 2.700-6 6-.4-3.300-2.700-5.600-6-6 3.300-.4 5.600-2.700 6-6z"/><path d="M48 118c.5 4 3 6.500 7 7-4 .5-6.500 3-7 7-.5-4-3-6.500-7-7 4-.5 6.500-3 7-7z"/></g> <g stroke-linecap="round" stroke-width="5" fill="none"><path d="M168 14l-5 14" stroke="#8a6cf0"/><path d="M182 22l-12 10" stroke="#f58fdc"/><path d="M186 38l-14 3" stroke="#5bb5f2"/></g></svg><b>${t}</b><p>${s}</p></div>`;
 const ago=t=>{const s=(Date.now()-t)/1e3;return s<60?'now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':s<604800?Math.floor(s/86400)+'d ago':new Date(t).toLocaleDateString([],{day:'numeric',month:'short'})};
@@ -969,13 +976,13 @@ async function find(){
  const{data:f}=await sb.from('friendships').select('*');fr=f||[];
  const other=x=>x.requester===me.id?x.addressee:x.requester;
  const state=id=>{const x=fr.find(x=>other(x)===id);return !x?'none':x.status==='accepted'?'friend':x.requester===me.id?'sent':'in'};
- let qr=sb.from('profiles').select('id,name,roll,branch,year,avatar_url,bio,interests').neq('id',me.id).limit(25);
+ let qr=sb.from('profiles').select('id,name,branch,year,avatar_url,bio,interests,verified').neq('id',me.id).limit(25);
  const known=fr.filter(x=>x.status==='accepted'||x.addressee===me.id).map(other);
- qr=q?qr.or(`name.ilike.%${q}%,roll.ilike.%${q}%`):qr.in('id',known.length?known:['00000000-0000-0000-0000-000000000000']);
+ qr=q?qr.ilike('name',`%${q}%`):qr.in('id',known.length?known:['00000000-0000-0000-0000-000000000000']);
  const{data}=await qr;if(tab!=='find')return;found=data||[];
  const btn=p=>({none:`<button class="pill" data-add="${p.id}">Add</button>`,sent:'<button class="pill" disabled>Requested</button>',in:`<button class="pill" data-acc="${p.id}">Accept</button>`,friend:`<button class="pill" data-msg="${p.id}">Message</button>`})[state(p.id)];
  $('#list').innerHTML=(q?'':'<p class="hint">Your friends and requests show here. Search to find anyone else.</p>')
-  +((data||[]).map(p=>`<div class="row"><span class="av ${online.has(p.id)?'on':''}" data-pv="${p.id}" ${avs(p,p.name)}>${avt(p,p.name)}</span><span class="rt"><b>${esc(p.name)}</b><small>${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(', ')||p.roll)}</small></span>${btn(p)}</div>`).join('')||(q?'<p class="empty">Nobody matches that name or roll number.</p>':''))}
+  +((data||[]).map(p=>`<div class="row"><span class="av ${online.has(p.id)?'on':''}" data-pv="${p.id}" ${avs(p,p.name)}>${avt(p,p.name)}</span><span class="rt"><b>${esc(p.name)}</b>${p.verified?'<span class="vf" title="Verified student">✓</span>':''}<small>${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(', '))}</small></span>${btn(p)}</div>`).join('')||(q?'<p class="empty">Nobody matches that name.</p>':''))}
 $('#q').oninput=()=>{const q=$('#q');clearTimeout(q.t);if(tab==='chats')return render();q.t=setTimeout(()=>tab==='find'?find():tab==='rooms'?groups():0,250)};
 $('#list').addEventListener('click',async e=>{const t=e.target.closest('[data-r],[data-join],[data-add],[data-acc],[data-msg],[data-pv]');if(!t)return;const d=t.dataset;
  if(d.pv)return go('profile/'+d.pv);
@@ -1000,9 +1007,9 @@ async function reqs(){if(!$('#prof').hidden)closeProf();tab='reqs';
   const q=$('#q');q.value='';q.placeholder='Search…';
   const{data:f}=await sb.from('friendships').select('requester').eq('addressee',me.id).neq('status','accepted');
   const ids=(f||[]).map(x=>x.requester);let ps=[];
-  if(ids.length){const{data}=await sb.from('profiles').select('id,name,roll,branch,year,avatar_url,bio,interests').in('id',ids);ps=data||[]}
+  if(ids.length){const{data}=await sb.from('profiles').select('id,name,branch,year,avatar_url,bio,interests,verified').in('id',ids);ps=data||[]}
   if(tab!=='reqs')return;found=ps;$('#hdot').hidden=!ps.length;
-  $('#list').innerHTML='<p class="ttl2">Friend requests</p>'+ps.map(p=>`<div class="row"><span class="av ${online.has(p.id)?'on':''}" data-pv="${p.id}" ${avs(p,p.name)}>${avt(p,p.name)}</span><span class="rt"><b>${esc(p.name)}</b><small>${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(', ')||p.roll)}</small></span><button class="pill" data-acc="${p.id}">Accept</button></div>`).join('')
+  $('#list').innerHTML='<p class="ttl2">Friend requests</p>'+ps.map(p=>`<div class="row"><span class="av ${online.has(p.id)?'on':''}" data-pv="${p.id}" ${avs(p,p.name)}>${avt(p,p.name)}</span><span class="rt"><b>${esc(p.name)}</b><small>${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(', '))}</small></span><button class="pill" data-acc="${p.id}">Accept</button></div>`).join('')
    +(ps.length?endState('That’s everyone!','Accept a request to start chatting 💜'):endState('No requests yet','When a classmate adds you, it shows up here 💜'))}
 setInterval(()=>{if(tab==='chats'&&!$('#app').hidden&&document.activeElement!==$('#q'))render()},60000);
 
@@ -1012,12 +1019,39 @@ async function open(id){
  document.body.classList.add('open');$('#prof').hidden=true;navSync();$('#empty').hidden=true;$('#pane').hidden=false;$('#msgs').innerHTML='';head();
  if(roomCh)sb.removeChannel(roomCh);
  roomCh=sb.channel('room:'+id).on('broadcast',{event:'typing'},({payload:p})=>{if(p.u===me.id)return;$('#sub').textContent=p.n.split(' ')[0]+' is typing…';clearTimeout(tt);tt=setTimeout(head,2200)}).subscribe();
- if(cur.kind==='group'){const{data}=await sb.from('room_members').select('p:profiles(id,name)').eq('room_id',id);(data||[]).forEach(x=>x.p&&(names[x.p.id]=x.p.name))}
+ if(cur.kind==='group'){const{data}=await sb.from('room_members').select('p:profiles(id,name)').eq('room_id',id);(data||[]).forEach(x=>x.p&&(names[x.p.id]=x.p.name));if(cur?.id===id){cur.count=(data||[]).length;head()}}
  const{data}=await sb.from('messages').select('*').eq('room_id',id).order('created_at',{ascending:false}).limit(80);
  if(cur?.id!==id)return;(data||[]).reverse().forEach(addMsg);render();$('#in').focus({preventScroll:true})}
 function head(){if(!cur)return;const dm=cur.kind==='dm',on=dm&&online.has(cur.peer?.id);
- $('#hn').textContent=cur.name||'Chat';$('#sub').textContent=dm?(on?'Online now':'Offline'):'Group room';
- paintAv($('#hav'),dm?cur.peer:null,cur.name,dm);$('#hav').style.cursor=dm&&cur.peer?'pointer':'default';$('#hav').classList.toggle('on',on);$('#calls').hidden=!(dm&&cur.peer);$('#calls').classList.toggle('off',!on)}
+ $('#hn').textContent=cur.name||'Chat';$('#sub').textContent=dm?(on?'Online now':'Offline'):'Group room'+(cur.count?' · '+cur.count+(cur.count===1?' member':' members'):'');
+ paintAv($('#hav'),dm?cur.peer:null,cur.name,dm);$('#hav').style.cursor=dm&&cur.peer?'pointer':'default';$('#hav').classList.toggle('on',on);$('#calls').hidden=!(dm&&cur.peer&&CALLS_ON);$('#calls').classList.toggle('off',!on);$('#addm').hidden=dm}
+/* ---------- add people to a group room ---------- */
+$('#addm').onclick=()=>addMembers();
+async function addMembers(){
+ if(!cur||cur.kind!=='group')return;
+ const room=cur.id,d=document.createElement('dialog');d.className='am';
+ d.innerHTML='<h3>Add members</h3><p class="amc" id="amc"></p><input id="amq" type="search" maxlength="40" placeholder="Search by name" aria-label="Search classmates" autocomplete="off"><div class="aml" id="aml" aria-live="polite"></div><button type="button" class="done">Done</button>';
+ const q=s=>d.querySelector(s),byId=new Map();let members=new Set(),seq=0,t;
+ const sync=()=>{const n=members.size;q('#amc').textContent=n+(n===1?' member':' members')+' in '+(cur?.name||'this room');if(cur?.id===room){cur.count=n;head()}};
+ const list=async()=>{const my=++seq,term=q('#amq').value.trim().replace(/[,()%*]/g,''),cols='id,name,branch,year,avatar_url,verified';let people=[];
+  if(term){const{data}=await sb.from('profiles').select(cols).neq('id',me.id).ilike('name',`%${term}%`).limit(25);people=data||[]}
+  else{const{data:f}=await sb.from('friendships').select('requester,addressee').eq('status','accepted').or(`requester.eq.${me.id},addressee.eq.${me.id}`);
+   const ids=[...new Set((f||[]).map(x=>x.requester===me.id?x.addressee:x.requester))].filter(i=>i!==me.id);
+   if(ids.length){const{data}=await sb.from('profiles').select(cols).in('id',ids).order('name').limit(50);people=data||[]}}
+  if(my!==seq)return;people.forEach(p=>byId.set(p.id,p));
+  q('#aml').innerHTML=people.map(p=>`<div class="row"><span class="av" ${avs(p,p.name)}>${avt(p,p.name)}</span><span class="rt"><b>${esc(p.name)}</b><small>${esc([p.branch,p.year&&'Year '+p.year].filter(Boolean).join(', '))}</small></span>${members.has(p.id)?'<span class="amin">In room ✓</span>':`<button type="button" class="pill" data-u="${p.id}">Add</button>`}</div>`).join('')
+   ||`<p class="hint">${term?'Nobody matches that name.':'Search a name to add classmates.'}</p>`};
+ q('#amq').oninput=()=>{clearTimeout(t);t=setTimeout(()=>list().catch(x=>toast(x.message)),250)};
+ q('#aml').onclick=async e=>{const b=e.target.closest('[data-u]');if(!b)return;const id=b.dataset.u;b.disabled=true;b.textContent='Adding…';
+  const{data,error}=await sb.rpc('add_room_members',{p_room:room,p_users:[id]});
+  if(error||!data){b.disabled=false;b.textContent='Add';
+   return toast(error?(/could not find the function|PGRST202/i.test((error.message||'')+(error.code||''))?'Run flowspeek_add_members_v1.sql in Supabase first.':/only members/i.test(error.message)?'Only members of this room can add people.':error.message):'They can’t be added to this room.')}
+  members.add(id);const p=byId.get(id);if(p)names[id]=p.name;
+  b.replaceWith(Object.assign(document.createElement('span'),{className:'amin',textContent:'Added ✓'}));sync()};
+ q('.done').onclick=()=>d.close();d.onclose=()=>d.remove();
+ document.body.append(d);d.showModal();
+ try{const{data}=await sb.from('room_members').select('user_id').eq('room_id',room);members=new Set((data||[]).map(x=>x.user_id));sync();await list()}catch(x){toast(x.message)}}
+
 /* private chat photos open through short-lived signed links, members only */
 const PRIV='/storage/v1/object/chat-private/',signed=new Map();
 async function openPrivate(img){const p=img.dataset.p;let c=signed.get(p);if(!c||c.t<Date.now()){const{data}=await sb.storage.from('chat-private').createSignedUrl(p,3600);if(!data)return img.alt='Photo unavailable';signed.set(p,c={u:data.signedUrl,t:Date.now()+3e6})}
@@ -1050,13 +1084,13 @@ function card(p){const ad=p.is_ad,name=ad?p.sponsor_name||'Sponsored':p.author?.
  img=p.img||safe(p.image_url),pic=img?`<img class="pic" src="${img}" alt="${ad?'Advertisement from '+esc(name):'Photo shared by '+esc(name)}" loading="lazy">`:'',
  link=/^https?:\/\//i.test(p.link_url||'')?p.link_url:'';
  const btn=(a,label,c,on)=>`<button data-a="${a}" aria-label="${label}" ${on===undefined?'':`aria-pressed="${!!on}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[a]}</svg>${c===undefined?'':num(c)}</button>`;
- return `<article class="post" data-id="${p.id}"><div class="ph">${face(who,name)}<div><b>${esc(name)}</b>${p.verified||(!ad&&admins.has(p.author_id))?'<span class="vf" title="Verified">✓</span>':''}<small>${ad?'Sponsored':ago(Date.parse(p.created_at))+(p.location?' • '+esc(p.location):'')}</small></div><button class="more" data-a="menu" aria-label="Post options">⋮</button></div>${p.body?`<p>${esc(p.body)}</p>`:''}${ad&&link?`<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${pic||'Learn more'}</a>`:pic}${p.cta||''}${ad?'':`<div class="pa-r">${btn('like','Like',p.n[0],p.liked)}${btn('comment','Comments',p.n[1])}${btn('share','Share',p.n[2])}${btn('save','Save',undefined,p.saved)}</div>`}</article>`}
+ return `<article class="post" data-id="${p.id}"><div class="ph">${face(who,name)}<div><b>${esc(name)}</b>${p.verified||p.author?.verified||(!ad&&admins.has(p.author_id))?'<span class="vf" title="Verified">✓</span>':''}<small>${ad?'Sponsored':ago(Date.parse(p.created_at))+(p.location?' • '+esc(p.location):'')}</small></div><button class="more" data-a="menu" aria-label="Post options">⋮</button></div>${p.body?`<p>${esc(p.body)}</p>`:''}${ad&&link?`<a href="${esc(link)}" target="_blank" rel="noopener sponsored">${pic||'Learn more'}</a>`:pic}${p.cta||''}${ad?'':`<div class="pa-r">${btn('like','Like',p.n[0],p.liked)}${btn('comment','Comments',p.n[1])}${btn('share','Share',p.n[2])}${btn('save','Save',undefined,p.saved)}</div>`}</article>`}
 function paintFeed(){const by={};stories.forEach(s=>(by[s.author_id]??=[]).push(s));
  const bubble=(id,p,label,mine)=>`<div class="st-i ${by[id]||sample&&!mine?'has':''}"><button data-a="${by[id]?'story':mine?'add':'sample'}" data-u="${id}" aria-label="${mine?'Your story':'Story from '+esc(label)}">${face(p,p.name)}</button>${mine?'<button class="pl" data-a="add" aria-label="Add story">+</button>':''}<small>${esc(label)}</small></div>`;
  const others=sample?['srujan_07','dreamy.vibes','king_raj','vibesonly'].map(n=>bubble(n,{name:n},n)):Object.keys(by).filter(i=>i!==me.id).map(i=>bubble(i,by[i][0].author,by[i][0].author.name));
  $('#feed').innerHTML=`<div class="stories">${bubble(me.id,me,'Your story',true)}${others.join('')}</div>`+(sample?'<div class="note">Sample feed. Run flowspeek-feed.sql in Supabase to go live.</div>':'')+(posts.map(card).join('')||'<div class="note">No posts yet. Tap + to share the first one.</div>')}
 async function loadFeed(){
- const{data,error}=await sb.from('posts').select('*,author:profiles!posts_author_fkey(id,name,avatar_url),likes:post_likes(count),comments:post_comments(count),shares:post_shares(count)').order('created_at',{ascending:false}).limit(40);
+ const{data,error}=await sb.from('posts').select('*,author:profiles!posts_author_fkey(id,name,avatar_url,verified),likes:post_likes(count),comments:post_comments(count),shares:post_shares(count)').order('created_at',{ascending:false}).limit(40);
  sample=!!error&&['PGRST205','42P01'].includes(error.code);
  if(error&&!sample){$('#feed').innerHTML='<div class="note">Couldn’t load the feed. Check your connection and tap the home icon again.</div>';return}
  if(sample){posts=samples();posts.forEach(p=>p.n??=[0,0,0]);return paintFeed()}
@@ -1096,7 +1130,7 @@ $('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
 $('#cmf').onsubmit=async e=>{e.preventDefault();const i=e.target.c,body=i.value.trim();if(!body)return;const{error}=await sb.from('post_comments').insert({post_id:cmPost.id,user_id:me.id,body});if(error)return toast(error.message);i.value='';await comments();loadFeed()};
 
 /* ---------- profile page ---------- */
-const COLS='id,name,roll,branch,year,avatar_url,bio,interests';
+const COLS='id,name,branch,year,avatar_url,bio,interests,verified';
 const hiddenKey=()=>'fs_hide_'+me.id,hiddenIds=()=>{try{return JSON.parse(localStorage[hiddenKey()])}catch{return[]}};
 const PI={edit:'<path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 3L8 19z"/>',req:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 3-6 6.500-6s6.500 2 6.500 6zM16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2.500.8 3.500 2.800 3.500 5.500"/>'};
 const relation=id=>{const x=fr.find(f=>(f.requester===me.id&&f.addressee===id)||(f.addressee===me.id&&f.requester===id));return !x?'none':x.status==='accepted'?'friend':x.requester===me.id?'sent':'in'};
@@ -1118,10 +1152,10 @@ async function loadProfile(id){
   sug=[...new Map([...(b.data||[]),...(a.data||[])].map(x=>[x.id,x])).values()].filter(x=>['none','in'].includes(relation(x.id))&&!skip.includes(x.id)).slice(0,2);
   $('#bdot').hidden=!(incoming.length||$('#alerts').children.length)}
  const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
- const acts=own?`<button data-p="edit">${icon('edit')}Edit Profile</button><button data-p="req">${icon('req')}Requests</button>${(ad.data?.length||lockAdmin)?'<button data-bzad="1">📢 Ad approvals<span class="bzn" hidden></span></button>':''}`
+ const acts=own?`<button data-p="edit">${icon('edit')}Edit Profile</button><button data-p="req">${icon('req')}Requests</button>${(ad.data?.length||lockAdmin)?'<button data-bzad="1">📢 Ad approvals<span class="bzn" hidden></span></button>':''}${!p.verified?'<button data-vf="1">🎓 Verify you’re a student</button>':''}${lockAdmin?'<button data-vfadm="1">✅ Student verifications</button>':''}`
   :rel==='friend'?`<button data-p="msg" data-u="${id}">Message</button>`:`<button data-p="follow" data-u="${id}" ${rel==='sent'?'disabled':''}>${rel==='sent'?'Requested':'Follow'}</button>`;
  const hl=(own?'<button data-p="add"><span>+</span>Add Story</button>':'')+mine.map((s,i)=>`<button data-p="story" data-i="${i}"><span style="background-image:url(${safe(s.image_url)})"></span>Story-${i+1}</button>`).join('');
- box.innerHTML=`<div class="p-h"><div class="p-av ${own||online.has(id)?'on':''}">${face(p,p.name)}</div><div><h2>${esc(p.name)}${ad.data?.length?'<span class="vf" title="Verified">✓</span>':''}</h2><div class="p-st"><div><b>${num(pc.count||0)}</b>Posts</div><button ${own?'data-p="friends"':''}><b>${typeof friends==='number'?num(friends):friends}</b>Friends</button></div></div></div>
+ box.innerHTML=`<div class="p-h"><div class="p-av ${own||online.has(id)?'on':''}">${face(p,p.name)}</div><div><h2>${esc(p.name)}${ad.data?.length||p.verified?'<span class="vf" title="Verified">✓</span>':''}</h2><div class="p-st"><div><b>${num(pc.count||0)}</b>Posts</div><button ${own?'data-p="friends"':''}><b>${typeof friends==='number'?num(friends):friends}</b>Friends</button></div></div></div>
  <p class="p-bio">${esc(p.bio||(own?'Add a bio from Edit Profile ✨':''))}</p>${sub?`<p class="p-sub">${esc(sub)}</p>`:''}${p.interests?`<p class="p-sub">${esc(p.interests)}</p>`:''}
  <div class="p-act">${acts}</div>${hl?`<div class="p-hl">${hl}</div>`:''}
  ${own?`<div class="p-sh"><h3>Suggestions</h3><button data-p="all">See All ›</button></div><div class="sgs">${sug.map(x=>`<div class="sg"><button class="more" data-p="more" data-u="${x.id}" aria-label="Options for ${esc(x.name)}">⋮</button>${face(x,x.name)}<b>${esc(x.name)}</b><small>${incoming.includes(x.id)?'Follows you':'Suggested for you'}</small><button class="fw" data-p="follow" data-u="${x.id}">Follow</button></div>`).join('')}</div>${sug.length?'':'<div class="note">No new suggestions right now.</div>'}`:''}`}
@@ -1141,10 +1175,14 @@ $('#gear').onclick=()=>menuSheet(
   '<button type="button" data-m="edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.100 2.100 0 0 0-3-3L5 17z"/><path d="M14.500 7.500l3 3"/></svg><span>Edit profile</span></button>'+
   '<button type="button" data-m="pw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.500"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Change password</span></button>'+
   '<button type="button" data-m="notif"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/></svg><span>Notifications &amp; install</span></button>'+
+  '<button type="button" data-m="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.200 8.500-7 10-3.800-1.500-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Chat backup</span></button>'+
+  '<button type="button" data-m="legal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Privacy &amp; legal</span></button>'+
   '<button type="button" data-m="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4M19 12H9"/></svg><span>Sign out</span></button>',
  k=>{
   if(k==='out')return $('#so').click();
   if(k==='notif'){if(typeof window.fsNotif==='function')return window.fsNotif();return toast('Notifications are not ready yet. Try again in a moment.')}
+  if(k==='backup'){if(typeof window.fsBackup==='function')return window.fsBackup();return toast('Chats are not ready yet. Try again in a moment.')}
+  if(k==='legal')return typeof window.fsPrivacy==='function'?window.fsPrivacy():toast('Not ready yet. Try again in a moment.');
   go('profile/edit');
   if(k==='pw')requestAnimationFrame(()=>{const f=$('#pwf');if(!f||f.hidden)return;f.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});$('#npw').focus({preventScroll:true})});
  });
@@ -1160,6 +1198,7 @@ function dropChat(){cur=null;$('#pane').hidden=true;$('#empty').hidden=false;if(
 async function route(){
  if(!me)return;
  const[page,id]=location.hash.slice(1).split('/'),here=location.hash;
+ if(page==='legal'){window.__legalSkip=true;return}
  $('#app').dataset.page=page||'home';
  $('#nw').setAttribute('aria-label',!page||page==='home'?'New post':'Find classmates');
  if(page==='profile'){
@@ -1181,8 +1220,13 @@ onpopstate=route;
 
 /* ---------- calls: WebRTC, signalling over Supabase Realtime broadcast (no tables needed) ---------- */
 // Add a TURN server below if calls fail between some mobile networks (STUN alone can't cross strict NATs).
-const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun.cloudflare.com:3478']}
- /* ,{urls:['turn:YOUR_TURN_HOST:443?transport=tcp','turn:YOUR_TURN_HOST:3478'],username:'USER',credential:'PASS'} */],
+/* === CALLS ARE OFF UNTIL YOU SET A TURN SERVER ===
+   STUN alone fails on many mobile networks and college Wi-Fi, so calls would ring and never connect.
+   Get TURN details from a provider (Metered, Cloudflare, Twilio) or your own coturn, then replace null with:
+   {urls:['turn:YOUR_HOST:3478','turn:YOUR_HOST:443?transport=tcp'],username:'USER',credential:'PASS'}   */
+const TURN=null;
+var CALLS_ON=!!TURN;
+const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun.cloudflare.com:3478']}].concat(TURN?[TURN]:[]),
  iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'};
 const VCAP={hi:{br:2500000,fps:30,scale:1},lo:{br:600000,fps:15,scale:2}},ABR=64000;
 let call=null,inbox=null,ringCtx=null,ringI=null,tickT=null;
@@ -1247,7 +1291,7 @@ async function startCall(video){
  }catch(e){if(call===c)finish(mediaErr(e,video))}}
 
 function onInvite(p){
- if(call){const c=sb.channel('call:'+p.id);chanReady(c).then(()=>{c.send({type:'broadcast',event:'sig',payload:{t:'busy'}});setTimeout(()=>sb.removeChannel(c),1500)}).catch(()=>{});return}
+ if(call||!CALLS_ON){const c=sb.channel('call:'+p.id);chanReady(c).then(()=>{c.send({type:'broadcast',event:'sig',payload:{t:'busy'}});setTimeout(()=>sb.removeChannel(c),1500)}).catch(()=>{});return}
  call={id:p.id,peer:{id:p.from,name:p.name||'Classmate',avatar_url:p.avatar},video:!!p.video,dir:'in',room:p.room,state:'ring',ice:[],mic:true,cam:!!p.video,rcam:!!p.video,facing:'user'};
  const c=call;showCall();startRing(false);
  c.timer=setTimeout(()=>{if(call===c&&c.state==='ring')declineCall()},45000)}
@@ -1340,7 +1384,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&call&&!$('#call').h
 
 /* ---------- admin flag: the server says whether this account is the admin (used for ad approvals) ---------- */
 let lockAdmin=false;
-async function lockAdminInit(){try{const{data}=await sb.rpc('lock_status');lockAdmin=!!(data&&data.is_admin)}catch{}}
+async function lockAdminInit(){try{const{data}=await sb.rpc('is_admin');lockAdmin=data===true}catch{}}   /* name kept: it only answers "is this person an admin?" (the launch lock itself is gone) */
 /* FlowSpeek is live: no access gate. Clear any old saved code and start straight away. */
 try{safeStore.removeItem('fs_gate')}catch{}
 sb.auth.getSession().then(({data})=>data.session&&boot());
@@ -1507,7 +1551,7 @@ const revRow=a=>`<div class="bz-r">${a.image_url?`<img src="${H(a.image_url)}" a
 const V={
 auth:()=>`<div class="bz-c"><h2>${B.mode==='in'?'Business sign in':'Advertise to local students'}</h2><p class="bzm">Reach college students near you. Free during the pilot.</p>
 <form id="bza">${B.mode==='up'?`<input name="name" placeholder="Shop / business name" required maxlength="40"><select name="category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><input name="whatsapp" inputmode="tel" placeholder="WhatsApp number with country code, e.g. 919876543210" required><input name="phone" inputmode="tel" placeholder="Call number (optional)"><input name="address" placeholder="Area, e.g. Hanamkonda"><input name="maps" type="url" placeholder="Google Maps link (optional)">`:''}
-<input name="email" type="email" placeholder="Email" required autocomplete="email"><input name="pw" type="password" minlength="6" placeholder="Password" required><button class="bz-p">${B.mode==='in'?'Sign in':'Create business account'}</button></form>
+<input name="email" type="email" placeholder="Email" required autocomplete="email"><input name="pw" type="password" minlength="6" placeholder="Password" required>${B.mode==='in'?'':'<label class="lgck"><input type="checkbox" name="agree"><span>I am 18 or older and allowed to act for this business. I agree to the <a data-legal="terms">Terms of Use</a> (including the business and ads rules) and the <a data-legal="privacy">Privacy Policy</a>.</span></label>'}<button class="bz-p">${B.mode==='in'?'Sign in':'Create business account'}</button></form>
 <p class="bzm"><button class="bz-l" data-z="mode">${B.mode==='in'?'New here? Create a business account':'Have an account? Sign in'}</button></p></div>`,
 dash:()=>`<div class="bz-c"><h2>${H(B.prof?.name||'Your business')}</h2><div class="bz-g"><div><b>${tot('view')}</b><small>Views</small></div><div><b>${tot('wa')}</b><small>WhatsApp</small></div><div><b>${tot('call')}</b><small>Calls</small></div><div><b>${tot('map')}</b><small>Directions</small></div></div>
 <button class="bz-p" data-z="new">＋ Create an ad</button><h3>Your ads</h3>${B.ads.map(a=>adRow(a)).join('')||'<p class="bzm">No ads yet. New ads are reviewed before students see them.</p>'}
@@ -1554,8 +1598,9 @@ root.addEventListener('submit',async e=>{e.preventDefault();const f=Object.fromE
   if(e.target.id==='bza'){let r;
    if(B.mode==='in'){r=await sb.auth.signInWithPassword({email:f.email,password:f.pw});if(r.error)throw r.error;
     const{data:{user}}=await sb.auth.getUser();if(user.user_metadata?.role!=='business'){await sb.auth.signOut();throw Error('This is not a business account. Use the student sign in.')}return bizStart(user)}
+   if(!f.agree)throw Error('Please confirm you are 18 or older and accept the Terms and Privacy Policy.');
    r=await sb.auth.signUp({email:f.email,password:f.pw,options:{data:{role:'business',name:f.name,category:f.category,whatsapp:f.whatsapp,phone:f.phone,address:f.address,maps:f.maps}}});if(r.error)throw r.error;
-   if(r.data.session)return bizStart(r.data.user);toast('Account created. Confirm your email, then sign in.');B.mode='in';return rend()}
+   if(r.data.session){await window.fsRecordConsent?.('terms+privacy+business');return bizStart(r.data.user)};toast('Account created. Confirm your email, then sign in.');B.mode='in';return rend()}
   if(e.target.id==='bzf'){let image_url=null;const file=e.target.img.files[0];
    if(file){const blob=await shrink(file),url=await put(`${B.user.id}/ad-${Date.now()}`,blob);image_url=url}
    const row={biz_id:B.user.id,biz_name:B.prof.name,kind:B.kind,title:f.title,body:f.body||null,image_url,whatsapp:f.whatsapp||null,phone:f.phone||null,maps_url:f.maps||null,status:'pending'};
@@ -1598,44 +1643,70 @@ const idb=(mode,fn)=>new Promise((ok,no)=>{const o=indexedDB.open('fs-keys',1);o
  o.onsuccess=()=>{const r=fn(o.result.transaction('k',mode).objectStore('k'));r.onsuccess=()=>{ok(r.result);o.result.close()};r.onerror=()=>no(r.error)}});
 const must=r=>{if(r.error)throw r.error;return r.data};
 const wrapKey=async(pw,salt)=>C.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},await C.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']),GCM,false,['encrypt','decrypt']);
-const loadKeys=async(id,p)=>({id,d:await C.importKey('jwk',p.d,DH,false,['deriveKey']),s:await C.importKey('jwk',p.s,DS,false,['sign'])});
+const loadKeys=async(id,p,ex=false)=>({id,d:await C.importKey('jwk',p.d,DH,ex,['deriveKey']),s:await C.importKey('jwk',p.s,DS,ex,['sign'])});
 
-async function createKeys(pw){
- const d=await C.generateKey(DH,true,['deriveKey']),s=await C.generateKey(DS,true,['sign','verify']),x=k=>C.exportKey('jwk',k);
- const priv={d:await x(d.privateKey),s:await x(s.privateKey)},salt=rnd(16),iv=rnd(12),id=crypto.randomUUID();
- const data=await C.encrypt({name:'AES-GCM',iv},await wrapKey(pw,salt),te.encode(JSON.stringify(priv)));
+/* Keys are made silently on first use and stay on the device. The chat password is only for the optional backup. */
+async function createKeys(){
+ const d=await C.generateKey(DH,true,['deriveKey']),s=await C.generateKey(DS,true,['sign','verify']),x=k=>C.exportKey('jwk',k),id=crypto.randomUUID();
  must(await sb.from('user_keys').insert({id,user_id:me.id,ecdh:await x(d.publicKey),sign:await x(s.publicKey)}));
- must(await sb.from('key_vault').upsert({user_id:me.id,key_id:id,salt:b64(salt),iv:b64(iv),data:b64(data)}));
- return loadKeys(id,priv)}
+ return{id,d:d.privateKey,s:s.privateKey}}
+const keep=async k=>{await idb('readwrite',s=>s.put(k,me.id));return E.k=k};
+const getVault=async()=>must(await sb.from('key_vault').select('*').eq('user_id',me.id).maybeSingle());
+const hasKeys=async()=>(must(await sb.from('user_keys').select('id').eq('user_id',me.id).limit(1))||[]).length>0;
+async function saveBackup(pw){
+ const k=E.k;if(!k.d.extractable||!k.s.extractable)throw new Error('This device’s key can’t be backed up.');
+ const priv={d:await C.exportKey('jwk',k.d),s:await C.exportKey('jwk',k.s)},salt=rnd(16),iv=rnd(12);
+ const data=await C.encrypt({name:'AES-GCM',iv},await wrapKey(pw,salt),te.encode(JSON.stringify(priv)));
+ must(await sb.from('key_vault').upsert({user_id:me.id,key_id:k.id,salt:b64(salt),iv:b64(iv),data:b64(data)}))}
 
 function sheet(html){const d=document.createElement('dialog');d.className='e2e';d.innerHTML=html;document.body.append(d);d.onclose=()=>d.remove();d.showModal();return d}
-let unlocking;
-function ensureKeys(){if(E.k)return Promise.resolve(E.k);return unlocking??=unlock().catch(x=>(toast(x.message),null)).finally(()=>unlocking=null)}
-async function unlock(){
- const v=must(await sb.from('key_vault').select('*').eq('user_id',me.id).maybeSingle()),saved=await idb('readonly',s=>s.get(me.id));
- if(saved&&v&&saved.id===v.key_id)return E.k=saved;
- return new Promise(done=>{let fresh=!v;
-  const d=sheet(`<form><h3></h3><p></p><input type="password" id="p1" minlength="8" required placeholder="Chat password (8+ characters)" aria-label="Chat password" autocomplete="off"><input type="password" id="p2" placeholder="Type it again" aria-label="Repeat chat password" autocomplete="off"><p class="err" role="alert"></p><button class="go"></button><button type="button" class="later">Later</button><button type="button" class="forgot">Forgot password?</button></form>`);
-  const q=s=>d.querySelector(s);
-  const paint=()=>{q('h3').textContent=fresh?'Create a chat password':'Unlock your chats';q('p').textContent=fresh?'It locks your private messages. Nobody can reset it for you. If you forget it, old chats are gone.':'Enter your chat password for this device.';q('#p2').hidden=!fresh;q('.go').textContent=fresh?'Create':'Unlock';q('.forgot').hidden=fresh};
-  paint();q('.later').onclick=()=>d.close();
-  q('.forgot').onclick=()=>{fresh=true;paint();q('.err').textContent='A new password permanently hides your old private messages from you.'};
-  q('form').onsubmit=async e=>{e.preventDefault();const pw=q('#p1').value,err=q('.err');
-   if(fresh&&pw!==q('#p2').value)return err.textContent='The two passwords don’t match.';
-   q('.go').disabled=true;err.textContent='Working…';
-   try{E.k=fresh?await createKeys(pw):await loadKeys(v.key_id,JSON.parse(td.decode(await C.decrypt({name:'AES-GCM',iv:un(v.iv)},await wrapKey(pw,un(v.salt)),un(v.data)))));
-    await idb('readwrite',s=>s.put(E.k,me.id));d.close()}
-   catch(x){err.textContent=x.name==='OperationError'?'Wrong chat password.':x.message;q('.go').disabled=false}};
-  d.onclose=()=>{d.remove();done(E.k);if(E.k&&cur?.kind==='dm')open(cur.id)}})}
+let unlocking,unlockAsk=false;
+/* ask=false: never shows anything (used at start-up). ask=true: may show the restore dialog when the user acts. */
+function ensureKeys(ask=true){
+ if(E.k)return Promise.resolve(E.k);
+ if(unlocking&&(unlockAsk||!ask))return unlocking;
+ const after=unlocking;
+ const go=()=>{unlockAsk=ask;const p=prepare(ask).catch(x=>{if(ask)toast(x.message);return null}).then(k=>{if(k&&cur?.kind==='dm')open(cur.id);return k}).finally(()=>{if(unlocking===p)unlocking=null});return unlocking=p};
+ return after?after.then(k=>k||go()):go()}
+async function prepare(ask){
+ const saved=await idb('readonly',s=>s.get(me.id));if(saved)return E.k=saved;
+ if(!await hasKeys()&&!await getVault())return keep(await createKeys());   // first ever use: no questions asked
+ return ask?restoreDialog():null}                                          // chats live on another device: only when the user acts
+
+function restoreDialog(){return new Promise(async done=>{
+ const v=await getVault().catch(()=>null);
+ const d=sheet(`<form><h3>${v?'Restore your chat backup':'Your chats are on another device'}</h3><p>${v?'Enter your backup password to read your old chats on this device.':'Your private chats are saved only on the device where you started them. To read them here, turn on Chat backup there first.'}</p>${v?'<input type="password" id="p1" required autocomplete="current-password" placeholder="Chat backup password" aria-label="Chat backup password">':''}<p class="err" role="alert"></p>${v?'<button class="go">Restore</button>':''}<button type="button" class="fresh">Start fresh on this device</button><button type="button" class="later">Later</button></form>`);
+ const q=s=>d.querySelector(s);let sure=false;
+ q('.later').onclick=()=>d.close();
+ q('.fresh').onclick=async()=>{
+  if(!sure){sure=true;q('.fresh').textContent='Yes, start fresh';q('.err').textContent='Your old chats stay unreadable on this device, and your other device stops receiving new messages.';return}
+  q('.fresh').disabled=true;q('.err').textContent='Working…';
+  try{await keep(await createKeys());if(v)await sb.from('key_vault').delete().eq('user_id',me.id).then(()=>0,()=>0);d.close()}
+  catch(x){q('.err').textContent=x.message;q('.fresh').disabled=false}};
+ q('form').onsubmit=async e=>{e.preventDefault();if(!v)return;const err=q('.err');q('.go').disabled=true;err.textContent='Working…';
+  try{await keep(await loadKeys(v.key_id,JSON.parse(td.decode(await C.decrypt({name:'AES-GCM',iv:un(v.iv)},await wrapKey(q('#p1').value,un(v.salt)),un(v.data)))),true));d.close()}
+  catch(x){err.textContent=x.name==='OperationError'?'Wrong backup password.':x.message;q('.go').disabled=false}};
+ d.addEventListener('close',()=>done(E.k))})}
+
+/* Settings > Chat backup: the only place a password is ever asked for */
+window.fsBackup=async()=>{
+ if(!await ensureKeys(true))return;
+ const v=await getVault().catch(()=>null),on=!!v&&v.key_id===E.k.id,can=E.k.d.extractable&&E.k.s.extractable;
+ const d=sheet(`<form><h3>Chat backup</h3><p>Your private chats are saved on this device. A backup password lets you read them on a new phone or after clearing your browser. Nobody can reset it. If you forget it, the backup can’t be opened.</p><p><b>${on?'Backup is on ✓':'No backup yet'}</b></p>${can?`<input type="password" id="p1" minlength="8" required autocomplete="new-password" placeholder="${on?'New backup password':'Backup password'} (8+ characters)" aria-label="Backup password"><input type="password" id="p2" required autocomplete="new-password" placeholder="Type it again" aria-label="Repeat backup password"><p class="err" role="alert"></p><button class="go">${on?'Change backup password':'Turn on backup'}</button>`:`<p>${on?'Your backup was set up earlier and stays active.':'This device’s key can’t be backed up.'}</p>`}<button type="button" class="later">Close</button></form>`);
+ const q=s=>d.querySelector(s);q('.later').onclick=()=>d.close();
+ if(can)q('form').onsubmit=async e=>{e.preventDefault();const err=q('.err');
+  if(q('#p1').value!==q('#p2').value)return err.textContent='The two passwords don’t match.';
+  q('.go').disabled=true;err.textContent='Saving…';
+  try{await saveBackup(q('#p1').value);d.close();toast('Chat backup is on.')}catch(x){err.textContent=x.message;q('.go').disabled=false}}};
 
 async function pubById(id){let k=E.pubs.get(id);if(!k){k=must(await sb.from('user_keys').select('*').eq('id',id).maybeSingle());if(k)E.pubs.set(id,k)}return k}
 async function shared(row){const n=E.k.id+row.id;let k=E.shared.get(n);if(!k){k=await C.deriveKey({name:'ECDH',public:await C.importKey('jwk',row.ecdh,DH,false,[])},E.k.d,GCM,false,['encrypt','decrypt']);E.shared.set(n,k)}return k}
 const verify=async(row,sig,text)=>C.verify(SIG,await C.importKey('jwk',row.sign,DS,false,['verify']),un(sig),te.encode(text));
 
 async function sendDM(room,peer,text,photo){
- if(!await ensureKeys())return 'Unlock your chats to send.';
+ if(!await ensureKeys())return 'Your chats are locked on this device.';
  const to=must(await sb.from('user_keys').select('*').eq('user_id',peer).order('created_at',{ascending:false}).limit(1))?.[0];
- if(!to)return 'They need to open FlowSpeek once and set a chat password.';
+ if(!to)return 'They need to open FlowSpeek once before you can message them.';
  const signed=JSON.stringify([room,me.id,text,photo?.h||'',Date.now()]),sig=b64(await C.sign(SIG,E.k.s,te.encode(signed))),iv=rnd(12);
  const c=await C.encrypt({name:'AES-GCM',iv},await shared(to),te.encode(JSON.stringify({signed,sig,p:photo})));
  const{error}=await sb.from('messages').insert({room_id:room,sender:me.id,body:'e2e:'+JSON.stringify({a:E.k.id,b:to.id,iv:b64(iv),c:b64(c)})});
@@ -1654,7 +1725,7 @@ async function photoURL(p){let u=E.urls.get(p.path);if(u)return u;const data=mus
 const _am=addMsg;
 addMsg=function(m){if(!m.body?.startsWith('e2e:'))return _am(m);_am({...m,body:'🔒 …'});
  const box=$('#msgs'),span=box.lastElementChild.querySelector('span:not(.who)');
- if(!E.k){span.textContent='🔒 Locked. Tap to unlock';span.onclick=()=>ensureKeys();return}
+ if(!E.k){span.textContent='🔒 Locked on this device. Tap for options';span.onclick=()=>ensureKeys(true);return}
  decode(m).then(async x=>{span.textContent=x.text;if(m.sender!==me.id)E.log.set(m.id,x);
   if(x.p){const img=new Image();img.alt='Shared image';img.onload=()=>box.scrollTop=box.scrollHeight;span.before(img);img.src=await photoURL(x.p)}box.scrollTop=box.scrollHeight})
  .catch(()=>span.textContent='🔒 Can’t read this on this device')};
@@ -1674,7 +1745,7 @@ $('#img').onchange=async ev=>{if(cur?.kind!=='dm')return photoPlain(ev);const f=
 const more=Object.assign(document.createElement('button'),{type:'button',id:'more',className:'ic',textContent:'⋮',hidden:true});
 more.setAttribute('aria-label','Report or block');$('#calls').after(more);
 const _head=head;let asked;
-head=function(){_head();const dm=cur?.kind==='dm';more.hidden=!dm;if(dm&&asked!==cur.id){asked=cur.id;ensureKeys()}if(dm&&E.blocked.has(cur.peer.id))$('#calls').hidden=true};
+head=function(){_head();const dm=cur?.kind==='dm';more.hidden=!dm;if(dm&&asked!==cur.id){asked=cur.id;ensureKeys(false)}if(dm&&E.blocked.has(cur.peer.id))$('#calls').hidden=true};
 const _invite=onInvite;onInvite=p=>{if(!E.blocked.has(p.from))_invite(p)};
 
 more.onclick=()=>{const peer=cur.peer,room=cur.id,was=E.blocked.has(peer.id),list=[...E.log.values()].filter(x=>x.room===room).slice(-15);
@@ -1692,9 +1763,9 @@ let startedFor;const _rooms=loadRooms;
 loadRooms=async function(){await _rooms.apply(this,arguments);if(startedFor===me.id)return;startedFor=me.id;
  const[b,a,s]=await Promise.all([sb.from('blocks').select('blocked').eq('blocker',me.id),sb.rpc('is_admin'),sb.from('suspensions').select('until').eq('user_id',me.id)]);
  E.blocked=new Set((b.data||[]).map(x=>x.blocked));E.admin=a.data===true;const u=s.data?.[0]?.until;
- if(u&&(u==='infinity'||new Date(u)>new Date()))toast('Your account is suspended. You can read, but not post or message.');else ensureKeys()};
+ if(u&&(u==='infinity'||new Date(u)>new Date()))toast('Your account is suspended. You can read, but not post or message.');else ensureKeys(false)};
 const _out=sb.auth.signOut.bind(sb.auth);
-sb.auth.signOut=async(...a)=>{if(me)await idb('readwrite',s=>s.delete(me.id)).catch(()=>{});E.k=null;E.log.clear();E.urls.clear();asked=startedFor=null;return _out(...a)};
+sb.auth.signOut=async(...a)=>{E.k=null;E.log.clear();E.urls.clear();asked=startedFor=null;return _out(...a)};
 </script>
 <script>
 /* Forgot password (admin-assisted) and the forced new password after a reset */
@@ -1702,12 +1773,12 @@ sb.auth.signOut=async(...a)=>{if(me)await idb('readwrite',s=>s.delete(me.id)).ca
 document.head.append(Object.assign(document.createElement('style'),{textContent:'#auth:not([data-mode=in]) .fpw{display:none}.e2e input:not([type=checkbox]){font:inherit;padding:12px 14px;border-radius:14px;border:1px solid #d9ccfa;background:#fff;color:inherit}'}));
 const fp=document.createElement('p');fp.className='sw fpw';fp.innerHTML='<span class="swt"><button type="button" id="fp">Forgot password?</button></span>';$('#ab').before(fp);
 $('#fp').onclick=()=>{
- const d=sheet(`<form><h3>Forgot your password?</h3><p>Enter the details you signed up with. The admin will message you on that phone number.</p><input id="fn" required placeholder="Name" aria-label="Name" autocomplete="off"><input id="fr" required placeholder="Roll number" aria-label="Roll number" autocomplete="off"><input id="fh" required inputmode="numeric" placeholder="10-digit phone number" aria-label="Phone number" autocomplete="tel"><p class="err" role="alert"></p><button class="go">Send request</button><button type="button" class="later">Close</button></form>`);
+ const d=sheet(`<form><h3>Forgot your password?</h3><p>Enter the details you signed up with. The admin will message you on that phone number.</p><input id="fn" required placeholder="Name" aria-label="Name" autocomplete="off"><input id="fh" required inputmode="numeric" placeholder="10-digit phone number" aria-label="Phone number" autocomplete="tel"><p class="err" role="alert"></p><button class="go">Send request</button><button type="button" class="later">Close</button></form>`);
  const q=s=>d.querySelector(s);q('.later').onclick=()=>d.close();
  q('form').onsubmit=async e=>{e.preventDefault();const go=q('.go');go.disabled=true;q('.err').textContent='';
-  const{data,error}=await sb.rpc('request_reset',{p_name:q('#fn').value,p_roll:q('#fr').value,p_phone:q('#fh').value});
+  const{data,error}=await sb.rpc('request_reset',{p_name:q('#fn').value,p_phone:q('#fh').value});
   if(error){q('.err').textContent=error.message;go.disabled=false;return}
-  const say={nomatch:'We couldn’t find an account with those details. Type your name, roll number and phone exactly as you did at signup.',limit:'Too many requests today. Please try again tomorrow.'}[data];
+  const say={nomatch:'We couldn’t find an account with those details. Type your name and phone number exactly as you did at signup.',limit:'Too many requests right now. Please wait a while and try again.'}[data];
   if(say){q('.err').textContent=say;go.disabled=false;return}
   q('form').innerHTML=`<h3>${data==='waiting'?'Already requested':'Request sent'}</h3><p>${data==='waiting'?'Your request is already with the admin.':'The admin will check it'} They will message you on WhatsApp with a temporary password. Sign in with it, then choose your own.</p><button type="button" class="go">Done</button>`;q('.go').onclick=()=>d.close()}};
 
@@ -1777,5 +1848,473 @@ const _so=sb.auth.signOut.bind(sb.auth);
 sb.auth.signOut=async(...a)=>{try{if(CAN){const s=await Promise.race([current(),new Promise(r=>setTimeout(()=>r(null),1500))]);if(s)await sb.rpc('unregister_push',{p_endpoint:s.endpoint})}}catch{}return _so(...a)};
 })();
 </script>
+<style>
+/* ---------- legal pages, consent and privacy panel ---------- */
+dialog.lgd{padding:0;width:min(520px,calc(100% - 20px));max-height:88dvh;display:none;flex-direction:column;border-radius:26px;background:#fffafb;color:var(--ink)}
+dialog.lgd[open]{display:flex}
+#lg{width:min(780px,calc(100% - 20px));height:min(90dvh,900px)}
+.lgh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 6px 22px}
+.lgh b{font:800 18px var(--d)}
+.lgx{width:40px;height:40px;border-radius:50%;font-size:18px;color:var(--mut);flex:none}.lgx:hover{background:#f1e9ff}
+#lgtabs{display:flex;gap:6px;overflow-x:auto;padding:4px 18px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+#lgtabs::-webkit-scrollbar{display:none}
+#lgtabs button{flex:none;padding:8px 14px;border-radius:99px;font:600 14px var(--b);color:var(--mut);background:#f6eefb;white-space:nowrap}
+#lgtabs button[aria-selected=true]{background:var(--ink);color:#fff}
+#lgb{overflow:auto;padding:4px 22px 36px;line-height:1.65;font-size:15px;overscroll-behavior:contain;flex:1}
+#lgb h2{font:800 26px var(--d);margin:18px 0 2px}#lgb h3{font:700 17px var(--d);margin:24px 0 4px}
+#lgb p,#lgb li{color:#463f6e}#lgb .meta{font-size:13px;color:var(--mut);margin:0 0 6px}
+#lgb ul{padding-left:20px;display:grid;gap:6px;margin:6px 0}
+#lgb a{color:#6a35e0;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+#lgb .tl{background:#f1e9ff;border-radius:18px;padding:14px 18px;margin:14px 0}#lgb .tl ul{margin:6px 0 0}
+#lgb .todo,.todo{background:#ffe9a8;color:#5a4300;padding:0 5px;border-radius:5px}
+#lgform{margin-top:8px}#lgform label{display:grid;gap:6px;font-weight:600;font-size:14px}
+#lgform select{width:100%;padding:11px 14px;border:1.5px solid #d6c8f6;border-radius:14px;background:#fff;font:inherit}
+.lgd .err{color:#c2335a;font-size:14px;margin:0;min-height:1em}
+.pvd{padding:22px!important}.pvd h3{font:800 22px var(--d);margin:0 0 6px}
+.pvd .pvs{color:var(--mut);font-size:14px;margin:0 0 10px;min-height:1em}
+.pvg{display:grid;gap:4px;margin:14px 0 0}.pvg>b{font:700 13px var(--b);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:2px}
+.pvg>button,.pvl button{display:block;width:100%;text-align:left;padding:13px 16px;border-radius:16px;background:#f6eefb;font:600 15px var(--b);color:var(--ink)}
+.pvl{display:flex;flex-wrap:wrap;gap:6px}.pvl button{width:auto;padding:9px 14px;font-size:14px}
+.pvg>button:hover,.pvl button:hover{background:#ece0fa}
+.pvd .dng,.pvg .dng{color:#c2335a}.pvd .go2.dng{background:#c2335a;color:#fff}.pvd .go2.dng:disabled{opacity:.45}
+.pvd .done,.pvd .later{margin-top:10px;padding:12px;border-radius:99px;font-weight:700;background:none;color:var(--mut)}
+.pvd .done{background:var(--ink);color:#fff}
+.pvd form{display:grid;gap:10px}.pvd label{display:grid;gap:6px;font-weight:600;font-size:14px}
+.pvd .lgck,.lgck{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--mut);margin:4px 0 2px;cursor:pointer}
+.pvd .lgck{font-weight:500;font-size:14px;color:var(--ink)}
+.lgck input{flex:none;width:20px;height:20px;margin-top:1px;accent-color:var(--ac)}
+.lgck a{color:#6a35e0;font-weight:700;text-decoration:underline;cursor:pointer}.lgck small{display:block;margin-top:4px}
+.lgl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:16px 0 2px;font-size:13px}
+.lgl button{color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:4px 2px}.lgl button:hover{color:var(--ink)}
+#af .lgck{display:flex;gap:12px;align-items:flex-start;padding:2px 4px;margin:2px 0 0}
+#af .lgck input[type=checkbox]{appearance:auto;-webkit-appearance:checkbox;flex:none;width:22px;height:22px;min-width:22px;padding:0;margin:1px 0 0;border:0;border-radius:6px;background:none;box-shadow:none;translate:none;accent-color:var(--ac)}
+#af .lgck input[type=checkbox]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#af .lgck span{font-size:13px;line-height:1.5;color:#4a4070}
+#af .lgck small{font-size:12px;color:var(--mut)}
+@media(max-width:600px){#lg{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0}#lgb{padding:4px 18px 36px}}
+</style>
+<dialog id="lg" class="lgd" aria-labelledby="lgtitle">
+ <div class="lgh"><b id="lgtitle">Legal</b><button type="button" class="lgx" aria-label="Close">✕</button></div>
+ <nav id="lgtabs" role="tablist" aria-label="Legal documents"></nav>
+ <article id="lgb" tabindex="0"></article>
+</dialog>
+<script>
+(()=>{
+'use strict';
+/* ============ SET THESE BEFORE LAUNCH ============ */
+const L=window.LEGAL={
+ version:'2026-12-24',            // change this when the Terms or Privacy Policy change: everyone is asked to accept again
+ updated:'24 December 2026',
+ app:'FlowSpeek',
+ operator:'Hanumate Software',
+ place:'Kamareddy, Telangana, India',
+ courts:'Kamareddy / Hyderabad, Telangana',
+ email:'',                        // public contact email  <-- REQUIRED
+ grievanceName:'',                // Grievance Officer's name  <-- REQUIRED (India IT Rules)
+ grievanceEmail:'',               // Grievance Officer's email (falls back to email)
+ minAge:18
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mlink=e=>e?`<a href="mailto:${esc(e)}">${esc(e)}</a>`:'<b class="todo">[add contact email]</b>';
+if(!L.email||!L.grievanceName)console.warn('FlowSpeek legal: set LEGAL.email and LEGAL.grievanceName before launch.');
+/* ===== FlowSpeek legal documents. Edit LEGAL (top of file) before launch. ===== */
+const DOCS={
+privacy:{t:'Privacy Policy',h:()=>`
+<h2>Privacy Policy</h2>
+<p class="meta">Version ${esc(L.version)} · Last updated ${esc(L.updated)}</p>
+<div class="tl"><b>The short version</b><ul>
+<li>${esc(L.app)} is for adults (${L.minAge}+). We collect only what we need to run your account, your posts and your chats.</li>
+<li>Your direct messages are end-to-end encrypted. We cannot read them.</li>
+<li>We do not sell your data, we do not track you across other apps or websites, and the ads in the feed are not personalised.</li>
+<li>You can fix, download or delete your data yourself in Settings → Privacy &amp; data.</li></ul></div>
+
+<h3>1. Who we are</h3>
+<p>${esc(L.app)} is run by ${esc(L.operator)}, ${esc(L.place)} (“we”, “us”). We decide why and how your personal data is used. That makes us the “data fiduciary” under India’s Digital Personal Data Protection Act, 2023 and the “controller” under the GDPR. We also act as an “intermediary” under India’s Information Technology Act, 2000, because we host content that users post.</p>
+<p>Contact: ${mlink(L.email)} · Grievance Officer: <a href="#legal/contact" data-legal="contact">see Contact</a>.</p>
+
+<h3>2. Who can use ${esc(L.app)}</h3>
+<p>You must be at least ${L.minAge} years old. We do not knowingly allow anyone younger to use the app and we do not ask for parents’ consent, so we simply do not accept under-${L.minAge} accounts. If we learn that an account belongs to someone under ${L.minAge}, we will delete it.</p>
+
+<h3>3. What we collect and why</h3>
+<ul>
+<li><b>Account details:</b> name, login name, mobile number and password. We use them to create and secure your account, to show you to classmates, to stop duplicate accounts, and to check it is really you if you ask for a password reset. Your password is handled by our authentication provider and kept only in hashed form. We never see it.</li>
+<li><b>Profile (optional):</b> photo, branch, year of study, bio and interests. We show them to other users on your profile.</li>
+<li><b>Student verification (optional):</b> if you choose to verify that you are a student, your roll number. We compare it with the list of student roll numbers supplied for ${esc(L.app)}, or an admin checks it, and then show a ✓ next to your name. Your roll number is never shown to other users.</li>
+<li><b>Things you share:</b> posts, stories, comments, likes, saves, shares, and messages and photos in group rooms. Stories are designed to disappear after 24 hours.</li>
+<li><b>Direct messages:</b> text and photos you send in one-to-one chats are encrypted on your device before they are uploaded. We store only the scrambled version. The keys stay on your device, and on a backup only if you turn Chat backup on.</li>
+<li><b>Friends, blocks and reports:</b> who you have added or blocked, and reports you send or that are made about you.</li>
+<li><b>Activity status:</b> whether you are online, which other users can see, and when you are typing, which the person you are chatting with can see.</li>
+<li><b>Notifications (optional):</b> if you turn on push notifications, your browser gives us a notification address, which we store so we can send alerts.</li>
+<li><b>Calls:</b> voice and video calls go directly between devices and are not recorded. To connect them, your device contacts public connection servers (run by Google and Cloudflare) and, where a call needs one, a relay server from our calling provider. The person you call can see your network address.</li>
+<li><b>Technical data:</b> our hosting and database providers log things like IP address, browser type and time of request, for security and to keep the service running.</li>
+<li><b>Business accounts:</b> business name, category, WhatsApp and phone numbers, address, map link, email, the ads you submit, and counts of how many times each ad was seen or tapped.</li></ul>
+<p>We do not use analytics or advertising trackers. We do not collect precise location, contacts, or your camera roll unless you choose a photo to upload.</p>
+
+<h3>4. How we use your data</h3>
+<ul><li>To run ${esc(L.app)}: sign-in, profiles, posts, chats, calls, notifications.</li>
+<li>To keep people safe: review reports, remove content that breaks our rules, and suspend accounts.</li>
+<li>To protect the service: stop spam, fake accounts and attacks.</li>
+<li>To answer you: support requests, data requests and complaints.</li>
+<li>To follow the law and respond to valid legal orders.</li></ul>
+<p>We do not use your data to build advertising profiles. Approved ads from local businesses appear as clearly marked “Sponsored” posts, the same for everyone. We do not use your email or phone number for marketing.</p>
+
+<h3>5. Our legal grounds</h3>
+<p>In India we rely on your consent, which you give when you create your account and can withdraw at any time (see section 9), and on the “legitimate uses” the law allows, such as responding to legal orders and keeping the service safe. For people covered by the GDPR or UK GDPR our grounds are: contract (running your account), legitimate interests (safety, security, fixing problems) and consent (optional features such as notifications). We handle your data only for the purposes in section 4.</p>
+
+<h3>6. Who can see your data</h3>
+<ul><li><b>Other users:</b> your name, photo, branch, year, bio, interests, posts and activity status. Other users can search for you by name. Your phone number and roll number are never shown to other users, and a ✓ next to your name only shows that you verified as a student.</li>
+<li><b>Moderators and admins:</b> reports, group rooms, public posts and the account details needed to check identity and help with password resets. They cannot read direct messages.</li>
+<li><b>Service providers</b> who process data for us: Supabase (database, sign-in, file storage and realtime), Vercel (hosting), jsDelivr (delivers a software library the app needs), Google Fonts (delivers fonts, so Google receives your IP address), Google and Cloudflare (connection servers for calls), and your browser’s push service if you enable notifications.</li>
+<li><b>Authorities</b> when a valid legal order requires it, or to protect someone’s safety.</li></ul>
+<p>Profile photos and post images are stored behind web links that anyone who has the link can open. Photos in chats are kept separately and open only through short-lived links. We never sell personal data and never share it for cross-context advertising.</p>
+
+<h3>7. Where your data is processed</h3>
+<p>Our providers run servers in different countries, so your data may be processed outside India or outside your country. We rely on our providers’ data-processing terms and, where the law requires it, recognised transfer safeguards.</p>
+
+<h3>8. How long we keep it</h3>
+<ul><li>Account data, posts and messages: until you delete them or your account.</li>
+<li>Stories: designed to disappear after 24 hours.</li>
+<li>After you delete your account we remove your data from our live systems. Copies in provider backups and logs are overwritten on their normal cycle.</li>
+<li>Some records may be kept longer where the law requires it. For example, Indian rules require intermediaries to preserve certain information about removed content and cancelled accounts for 180 days, and we may keep records of reports and suspensions needed to prevent abuse or defend legal claims.</li></ul>
+
+<h3>9. Your rights and choices</h3>
+<p>Everyone can: see and fix the details in Edit profile; download a copy of their data; delete their account; withdraw consent; and complain to us. Use Settings → Privacy &amp; data, or write to us.</p>
+<ul><li><b>India (DPDP Act):</b> the right to information about your data, to correct, complete and update it, to have it erased, to grievance redressal, and to nominate someone to exercise these rights if you die or cannot act. If we do not resolve your complaint you can approach the Data Protection Board of India.</li>
+<li><b>EU / UK (GDPR):</b> access, rectification, erasure, restriction, portability, objection, and the right to withdraw consent. You can complain to your local data protection authority.</li>
+<li><b>California (CCPA/CPRA):</b> the right to know, delete and correct. We do not sell or share personal information, and we do not discriminate against you for using your rights.</li></ul>
+<p><b>Withdrawing consent:</b> ${esc(L.app)} cannot work without your account data, so withdrawing consent means deleting your account. You can do that any time in Settings → Privacy &amp; data. Optional things, like notifications, can be switched off separately.</p>
+<p>We aim to answer data requests within 30 days.</p>
+
+<h3>10. Security</h3>
+<p>Traffic is encrypted in transit, direct messages are end-to-end encrypted, database access is limited by per-user rules, and admin access is restricted. No system is perfectly secure. If a breach affects your data we will tell you and the authorities as the law requires.</p>
+
+<h3>11. Cookies and device storage</h3>
+<p>We use only the browser storage that the app needs to work. See <a href="#legal/storage" data-legal="storage">Cookies &amp; storage</a>.</p>
+
+<h3>12. Links to other sites</h3>
+<p>Ads and posts may link to WhatsApp, Google Maps or other sites. They have their own privacy policies.</p>
+
+<h3>13. Changes to this policy</h3>
+<p>If we make a significant change we will ask you to review and accept the new version in the app. We also remind users at least once a year. The version and date are at the top of this page.</p>
+
+<h3>14. Contact and complaints</h3>
+<p>Questions, requests or complaints: ${mlink(L.email)} or the form on the <a href="#legal/contact" data-legal="contact">Contact page</a>.</p>`},
+
+terms:{t:'Terms of Use',h:()=>`
+<h2>Terms of Use</h2>
+<p class="meta">Version ${esc(L.version)} · Last updated ${esc(L.updated)}</p>
+<div class="tl"><b>The short version</b><ul>
+<li>You must be ${L.minAge} or older and give us true details.</li>
+<li>Be kind. Follow the <a href="#legal/guidelines" data-legal="guidelines">Community Guidelines</a>.</li>
+<li>You own what you post, and you let us show it in the app.</li>
+<li>We can remove content and suspend accounts that break the rules. You can appeal.</li></ul></div>
+
+<h3>1. Agreement</h3>
+<p>These Terms are a contract between you and ${esc(L.operator)} (“we”) about your use of ${esc(L.app)}. By creating an account or using the app you accept them and the <a href="#legal/privacy" data-legal="privacy">Privacy Policy</a>. If you do not accept, do not use the app.</p>
+<p>${esc(L.app)} is an independent student platform. It is not an official service of any college or university, and no institution endorses it unless it says so in writing.</p>
+
+<h3>2. Who can use it</h3>
+<ul><li>You must be at least ${L.minAge} years old and able to enter a binding contract.</li>
+<li>You must give accurate information, including your real name, and keep it up to date.</li>
+<li>Some features are for verified students only: messaging people who are not your friends, and creating group rooms or adding people to them. You can verify from your profile.</li>
+<li>One person, one account. Do not impersonate anyone or use another person’s account.</li></ul>
+
+<h3>3. Your account</h3>
+<p>Keep your password secret and tell us at once if you think someone else has used your account. You are responsible for what happens under it. If you forget your password, an admin may ask for your name, roll number and phone number to confirm it is you. If you turn on Chat backup, we cannot recover that backup password for you.</p>
+
+<h3>4. Your content</h3>
+<p>You keep ownership of what you post. You give us a free, worldwide, non-exclusive licence to store, copy, resize and display it so we can run ${esc(L.app)} and show it to the people you share it with. The licence ends when you delete the content or your account, except for copies that are still held in backups for a short time or that other people have already saved or shared. You promise that you have the right to post what you post and that it does not break the law or anyone’s rights.</p>
+
+<h3>5. Rules</h3>
+<p>You agree not to post, send or share anything that:</p>
+<ul><li>belongs to someone else and you have no right to share it (including copyright-protected material);</li>
+<li>is obscene, pornographic, sexually explicit, or sexualises children in any way;</li>
+<li>harasses, bullies, threatens, stalks, hates on or demeans others, or promotes violence, including ragging;</li>
+<li>invades someone’s privacy, including sharing intimate images or private information without consent;</li>
+<li>is false or misleading, or pretends to come from someone else;</li>
+<li>promotes self-harm, drugs, weapons or other illegal activity;</li>
+<li>threatens the unity, integrity, defence or security of India, public order, or friendly relations with other countries;</li>
+<li>contains viruses, spam, scams, or anything that interferes with the app;</li>
+<li>otherwise breaks the law that applies to you.</li></ul>
+<p>Do not try to break into the app, scrape it, bypass its protections, or use it to harm others. The <a href="#legal/guidelines" data-legal="guidelines">Community Guidelines</a> explain these rules in plain language.</p>
+
+<h3>6. Moderation and enforcement</h3>
+<p>We may review reports and public content, remove content, restrict features, suspend or end accounts, and preserve records, where we believe these Terms or the law have been broken. We act quickly on complaints about intimate or sexual images shared without consent (within 24 hours) and follow valid orders from courts and authorities within the time the law requires. Where practical we tell you what we did and why, and you can ask us to review the decision through the <a href="#legal/contact" data-legal="contact">Contact page</a>.</p>
+<p><b>Direct messages</b> are end-to-end encrypted, so we cannot read them. If someone abuses you in a chat, use Report and Block, keep screenshots, and contact us or the police. Group rooms are not end-to-end encrypted and can be reviewed by moderators.</p>
+
+<h3>7. Business accounts and ads</h3>
+<ul><li>Businesses must be real and legal, and must be run by someone aged ${L.minAge} or over who is allowed to act for them.</li>
+<li>Every ad is reviewed before students see it and is shown with a “Sponsored” label. We may reject or remove any ad.</li>
+<li>Ads must be honest and lawful. They must not promote tobacco, alcohol, betting or gambling, adult services, or anything illegal or unsafe for students.</li>
+<li>Any deal between a student and a business is between those two. We are not a party to it and do not guarantee any business, offer or event.</li>
+<li>If a paid plan is offered, the price and billing terms will be shown to you before you pay.</li></ul>
+
+<h3>8. Our property</h3>
+<p>The ${esc(L.app)} name, logo, software and design belong to ${esc(L.operator)}. These Terms do not give you any right to them other than using the app as intended. If you believe content on ${esc(L.app)} infringes your copyright, send us the details through the <a href="#legal/contact" data-legal="contact">Contact page</a>: what the work is, where the content is, and your contact details. We will review it and act as the law requires. The person who posted it may reply.</p>
+
+<h3>9. Availability and changes</h3>
+<p>We try to keep ${esc(L.app)} running but cannot promise it will always be available, error-free or secure. We may change, pause or end features. ${esc(L.app)} is not an emergency service. In an emergency in India call 112.</p>
+
+<h3>10. Our responsibility to you</h3>
+<p>The app is provided “as is” and “as available”. To the extent the law allows, we are not responsible for what other users post, for losses from things outside our control, or for indirect or consequential losses. Our total responsibility to you for any claim about the app is limited to the amount you paid us in the last 12 months, or ₹1,000 if you paid nothing. Nothing in these Terms limits liability that cannot be limited by law, such as for fraud or for death or personal injury caused by negligence, and nothing takes away your legal rights as a consumer.</p>
+
+<h3>11. Ending your account</h3>
+<p>You can delete your account at any time in Settings → Privacy &amp; data. We may suspend or end your account if you break these Terms or the law, or if we must by law. Sections that by their nature should continue (such as 4, 8, 10 and 13) continue after your account ends.</p>
+
+<h3>12. Changes to these Terms</h3>
+<p>If we change the Terms in a way that matters, we will tell you in the app and ask you to accept the new version before you carry on. We remind all users about these documents at least once a year.</p>
+
+<h3>13. Law and disputes</h3>
+<p>These Terms are governed by the laws of India. Please first try to solve any problem through our grievance process (see <a href="#legal/contact" data-legal="contact">Contact</a>). If that does not work, the courts at ${esc(L.courts)} have jurisdiction, except where mandatory consumer law gives you the right to go to court elsewhere.</p>
+
+<h3>14. General</h3>
+<p>If part of these Terms cannot be enforced, the rest still applies. If we do not enforce a right straight away, we have not given it up. These Terms and the Privacy Policy are the whole agreement between you and us about the app.</p>`},
+
+guidelines:{t:'Community Guidelines',h:()=>`
+<h2>Community Guidelines</h2>
+<p class="meta">Version ${esc(L.version)} · Last updated ${esc(L.updated)}</p>
+<p>${esc(L.app)} is a place for classmates to talk, share and meet. These guidelines keep it safe and friendly.</p>
+<h3>Be good to people</h3>
+<ul><li>No bullying, harassment, ragging, threats, or hate based on religion, caste, gender, race, region, disability or anything else.</li>
+<li>No sharing someone’s private details, photos or private chats without their permission.</li>
+<li>Do not pretend to be someone else, or make fake accounts.</li></ul>
+<h3>Keep it safe and legal</h3>
+<ul><li><b>Zero tolerance:</b> any sexual content involving someone under 18. We remove it, ban the account and may report it to the police.</li>
+<li>No nudity, sexual content, or intimate images of anyone without consent.</li>
+<li>No violence, threats, or content that encourages self-harm. If you or a friend are struggling, talk to someone you trust. In India you can call Tele-MANAS on 14416, and in an emergency 112.</li>
+<li>No drugs, weapons, gambling, scams, fake offers, or leaked exam papers.</li>
+<li>No spam, malware, or trying to break the app.</li>
+<li>Only post things you have the right to share.</li></ul>
+<h3>Ads and businesses</h3>
+<p>Ads are marked “Sponsored” and checked before they appear. They must be honest, and must not promote tobacco, alcohol, betting, adult services or anything illegal.</p>
+<h3>Reporting</h3>
+<p>Use Report on any post, profile or group message, or Block to stop someone contacting you. For anything urgent, or if you feel unsafe, also contact the police or report on cybercrime.gov.in. You can also write to us from the <a href="#legal/contact" data-legal="contact">Contact page</a>.</p>
+<h3>What happens next</h3>
+<p>We review reports and may remove content, send a warning, suspend an account for a time, or ban it for good. Serious cases go straight to a ban. If you think we got it wrong, you can ask us to look again from the Contact page.</p>`},
+
+storage:{t:'Cookies & storage',h:()=>`
+<h2>Cookies &amp; device storage</h2>
+<p class="meta">Version ${esc(L.version)} · Last updated ${esc(L.updated)}</p>
+<p>${esc(L.app)} does not use advertising or analytics cookies. It stores a few things in your browser only so the app works. Because these are strictly necessary, there is no cookie banner.</p>
+<ul><li><b>Sign-in session:</b> keeps you signed in on this device.</li>
+<li><b>Encryption keys:</b> your private chat keys are kept in your browser’s secure storage so your direct messages open without asking for a password. If you clear site data, you will need your Chat backup (if you made one) to read old chats.</li>
+<li><b>Preferences and drafts:</b> small settings such as what you last viewed.</li>
+<li><b>Notifications:</b> if you turn them on, the app registers a service worker so alerts can reach you.</li></ul>
+<p>When the app loads it also fetches fonts from Google Fonts and a software library from jsDelivr. Those providers can see your IP address when that happens.</p>
+<p>You can clear all of this in your browser settings at any time. Signing out does not delete your chat keys, so that you do not lose your chats.</p>`},
+
+contact:{t:'Contact & grievances',h:()=>`
+<h2>Contact &amp; grievances</h2>
+<p class="meta">Version ${esc(L.version)} · Last updated ${esc(L.updated)}</p>
+<div class="tl"><b>Grievance Officer</b><br>Name: ${L.grievanceName?esc(L.grievanceName):'<b class="todo">[add grievance officer name]</b>'}<br>Email: ${mlink(L.grievanceEmail||L.email)}<br>Address: ${esc(L.operator)}, ${esc(L.place)}</div>
+<p>Use this for any complaint about content, an account, a decision we made, or how we handle your data. We acknowledge every complaint within 24 hours and aim to resolve it within 15 days. Complaints about intimate images shared without consent are acted on within 24 hours.</p>
+<h3>Send us a message</h3>
+<form id="lgform" novalidate>
+<label>What is this about?<select name="kind"><option value="complaint">A complaint</option><option value="data">My data (access, correction, deletion)</option><option value="report">Report content or a user</option><option value="legal">Copyright or legal notice</option><option value="appeal">Appeal a decision</option><option value="other">Something else</option></select></label>
+<label>Your message<textarea name="msg" rows="5" maxlength="4000" required placeholder="Tell us what happened. Add links or the name of the person or post."></textarea></label>
+<label>How can we reach you? <small>(email or phone)</small><input name="contact" maxlength="120" autocomplete="email" placeholder="you@example.com"></label>
+<p class="err" role="alert"></p>
+<button class="go2">Send</button></form>
+<h3>If you are not satisfied</h3>
+<ul><li>In India, you can appeal a Grievance Officer’s decision to the Grievance Appellate Committee at gac.gov.in within 30 days.</li>
+<li>For personal data complaints, once you have used our process you can approach the Data Protection Board of India. If you are in the EU or UK, contact your local data protection authority.</li>
+<li>For crime or immediate danger, contact the police (112) or report on cybercrime.gov.in.</li></ul>
+<h3>Legal requests</h3>
+<p>Authorities and courts can send orders to ${mlink(L.email)}. Direct messages are end-to-end encrypted, so we cannot provide their content.</p>`}
+};
+
+/* ============ viewer ============ */
+const lg=document.getElementById('lg'),lgb=document.getElementById('lgb'),lgt=document.getElementById('lgtabs'),lgh=document.getElementById('lgtitle');
+lgt.innerHTML=Object.entries(DOCS).map(([k,d])=>`<button type="button" role="tab" data-legal="${k}">${esc(d.t)}</button>`).join('');
+let back=null;
+function show(k){
+ lgt.querySelectorAll('button').forEach(b=>{const on=b.dataset.legal===k;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({inline:'center',block:'nearest'})});
+ lgh.textContent=DOCS[k].t;lgb.innerHTML=DOCS[k].h();lgb.scrollTop=0}
+window.openLegal=k=>{k=DOCS[k]?k:'privacy';
+ if(!lg.open){back=location.hash&&!location.hash.startsWith('#legal')?location.hash:location.pathname+location.search;lg.showModal()}
+ show(k);history.replaceState(history.state,'','#legal/'+k)};
+lg.addEventListener('close',()=>{history.replaceState(history.state,'',back||location.pathname+location.search);back=null;
+ if(window.__legalSkip){window.__legalSkip=false;try{route()}catch{}}});
+lg.querySelector('.lgx').onclick=()=>lg.close();
+document.addEventListener('click',e=>{const a=e.target.closest('[data-legal],a[href^="#legal/"]');if(!a)return;e.preventDefault();openLegal(a.dataset.legal||a.getAttribute('href').slice(7))});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#legal/')&&!lg.open)openLegal(location.hash.slice(7))});
+addEventListener('popstate',()=>{if(lg.open&&!location.hash.startsWith('#legal'))lg.close()});
+if(location.hash.startsWith('#legal/'))openLegal(location.hash.slice(7));
+
+/* contact / grievance form */
+lgb.addEventListener('submit',async e=>{
+ if(e.target.id!=='lgform')return;e.preventDefault();
+ const f=e.target,err=f.querySelector('.err'),msg=f.msg.value.trim(),contact=f.contact.value.trim(),signedIn=typeof me!=='undefined'&&me;
+ err.textContent='';
+ if(msg.length<10)return err.textContent='Please write a little more so we can help.';
+ if(!signedIn&&!contact)return err.textContent='Add an email or phone number so we can reply.';
+ const b=f.querySelector('button');b.disabled=true;
+ const row={id:crypto.randomUUID(),kind:f.kind.value,message:msg,contact:contact||null,user_id:signedIn?me.id:null};
+ const{error}=await sb.from('legal_requests').insert(row);b.disabled=false;
+ if(error)return err.textContent=/relation|schema cache|does not exist|legal_requests/i.test(error.message)?'This form is not switched on yet. Please email us instead.':'Could not send. Please try again, or email us.';
+ f.innerHTML=`<p><b>Received ✓</b><br>Reference ${row.id.slice(0,8).toUpperCase()}. We will acknowledge it within 24 hours.</p>`});
+
+/* ============ consent record ============ */
+window.fsRecordConsent=async(doc='terms+privacy')=>{
+ try{const{data:{user}}=await sb.auth.getUser();if(!user)return false;
+  const{error}=await sb.from('consents').insert({user_id:user.id,doc,version:L.version,age_confirmed:true});return !error}catch{return false}};
+
+/* ============ delete account / download data ============ */
+async function wipeFiles(){
+ const rm=async(bucket,prefix)=>{try{const{data}=await sb.storage.from(bucket).list(prefix,{limit:1000});
+  const files=(data||[]).filter(f=>f.id).map(f=>prefix+'/'+f.name);if(files.length)await sb.storage.from(bucket).remove(files)}catch{}};
+ await rm('chat-images',me.id);
+ for(const r of(typeof rooms!=='undefined'?rooms:[]))await rm('chat-private',r.id+'/'+me.id)}
+function deleteFlow(){
+ const d=document.createElement('dialog');d.className='lgd pvd';
+ d.innerHTML=`<form><h3>Delete your account?</h3><p>This permanently deletes your profile, posts, stories, comments, friends, group messages, photos and chat keys. Direct messages you sent are deleted too. This cannot be undone.</p><p>If you only want a break, just sign out.</p><label>Type <b>DELETE</b> to confirm<input id="dc" autocomplete="off" autocapitalize="characters" aria-label="Type DELETE to confirm"></label><p class="err" role="alert"></p><button class="go2 dng" disabled>Delete my account forever</button><button type="button" class="later">Keep my account</button></form>`;
+ document.body.append(d);d.onclose=()=>d.remove();
+ const q=s=>d.querySelector(s);q('.later').onclick=()=>d.close();
+ q('#dc').oninput=()=>{q('.dng').disabled=q('#dc').value.trim().toUpperCase()!=='DELETE'};
+ q('form').onsubmit=async e=>{e.preventDefault();const err=q('.err'),b=q('.dng');b.disabled=true;err.textContent='Deleting…';
+  try{await wipeFiles();
+   const{error}=await sb.rpc('delete_my_account');
+   if(error)throw new Error(/could not find the function|PGRST202/i.test((error.message||'')+(error.code||''))?'Run flowspeek_legal_v1.sql in Supabase first.':'We could not delete everything automatically. Please contact us from the Contact page and we will do it for you.');
+   try{await sb.auth.signOut()}catch{}
+   try{indexedDB.deleteDatabase('fs-keys')}catch{}
+   try{localStorage.clear();sessionStorage.clear()}catch{}
+   location.replace(location.pathname)}
+  catch(x){err.textContent=x.message;b.disabled=false}};
+ d.showModal();q('#dc').focus()}
+async function exportData(){
+ const{data,error}=await sb.rpc('export_my_data');
+ if(error)return toast(/could not find the function|PGRST202/i.test((error.message||'')+(error.code||''))?'Run flowspeek_legal_v1.sql in Supabase first.':error.message);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='flowspeek-my-data-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e3);
+ toast('Your data file is downloading.')}
+
+/* ============ Settings > Privacy & data ============ */
+window.fsPrivacy=async()=>{
+ const d=document.createElement('dialog');d.className='lgd pvd';
+ d.innerHTML=`<h3>Privacy &amp; data</h3><p class="pvs" id="pvc">Checking your agreement…</p>
+ <div class="pvg"><b>Read</b><div class="pvl">${['privacy','terms','guidelines','storage','contact'].map(k=>`<button type="button" data-legal="${k}">${esc(DOCS[k].t)}</button>`).join('')}</div></div>
+ <div class="pvg"><b>Your choices</b><button type="button" data-a="notif">Notifications &amp; install</button><button type="button" data-a="backup">Chat backup</button></div>
+ <div class="pvg"><b>Your data</b><button type="button" data-a="export">Download my data</button><button type="button" data-a="delete" class="dng">Delete my account</button></div>
+ <button type="button" class="done">Close</button>`;
+ document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+ d.querySelector('.done').onclick=()=>d.close();
+ d.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
+  if(k==='export')return exportData();
+  d.close();
+  if(k==='delete')return deleteFlow();
+  if(k==='notif')return typeof window.fsNotif==='function'?window.fsNotif():toast('Notifications are not ready yet.');
+  if(k==='backup')return typeof window.fsBackup==='function'?window.fsBackup():toast('Chats are not ready yet.')});
+ try{const r=await sb.from('consents').select('version,accepted_at').eq('user_id',me.id).order('accepted_at',{ascending:false}).limit(1);
+  const c=(r.data||[])[0];d.querySelector('#pvc').textContent=r.error?'':c?`You accepted the Terms and Privacy Policy (version ${c.version}) on ${new Date(c.accepted_at).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}.`:'You have not accepted the current Terms yet.'}
+ catch{d.querySelector('#pvc').textContent=''}};
+
+/* ============ ask again when the documents change (and once a year) ============ */
+let gating=false;
+async function consentGate(){
+ if(gating||typeof me==='undefined'||!me)return;
+ let row=null;
+ try{const r=await sb.from('consents').select('version,accepted_at').eq('user_id',me.id).order('accepted_at',{ascending:false}).limit(1);if(r.error)throw r.error;row=(r.data||[])[0]||null}
+ catch(x){console.warn('FlowSpeek legal: consents table not ready',x.message||x);return}
+ const old=row&&Date.now()-Date.parse(row.accepted_at)>365*864e5;
+ if(row&&row.version===L.version&&!old)return;
+ gating=true;
+ const title=!row?'Before you continue':row.version!==L.version?'We updated our Terms and Privacy Policy':'Yearly reminder';
+ const d=document.createElement('dialog');d.className='lgd pvd';
+ d.innerHTML=`<form><h3>${title}</h3><p>${L.app} is for people aged ${L.minAge}+. Please read how we use your data and the rules of the community, then confirm.</p>
+ <div class="pvl"><button type="button" data-legal="terms">Terms of Use</button><button type="button" data-legal="privacy">Privacy Policy</button><button type="button" data-legal="guidelines">Guidelines</button></div>
+ <label class="lgck"><input type="checkbox" id="g1"><span>I am ${L.minAge} or older.</span></label>
+ <label class="lgck"><input type="checkbox" id="g2"><span>I have read and agree to the Terms of Use and Privacy Policy.</span></label>
+ <p class="err" role="alert"></p><button class="go2" disabled>Agree and continue</button>
+ <button type="button" class="later" data-o="out">Sign out</button><button type="button" class="later" data-o="del">I do not agree. Delete my account</button></form>`;
+ document.body.append(d);
+ d.addEventListener('cancel',e=>e.preventDefault());
+ const q=s=>d.querySelector(s),sync=()=>{q('.go2').disabled=!(q('#g1').checked&&q('#g2').checked)};
+ q('#g1').onchange=q('#g2').onchange=sync;
+ d.addEventListener('click',e=>{const o=e.target.dataset.o;if(o==='out')document.getElementById('so').click();if(o==='del'){d.close();d.remove();gating=false;deleteFlow()}});
+ q('form').onsubmit=async e=>{e.preventDefault();q('.go2').disabled=true;
+  if(await window.fsRecordConsent()){d.close();d.remove();gating=false}
+  else{q('.err').textContent='Could not save that. Please try again.';sync()}};
+ d.showModal()}
+if(typeof boot==='function'){const _boot=boot;boot=async function(...a){const r=await _boot.apply(this,a);try{await consentGate()}catch(x){console.warn(x)}return r}}
+})();
+</script>
+
+<script>
+/* ---------- keep chats safe: ask the browser to protect saved keys, and remind people to back up ---------- */
+(()=>{
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const S=typeof safeStore!=='undefined'?safeStore:localStorage;
+async function protect(){try{if(navigator.storage&&navigator.storage.persist&&!(await navigator.storage.persisted()))await navigator.storage.persist()}catch{}}
+function bar(text,yes,run,later){const b=document.createElement('div');b.id='bkask';b.setAttribute('role','region');b.setAttribute('aria-label','Protect your chats');
+ b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:2500;width:min(92vw,400px);display:grid;gap:10px;padding:14px 16px;border-radius:20px;background:#fffafbf2;border:1px solid #e4d9fb;box-shadow:0 14px 40px #6c35de30;color:#2b2257;font:600 14px/1.4 inherit;backdrop-filter:blur(12px)';
+ b.innerHTML=`<span>${text}</span><span style="display:flex;gap:8px"><button type="button" data-y style="flex:1;padding:10px;border-radius:12px;background:#6c35de;color:#fff;font:700 14px inherit">${yes}</button><button type="button" data-n style="padding:10px 14px;border-radius:12px;background:#f1e9ff;font:600 14px inherit">Not now</button></span>`;
+ b.querySelector('[data-y]').onclick=()=>{b.remove();later();run()};b.querySelector('[data-n]').onclick=()=>{b.remove();later()};document.body.append(b)}
+async function remind(){
+ if(typeof me==='undefined'||!me||typeof E==='undefined'||!E.k)return;
+ if(S.getItem('fs_bk_done')==='1')return;
+ if((+S.getItem('fs_visits')||0)<3||Date.now()<(+S.getItem('fs_bkask')||0)||Date.now()<(+S.getItem('fs_pushask')||0))return;
+ if(document.getElementById('pushask')||document.getElementById('bkask'))return;
+ if(!(typeof rooms!=='undefined'&&rooms.some(r=>r.kind==='dm')))return;
+ let v=null;try{v=await getVault()}catch{return}
+ if(v&&v.key_id===E.k.id){S.setItem('fs_bk_done','1');return}
+ const n=+S.getItem('fs_bkn')||0,iosWeb=ios&&!standalone;
+ bar(iosWeb?'On iPhone, Safari can erase your saved chats if you do not open FlowSpeek for a week. Add it to your Home Screen, then back up your chats.':'Back up your chats so you do not lose them if you change phone or clear your browser.',
+  iosWeb?'Show me how':'Back up',
+  ()=>{if(iosWeb&&typeof window.fsNotif==='function')window.fsNotif();else if(typeof window.fsBackup==='function')window.fsBackup()},
+  ()=>{S.setItem('fs_bkn',String(n+1));S.setItem('fs_bkask',String(Date.now()+(n>=2?30:7)*864e5))})}
+sb.auth.onAuthStateChange((ev,ses)=>{if(ses&&(ev==='SIGNED_IN'||ev==='INITIAL_SESSION')){setTimeout(protect,1500);setTimeout(remind,9000)}});
+window.fsRemindBackup=remind;
+})();
+</script>
+<style>
+.pvd .small{font-size:13px;color:var(--mut);margin:2px 0 0}
+.vrow{display:grid;gap:8px;padding:12px 14px;border-radius:16px;background:#f6eefb;margin-top:8px}
+.vrow b{font:700 16px var(--b)}.vrow .meta{font-size:13px;color:var(--mut)}.vrow .warn{font-size:13px;color:#b0400a;font-weight:600}
+.vrow input{padding:10px 12px;border-radius:12px;border:1px solid #d9ccfa;background:#fff;font:inherit;width:100%}
+.vrow .vb{display:flex;gap:8px}.vrow .vb button{flex:1;padding:10px;border-radius:12px;font:700 14px var(--b)}
+.vrow .ok{background:#6c35de;color:#fff}.vrow .no{background:#fff;color:#c2335a;border:1px solid #f0c5d2}
+.vrow a{color:#6a35e0;font-weight:700}
+</style>
+<script>
+/* ---------- verified students: verify dialog, admin approvals, friendly message when something needs the tick ---------- */
+(()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NEED='Verify you’re a student to do that. Open your profile and tap “Verify you’re a student”.';
+if(typeof toast==='function'){const _toast=toast;toast=function(m){return _toast(/verify_required/i.test(String(m))?NEED:m)}}
+
+function verifyDialog(){
+ const d=document.createElement('dialog');d.className='lgd pvd';
+ d.innerHTML=`<form><h3>Verify you’re a student</h3><p>Enter your college roll number. If it is on the college list you get the ✓ straight away. If not, an admin will check it. Your roll number is never shown to other students.</p><label>Roll number<input id="vr" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="e.g. 22A91A0512" aria-label="Roll number"></label><p class="err" role="alert"></p><button class="go2">Verify</button><button type="button" class="later">Not now</button><p class="small">Verified students can message anyone and create group rooms. Without it you can still post, join groups and chat with your friends.</p></form>`;
+ document.body.append(d);d.onclose=()=>d.remove();const q=s=>d.querySelector(s);q('.later').onclick=()=>d.close();
+ q('form').onsubmit=async e=>{e.preventDefault();const err=q('.err'),b=q('.go2'),roll=q('#vr').value.trim();err.textContent='';
+  if(roll.replace(/\s+/g,'').length<4)return err.textContent='Enter your roll number.';
+  b.disabled=true;const{data,error}=await sb.rpc('verify_me',{p_roll:roll});b.disabled=false;
+  if(error)return err.textContent=/could not find the function|PGRST202/i.test((error.message||'')+(error.code||''))?'Verification is not switched on yet. Please try again later.':'Could not check that. Please try again.';
+  const say={invalid:'That does not look like a roll number. Check it and try again.',limit:'Too many tries today. Please try again tomorrow.',taken:'That roll number already belongs to another verified student. If it is yours, tap Contact on the sign-in page or Privacy & legal in Settings and we will sort it out.'};
+  if(say[data])return err.textContent=say[data];
+  if(data==='verified'||data==='already'){me.verified=true;d.close();toast('You are verified ✓');try{route()}catch{}return}
+  if(data==='pending'){d.innerHTML='<form><h3>Request sent</h3><p>An admin will check your roll number and you will get a notification. This usually takes a short while.</p><button type="button" class="go2">Done</button></form>';d.querySelector('.go2').onclick=()=>d.close()}};
+ d.showModal();q('#vr').focus()}
+
+async function adminDialog(){
+ const d=document.createElement('dialog');d.className='lgd pvd';d.innerHTML='<h3>Student verifications</h3><p class="pvs" id="vs">Loading…</p><div id="vl"></div><button type="button" class="done">Close</button>';
+ document.body.append(d);d.onclose=()=>d.remove();d.showModal();const q=s=>d.querySelector(s);q('.done').onclick=()=>d.close();
+ const load=async()=>{const{data,error}=await sb.rpc('admin_verifications');
+  if(error){q('#vs').textContent=/could not find the function|PGRST202/i.test((error.message||'')+(error.code||''))?'Run flowspeek_students_v2.sql in Supabase first.':'Not allowed.';q('#vl').innerHTML='';return}
+  q('#vs').textContent=data.length?data.length+' waiting. Check the roll number against what you know, and message them on WhatsApp if unsure.':'Nobody is waiting.';
+  q('#vl').innerHTML=data.map(v=>`<div class="vrow" data-id="${v.id}"><b>${esc(v.name)}</b><span class="meta">${esc([v.branch,v.year&&'Year '+v.year].filter(Boolean).join(', '))||'No branch or year'}</span><span>Roll: <b>${esc(v.roll)}</b></span>${v.roll_taken?'<span class="warn">This roll number already belongs to another verified student.</span>':''}<span class="meta">Phone ${esc(v.phone||'—')}${v.phone?` · <a href="https://wa.me/91${esc(String(v.phone).replace(/\D/g,'').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</span><input placeholder="Reason if you reject (optional)" aria-label="Reason" maxlength="120"><span class="vb"><button type="button" class="ok" data-y="1">Approve</button><button type="button" class="no" data-y="0">Reject</button></span></div>`).join('')};
+ d.addEventListener('click',async e=>{const b=e.target.closest('[data-y]');if(!b)return;const row=b.closest('.vrow');b.disabled=true;
+  const{data,error}=await sb.rpc('admin_decide_verification',{p_id:row.dataset.id,p_approve:b.dataset.y==='1',p_note:row.querySelector('input').value||null});
+  if(error){b.disabled=false;return toast(error.message)}
+  if(data==='taken')toast('That roll belongs to another verified student. Reject it or sort it out first.');
+  row.remove();if(!q('#vl').children.length)q('#vs').textContent='Nobody is waiting.'});
+ load()}
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-vf]'))verifyDialog();else if(e.target.closest('[data-vfadm]'))adminDialog()});
+window.fsVerify=verifyDialog;
+})();
+</script>
+
 </body>
 </html>
