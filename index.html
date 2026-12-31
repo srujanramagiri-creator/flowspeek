@@ -280,11 +280,62 @@ dialog :is(textarea,input:not([type=checkbox],[type=file])){width:100%;padding:1
 dialog .go2{padding:12px;border-radius:99px;background:linear-gradient(90deg,#6a5cf0,#c64fdc);color:#fff;font-weight:700}
 dialog .go2:disabled{opacity:.6}
 .cl{max-height:45dvh;overflow:auto;display:grid;gap:10px;font-size:14px}
-#sv{width:100%;max-width:520px;height:100dvh;max-height:100dvh;padding:0;border-radius:0;background:#120a2e;color:#fff}
-#sv[open]{display:flex;flex-direction:column}
-#sv img{flex:1;min-height:0;width:100%;object-fit:contain}
-#sv header{display:flex;justify-content:space-between;padding:14px;font-weight:700}#sv header button{color:#fff;font-size:20px}
-#sv i{display:block;height:3px;background:#fff;transform-origin:left;animation:bar 5s linear forwards}
+#sv{width:100%;max-width:520px;height:100dvh;max-height:100dvh;padding:0;border-radius:0;background:#120a2e;color:#fff;overflow:hidden;perspective:1100px}
+.sv-page{position:relative;height:100%;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));background:linear-gradient(170deg,#2a1466,#120a2e 45%,#2b0f4a)}
+.sv-next{transform-origin:left center;animation:svNext .42s cubic-bezier(.2,.8,.2,1)}
+.sv-prev{transform-origin:right center;animation:svPrev .42s cubic-bezier(.2,.8,.2,1)}
+.sv-fade .sv-media{animation:svFade .25s ease-out}
+.sv-open{animation:svOpen .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes svNext{from{transform:translateX(100%) rotateY(70deg);opacity:.4}}
+@keyframes svPrev{from{transform:translateX(-100%) rotateY(-70deg);opacity:.4}}
+@keyframes svFade{from{opacity:.25;transform:scale(1.03)}}
+@keyframes svOpen{from{opacity:0;transform:scale(.88)}}
+.sv-bars{display:flex;gap:4px}
+.sv-bars span{flex:1;height:3px;border-radius:3px;background:#ffffff45;overflow:hidden}
+.sv-bars i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.sv-bars i.done{transform:none}
+.sv-bars i.now{animation:svBar 5s linear forwards}
+@keyframes svBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#sv header{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;font-weight:700}
+.sv-page:focus{outline:none}
+#sv header button{color:#fff;font-size:18px;min-width:40px;min-height:36px}
+.sv-media{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-touch-callout:none}
+.sv-media img,.sv-media video{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#sv [data-snd]{position:absolute;left:50%;bottom:14px;translate:-50%;padding:10px 18px;border-radius:30px;background:#000a;color:#fff;font-weight:700}
+.sv-note{min-height:22px;text-align:center;font-size:14px;line-height:22px}
+#sv footer{display:flex;align-items:center;gap:6px}
+.sv-reply,.sv-count{flex:1;min-width:0}
+.sv-reply input{width:100%;height:48px;padding:0 18px;border-radius:30px;border:1.5px solid #ffffff80;background:transparent;color:#fff;font-size:16px}
+.sv-reply input::placeholder{color:#fffc}
+.sv-count{font-size:14px;padding:0 6px;max-height:44px;overflow:auto}
+#sv footer>button{width:46px;height:48px;display:grid;place-items:center;color:#fff}
+#sv footer svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#sv [data-like][aria-pressed="true"] svg{fill:#ff3d77;stroke:#ff3d77;animation:svBeat .4s ease-out}
+@keyframes svBeat{40%{transform:scale(1.4)}}
+.sv-pop{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0}
+.sv-pop svg{width:110px;height:110px;fill:#fff}
+.sv-pop.go{animation:svPop .8s ease-out}
+@keyframes svPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-60px)}}
+.sv-share{position:absolute;inset:auto 0 0;max-height:60%;display:flex;flex-direction:column;gap:8px;padding:18px 16px max(16px,env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#fff;color:#1d0f55;animation:svUp .3s cubic-bezier(.2,.8,.2,1)}
+.sv-share[hidden]{display:none}
+.sv-share div{overflow:auto}
+.sv-share div button{display:flex;justify-content:space-between;width:100%;padding:13px 2px;font-size:16px;color:#1d0f55}
+.sv-share div span{color:#6a35e0;font-weight:700}
+.sv-share [data-x]{padding:10px;font-weight:700;color:#1d0f55}
+@keyframes svUp{from{transform:translateY(100%)}}
+.sv-link{margin-left:4px;text-decoration:underline;font-weight:700;color:inherit}
+@media (prefers-reduced-motion:reduce){.sv-next,.sv-prev,.sv-open,.sv-fade .sv-media,.sv-share,.sv-pop.go{animation:none}}
+
+.sv-fx{position:absolute;z-index:6;pointer-events:none;opacity:1;white-space:nowrap}
+.sv-dot{width:7px;height:7px;border-radius:50%}
+.sv-float svg{display:block;width:30px;height:30px;fill:currentColor}
+.sv-bubble{padding:10px 16px;border-radius:22px 22px 22px 6px;background:linear-gradient(120deg,#5b6cf0,#9a46ee 55%,#f25fc8);color:#fff;font-weight:700;box-shadow:0 10px 30px #0006}
+.sv-plane svg{display:block;width:34px;height:34px;fill:none;stroke:#c9a7ff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 8px #b06cff)}
+.sv-tick{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:30;animation:svDraw .45s ease-out both}
+@keyframes svDraw{from{stroke-dashoffset:30}}
+#sv footer>button{transition:scale .15s}
+#sv footer>button:active{scale:.8}
+@media (prefers-reduced-motion:reduce){.sv-tick{animation:none}}
 @keyframes bar{from{transform:scaleX(0)}}
 /* ===== profile page ===== */
 #pp,#bell,#gear,#pback{display:none}
@@ -800,7 +851,7 @@ dialog[open]::backdrop{opacity:1;-webkit-backdrop-filter:blur(4px);backdrop-filt
 <dialog id="cm"><div class="sheet"><b>Comments</b><div class="cl" id="cl"></div><form id="cmf"><input name="c" maxlength="300" required placeholder="Add a comment" aria-label="Comment" autocomplete="off"><button class="go2">Send</button></form><button type="button" data-x>Close</button></div></dialog>
 <dialog id="mn"><div class="sheet" id="mnb"></div></dialog>
 <dialog id="sv" aria-label="Story"></dialog>
-<input type="file" id="sfile" accept="image/*" hidden>
+<input type="file" id="sfile" accept="image/*,video/*" hidden>
 <div id="call" hidden role="dialog" aria-modal="true" aria-label="Call">
  <video id="rv" autoplay playsinline></video>
  <div class="cinfo"><span class="av" id="cav"></span><b id="cnm"></b><small id="cst"></small><span id="cq" data-q="2" title="Connection quality" aria-label="Connection quality"><i></i><i></i><i></i></span></div>
@@ -1109,15 +1160,126 @@ async function loadFeed(){
 async function upload(file,tag){
  if(!file?.size)return null;if(!file.type.startsWith('image/')||file.size>10e6)throw new Error('Pick an image under 10 MB.');
  return put(`${me.id}/${tag}-${Date.now()}`,await pack(file,tag==='logo'?320:1080),tag==='story'?'86400':undefined)}
+/* ---------- video status ---------- */
+const isVid=u=>/\.(mp4|webm|quicktime)$/.test(u||''),VMAX=15.5;
+function meta(f){return new Promise((ok,no)=>{const v=document.createElement('video');v.preload='auto';v.playsInline=true;v.src=URL.createObjectURL(f);
+ v.onloadedmetadata=()=>ok(v);v.onerror=()=>no(new Error('This video format can’t be read. Try an MP4.'))})}
+/* re-encodes large videos to about 720p, keeping sound. Takes as long as the video. */
+async function shrinkVideo(v,ac){
+ const type=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+ if(!type||!ac)throw new Error('This video is too large. Record a shorter or lower quality one.');
+ const r=Math.min(1,1280/Math.max(v.videoWidth,v.videoHeight)),c=document.createElement('canvas');
+ c.width=Math.round(v.videoWidth*r/2)*2;c.height=Math.round(v.videoHeight*r/2)*2;
+ const g=c.getContext('2d'),out=ac.createMediaStreamDestination();ac.createMediaElementSource(v).connect(out);await ac.resume();
+ const rec=new MediaRecorder(new MediaStream([...c.captureStream(30).getVideoTracks(),...out.stream.getAudioTracks()]),{mimeType:type,videoBitsPerSecond:15e5,audioBitsPerSecond:96e3}),parts=[];
+ rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+ const done=new Promise(ok=>rec.onstop=ok);
+ await v.play();rec.start();
+ let on=true;const draw=()=>{if(!on)return;g.drawImage(v,0,0,c.width,c.height);requestAnimationFrame(draw)};draw();
+ await new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('Could not process the video. Keep the app open and try again.')),4e4);v.onended=()=>{clearTimeout(t);ok()}}).finally(()=>{on=false;rec.stop()});
+ await done;return new Blob(parts,{type:type.split(';')[0]})}
+async function uploadVideo(f,ac){
+ const v=await meta(f);
+ try{if(!(v.duration<=VMAX))throw new Error('Video status can be up to 15 seconds. Trim it in your gallery first.');
+  let blob=f;if(f.size>6e6||!/^video\/(mp4|webm)$/.test(f.type)){toast('Preparing your video. Keep this screen open…');blob=await shrinkVideo(v,ac)}
+  if(!blob.size||blob.size>10e6)throw new Error('This video is still too large. Try a shorter one.');
+  return await put(`${me.id}/story-${Date.now()}`,blob,'86400')}
+ finally{v.pause();URL.revokeObjectURL(v.src)}}
+/* max 3 a day; own video statuses older than a day are removed to save storage */
+async function videoRoom(){
+ const{data,error}=await sb.from('stories').select('id,image_url,created_at').eq('author_id',me.id);if(error)throw error;
+ const old=data.filter(s=>isVid(s.image_url)&&Date.now()-new Date(s.created_at)>864e5);
+ for(const s of old){const{data:gone}=await sb.from('stories').delete().eq('id',s.id).select();if(gone?.length)drop(s.image_url)}
+ if(data.filter(s=>isVid(s.image_url)&&!old.includes(s)).length>=3)throw new Error('You can post 3 video statuses a day.')}
+const storyVideo=document.createElement('video');storyVideo.playsInline=true;   /* reused, so sound stays allowed between stories */
+const svIcon={heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.5 15.2 3.5 9.2a4.6 4.6 0 0 1 8.5-2.5 4.6 4.6 0 0 1 8.5 2.5c0 6-8.5 11.1-8.5 11.1z"/></svg>',
+ send:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 10.5l7 3 3 7zM10 13.5 21 4"/></svg>'};
+const svTag=id=>` [story:${id}]`;
+const svCalm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* one flying piece, positioned from the centre of an element; removes itself */
+function svPiece(page,from,cls,html,frames,opt){const p=page.getBoundingClientRect(),r=from.getBoundingClientRect(),n=document.createElement('span');
+ n.className='sv-fx '+cls;n.innerHTML=html;n.setAttribute('aria-hidden','true');n.style.left=r.left-p.left+r.width/2+'px';n.style.top=r.top-p.top+r.height/2+'px';page.append(n);
+ n.animate(frames,{fill:'both',...opt}).onfinish=()=>n.remove()}
+const svAt=(x,y,s=1,r=0)=>`translate(-50%,-50%) translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;
+function svHearts(page,from){if(svCalm())return;const c=['#ff3d77','#ff7ab6','#b06cff','#ffb13d','#5ec8ff'];
+ for(let k=0;k<12;k++){const a=k/12*Math.PI*2;svPiece(page,from,'sv-dot','',[{transform:svAt(0,0),background:c[k%5]},{transform:svAt(Math.cos(a)*48,Math.sin(a)*48,0),background:c[k%5]}],{duration:560,easing:'cubic-bezier(.1,.7,.3,1)'})}
+ for(let k=0;k<9;k++){const x=-Math.random()*130+20,h=220+Math.random()*220,z=.6+Math.random()*.8;
+  svPiece(page,from,'sv-float',svIcon.heart,[{transform:svAt(0,0,0),opacity:0,color:c[k%5]},{transform:svAt(x/2+18,-h*.4,z,-18),opacity:1,color:c[k%5],offset:.3},{transform:svAt(x,-h,z*.8,16),opacity:0,color:c[k%5]}],{duration:1100+Math.random()*600,delay:k*55,easing:'ease-out'})}}
+function svComment(page,from,text){if(svCalm())return;
+ svPiece(page,from,'sv-bubble',esc(text.length>40?text.slice(0,40)+'…':text),[{transform:svAt(0,0,.7),opacity:0},{transform:svAt(0,-70,1.05),opacity:1,offset:.25},{transform:svAt(0,-90,1),opacity:1,offset:.6},{transform:svAt(120,-360,.2,14),opacity:0}],{duration:1200,easing:'cubic-bezier(.3,.7,.3,1)'})}
+function svPlane(page,from){if(svCalm())return;
+ for(let k=0;k<4;k++)svPiece(page,from,'sv-plane',svIcon.send,[{transform:svAt(0,0,1),opacity:0},{transform:svAt(-30,-20,1.3,-20),opacity:1-k*.24,offset:.2},{transform:svAt(60,-120,1.2,6),opacity:1-k*.24,offset:.55},{transform:svAt(230,-380,.4,18),opacity:0}],{duration:950,delay:k*60,easing:'cubic-bezier(.45,0,.3,1)'})}
+async function svDM(to,text){const{data:room,error}=await sb.rpc('open_dm',{other:to});if(error)return error.message;return sendDM(room,to,text)}
+/* turns the marker inside a chat message into a "View story" button */
+function storyLink(span,text){const m=/ \[story:([\w-]+)\]$/.exec(text);if(!m)return;span.textContent=text.slice(0,m.index)+' ';
+ const b=document.createElement('button');b.type='button';b.className='sv-link';b.textContent='View story';span.append(b);
+ b.onclick=async e=>{e.stopPropagation();const{data:s}=await sb.from('stories').select('*,author:profiles!stories_author_fkey(id,name,avatar_url)').eq('id',m[1]).maybeSingle();
+  if(!s||(s.author_id!==me.id&&Date.now()-new Date(s.created_at)>864e5))return toast('This story is no longer available.');showStory([s],0)}}
 function showStory(list,i){const d=$('#sv'),s=list[i];if(!s)return d.close();
- d.innerHTML=`<i></i><header>${esc(s.author.name)}<span>${s.author_id===me.id?'<button data-del>Delete</button> ':''}<button aria-label="Close story">✕</button></span></header><img src="${safe(s.image_url)}" alt="Story">`;
- if(!d.open)d.showModal();d.onclick=async e=>{if(e.target.closest('[data-del]')){if(!confirm('Delete this story?'))return;const{data,error}=await sb.from('stories').delete().eq('id',s.id).select();if(error||!data?.length)return toast('Couldn’t delete. Run flowspeek-profile.sql first.');drop(s.image_url);d.close();return route()}e.target.closest('button')?d.close():showStory(list,i+1)};d.querySelector('i').onanimationend=()=>showStory(list,i+1)}
+ const vid=isVid(s.image_url),mine=s.author_id===me.id,who=s.author.name;
+ const same=list.map((x,k)=>k).filter(k=>list[k].author_id===s.author_id),prev=d.open?d.svAt:null;
+ const move=!prev?'sv-open':prev.a===s.author_id?'sv-fade':i>prev.i?'sv-next':'sv-prev';d.svAt={a:s.author_id,i};
+ storyVideo.pause();storyVideo.ontimeupdate=storyVideo.onended=storyVideo.onerror=null;
+ d.innerHTML=`<div class="sv-page ${move}" tabindex="-1" autofocus><div class="sv-bars">${same.map(k=>`<span><i class="${k<i?'done':k===i?'now':''}"></i></span>`).join('')}</div>
+ <header><b>${esc(who)}</b><span>${mine?'<button data-del>Delete</button> ':'<button data-rep>Report</button> '}<button aria-label="Close story">✕</button></span></header>
+ <div class="sv-media">${vid?'<video></video><button data-snd hidden>Tap for sound</button>':`<img src="${safe(s.image_url)}" alt="Story" draggable="false">`}<em class="sv-pop">${svIcon.heart}</em></div>
+ <p class="sv-note" role="status"></p>
+ <footer>${mine?'<p class="sv-count">Likes: …</p>':'<form class="sv-reply"><input maxlength="500" placeholder="Send message" aria-label="Reply to this story" enterkeyhint="send"></form><button type="button" data-like aria-label="Like" aria-pressed="false">'+svIcon.heart+'</button>'}<button type="button" data-share aria-label="Share">${svIcon.send}</button></footer>
+ <div class="sv-share" hidden></div></div>`;
+ if(!d.open)d.showModal();d.querySelector('.sv-page').focus({preventScroll:true});
+ const page=d.querySelector('.sv-page'),q=x=>page.querySelector(x),live=()=>d.open&&d.querySelector('.sv-page')===page;
+ const bar=q('i.now'),v=vid?storyVideo:null,input=q('.sv-reply input'),sheet=q('.sv-share');
+ let noteT;const say=m=>{const n=q('.sv-note');n.textContent=m;clearTimeout(noteT);noteT=setTimeout(()=>n.textContent='',2600)};
+ const hold=on=>{bar.style.animationPlayState=on?'paused':'running';if(v)on?v.pause():v.play().catch(()=>{})};
+ const resume=()=>{if(live()&&sheet.hidden&&!(input&&(input.value||document.activeElement===input)))hold(false)};
+ const nextPerson=()=>{const k=list.findIndex((x,n)=>n>i&&x.author_id!==s.author_id);k<0?d.close():showStory(list,k)};
+ const prevPerson=()=>{const p=list[same[0]-1];showStory(list,p?list.findIndex(x=>x.author_id===p.author_id):0)};
+ d.onclose=()=>{if(d.open)return;storyVideo.pause();storyVideo.removeAttribute('src');d.innerHTML='';d.svAt=null};
+ if(v){q('video').replaceWith(v);v.muted=false;v.src=safe(s.image_url);bar.style.animation='none';
+  v.ontimeupdate=()=>bar.style.transform=`scaleX(${v.currentTime/v.duration||0})`;v.onended=()=>showStory(list,i+1);
+  v.onerror=()=>{say('This video can’t play on this phone.');setTimeout(()=>live()&&showStory(list,i+1),2000)};
+  v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});const b=q('[data-snd]');if(b)b.hidden=false})}
+ else bar.onanimationend=()=>showStory(list,i+1);
+ /* likes */
+ const heart=q('[data-like]'),paint=on=>heart&&heart.setAttribute('aria-pressed',on);
+ sb.rpc('story_like_info',{p_id:String(s.id)}).then(({data,error})=>{if(!live()||error)return;const r=Array.isArray(data)?data[0]:data;if(!r)return;
+  if(mine)q('.sv-count').textContent=r.total?`♥ ${r.total} · ${(r.names||[]).join(', ')}`:'No likes yet';else paint(r.liked)});
+ /* reply goes to the uploader's DM */
+ if(input){input.onfocus=()=>hold(true);input.onblur=()=>setTimeout(resume,150);
+  q('.sv-reply').onsubmit=async e=>{e.preventDefault();const text=input.value.trim();if(!text||input.disabled)return;input.disabled=true;say('Sending…');
+   const err=await svDM(s.author_id,'↩️ Replied to your story: '+text+svTag(s.id)).catch(x=>x.message);if(!live())return;
+   input.disabled=false;if(err)return say(err);svComment(page,input,text);svPlane(page,input);input.value='';input.blur();say('Sent to '+who.split(' ')[0]);resume()}}
+ async function share(){hold(true);const ids=(typeof fr!=='undefined'?fr:[]).filter(f=>f.status==='accepted').map(f=>f.requester===me.id?f.addressee:f.requester).filter(u=>u!==s.author_id);
+  sheet.hidden=false;sheet.innerHTML='<h3>Send to</h3><div>Loading…</div><button type="button" data-x>Cancel</button>';
+  const{data}=ids.length?await sb.from('profiles').select('id,name').in('id',ids).order('name'):{data:[]};if(!live())return;
+  sheet.querySelector('div').innerHTML=(data||[]).map(p=>`<button type="button" data-to="${p.id}">${esc(p.name)}<span>Send</span></button>`).join('')||'<p>Add friends to share stories with them.</p>'}
+ let start=null,held=false,skip=false,press;
+ d.onpointerdown=e=>{skip=false;if(e.target.closest('button,input,footer,.sv-share'))return start=null;start=[e.clientX,e.clientY];held=false;press=setTimeout(()=>{held=true;hold(true)},300)};
+ d.onpointerup=d.onpointercancel=e=>{clearTimeout(press);if(!start)return;const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)){skip=true;return dx<0?nextPerson():prevPerson()}
+  if(dy>90){skip=true;return d.close()}
+  if(held){skip=true;resume()}};
+ d.onclick=async e=>{const t=e.target;if(skip){skip=false;return}
+  if(t.closest('.sv-share')){const to=t.closest('[data-to]');if(t.closest('[data-x]')){sheet.hidden=true;return resume()}
+   if(to&&!to.disabled){to.disabled=true;const err=await svDM(to.dataset.to,`📤 Shared ${who}’s story`+svTag(s.id)).catch(x=>x.message);if(!live())return;
+    if(err){to.disabled=false;say(err)}else{svPlane(page,to.querySelector('span'));to.querySelector('span').innerHTML='Sent <svg class="sv-tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>'}}return}
+  if(t.closest('[data-snd]')){v.muted=false;v.play();t.closest('[data-snd]').hidden=true;return}
+  if(t.closest('[data-share]'))return share();
+  if(t.closest('[data-like]')){const on=heart.getAttribute('aria-pressed')!=='true';paint(on);if(on){const p=q('.sv-pop');p.classList.remove('go');void p.offsetWidth;p.classList.add('go');svHearts(page,heart)}
+   const{error}=await sb.rpc('like_story',{p_id:String(s.id),p_on:on});if(error&&live()){paint(!on);say('Could not save your like.')}return}
+  if(t.closest('[data-rep]')){if(!confirm('Report this status to the admin?'))return;const{error}=await sb.rpc('report_story',{p_id:String(s.id)});return say(error?'Could not report. Please try again.':'Reported. Thank you.')}
+  if(t.closest('[data-del]')){if(!confirm('Delete this story?'))return;const{data,error}=await sb.from('stories').delete().eq('id',s.id).select();if(error||!data?.length)return say('Couldn’t delete this story.');drop(s.image_url);d.close();return route()}
+  if(t.closest('footer'))return;
+  if(t.closest('button'))return d.close();
+  showStory(list,e.clientX-d.getBoundingClientRect().left<d.clientWidth*.3?Math.max(0,i-1):i+1)}}
 async function comments(){const{data}=await sb.from('post_comments').select('*,user:profiles!post_comments_user_fkey(name)').eq('post_id',cmPost.id).order('created_at').limit(100);
  $('#cl').innerHTML=(data||[]).map(c=>`<div><b>${esc(c.user?.name||'Classmate')}</b> ${esc(c.body)}</div>`).join('')||'<div class="note">No comments yet.</div>'}
 $('#feed').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,p=posts.find(x=>x.id===t.closest('.post')?.dataset.id);
  if(sample)return toast('This is a sample. Run flowspeek-feed.sql to go live.');
  if(a==='add')return $('#sfile').click();
- if(a==='story')return showStory(stories.filter(s=>s.author_id===t.dataset.u),0);
+ if(a==='story'){   /* one queue in tray order, so the next person's story follows automatically */
+  const order=[...document.querySelectorAll('#feed .stories [data-a="story"]')].map(b=>b.dataset.u),queue=order.flatMap(u=>stories.filter(s=>s.author_id===u));
+  return showStory(queue,queue.findIndex(s=>s.author_id===t.dataset.u))}
  if(a==='comment'){cmPost=p;$('#cl').innerHTML='';$('#cm').showModal();return comments()}
  if(a==='like'||a==='save'){const key=a==='like'?'liked':'saved',on=!p[key],flip=v=>{p[key]=v;if(a==='like')p.n[0]+=v?1:-1;t.closest('.post').outerHTML=card(p)},tb=sb.from('post_'+a+'s');flip(on);
   const{error}=await(on?tb.insert({post_id:p.id,user_id:me.id}):tb.delete().eq('post_id',p.id).eq('user_id',me.id));if(error){p[key]=on;toast('That didn’t save. Try again.');loadFeed()}return}
@@ -1133,8 +1295,12 @@ $('#pf2').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),b
   if(ad&&!f.get('sponsor').trim())throw new Error('Enter the sponsor name.');
   const{error}=await sb.from('posts').insert({author_id:me.id,body,image_url:await upload(f.get('pic'),'post'),location:f.get('location').trim()||null,is_ad:ad,sponsor_name:ad?f.get('sponsor').trim():null,link_url:ad&&f.get('link')||null,sponsor_logo_url:ad?await upload(f.get('logo'),'logo'):null});
   if(error)throw error;e.target.reset();$('#adf').hidden=true;$('#pc').close();toast('Posted.');loadFeed()}catch(err){toast(err.message)}b.disabled=false};
-$('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
- try{const{error}=await sb.from('stories').insert({author_id:me.id,image_url:await upload(f,'story')});if(error)throw error;toast('Story added. It disappears after 24 hours.');route()}catch(err){toast(err.message)}};
+let posting=false;
+$('#sfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||posting)return;
+ const video=f.type.startsWith('video/'),AC=window.AudioContext||window.webkitAudioContext,ac=video&&AC?new AC():null;posting=true;
+ try{if(video)await videoRoom();const url=video?await uploadVideo(f,ac):await upload(f,'story');
+  const{error}=await sb.from('stories').insert({author_id:me.id,image_url:url});if(error){drop(url);throw error}toast('Story added. It disappears after 24 hours.');route()}
+ catch(err){toast(err.message)}finally{posting=false;ac?.close()}};
 $('#cmf').onsubmit=async e=>{e.preventDefault();const i=e.target.c,body=i.value.trim();if(!body)return;const{error}=await sb.from('post_comments').insert({post_id:cmPost.id,user_id:me.id,body});if(error)return toast(error.message);i.value='';await comments();loadFeed()};
 
 /* ---------- profile page ---------- */
@@ -1162,7 +1328,7 @@ async function loadProfile(id){
  const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${PI[k]}</svg>`;
  const acts=own?`<button data-p="edit">${icon('edit')}Edit Profile</button><button data-p="req">${icon('req')}Requests</button>${(ad.data?.length||lockAdmin)?'<button data-bzad="1">📢 Ad approvals<span class="bzn" hidden></span></button>':''}${!p.verified?'<button data-vf="1">🎓 Verify you’re a student</button>':''}${lockAdmin?'<button data-vfadm="1">✅ Student verifications</button>':''}`
   :rel==='friend'?`<button data-p="msg" data-u="${id}">Message</button>`:`<button data-p="follow" data-u="${id}" ${rel==='sent'?'disabled':''}>${rel==='sent'?'Requested':'Follow'}</button>`;
- const hl=(own?'<button data-p="add"><span>+</span>Add Story</button>':'')+mine.map((s,i)=>`<button data-p="story" data-i="${i}"><span style="background-image:url(${safe(s.image_url)})"></span>Story-${i+1}</button>`).join('');
+ const hl=(own?'<button data-p="add"><span>+</span>Add Story</button>':'')+mine.map((s,i)=>`<button data-p="story" data-i="${i}"><span style="${isVid(s.image_url)?'background:#3b1f8f;color:#fff;display:grid;place-items:center':`background-image:url(${safe(s.image_url)})`}">${isVid(s.image_url)?'▶':''}</span>Story-${i+1}</button>`).join('');
  box.innerHTML=`<div class="p-h"><div class="p-av ${own||online.has(id)?'on':''}">${face(p,p.name)}</div><div><h2>${esc(p.name)}${ad.data?.length||p.verified?'<span class="vf" title="Verified">✓</span>':''}</h2><div class="p-st"><div><b>${num(pc.count||0)}</b>Posts</div><button ${own?'data-p="friends"':''}><b>${typeof friends==='number'?num(friends):friends}</b>Friends</button></div></div></div>
  <p class="p-bio">${esc(p.bio||(own?'Add a bio from Edit Profile ✨':''))}</p>${sub?`<p class="p-sub">${esc(sub)}</p>`:''}${p.interests?`<p class="p-sub">${esc(p.interests)}</p>`:''}
  <div class="p-act">${acts}</div>${hl?`<div class="p-hl">${hl}</div>`:''}
@@ -1236,7 +1402,7 @@ const TURN=null;
 var CALLS_ON=true;   /* STUN only: free, but some networks will not connect. Set TURN above to fix that. */
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun.cloudflare.com:3478']}].concat(TURN?[TURN]:[]),
  iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'};
-const VCAP={hi:{br:2500000,fps:30,scale:1},lo:{br:600000,fps:15,scale:2}},ABR=64000;
+const VCAP={hi:{br:1200000,fps:30,scale:1},lo:{br:400000,fps:20,scale:2}},ABR=32000;
 let call=null,inbox=null,ringCtx=null,ringI=null,tickT=null;
 const cap=w=>w[0].toUpperCase()+w.slice(1),dur=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 const chanReady=ch=>new Promise((ok,no)=>ch.subscribe(s=>{if(s==='SUBSCRIBED')ok(ch);else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')no(new Error('Could not connect. Check your internet.'))}));
@@ -1244,7 +1410,7 @@ const joinSig=id=>chanReady(sb.channel('call:'+id).on('broadcast',{event:'sig'},
 const sendSig=p=>call&&call.sig&&call.sig.send({type:'broadcast',event:'sig',payload:p});
 const media=async v=>{
  const a={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1,sampleRate:48000};
- const vid={facingMode:'user',width:{ideal:1280,min:640},height:{ideal:720,min:360},frameRate:{ideal:30,max:30}};
+ const vid={facingMode:'user',width:{ideal:960},height:{ideal:540},frameRate:{ideal:30,max:30}};
  try{return await navigator.mediaDevices.getUserMedia({audio:a,video:v?vid:false})}
  catch(e){if(e&&(e.name==='OverconstrainedError'||e.name==='TypeError'))return navigator.mediaDevices.getUserMedia({audio:true,video:v?{facingMode:'user'}:false});throw e}};
 // Opus tuned for speech: mono, in-band FEC (survives packet loss), no DTX (no clipped words), 64 kbps, 10 ms packets (low latency)
@@ -1257,7 +1423,7 @@ async function localDesc(kind){const pc=call.pc,d=kind==='offer'?await pc.create
 async function tuneSenders(){const c=call;if(!c||!c.pc)return;
  for(const sn of c.pc.getSenders()){if(!sn.track)continue;try{const p=sn.getParameters();if(!p.encodings||!p.encodings.length)p.encodings=[{}];const e=p.encodings[0];
   if(sn.track.kind==='audio'){e.maxBitrate=ABR;e.priority='high';e.networkPriority='high'}
-  else{e.maxBitrate=VCAP.hi.br;e.maxFramerate=VCAP.hi.fps;e.scaleResolutionDownBy=1;e.priority='medium';p.degradationPreference='balanced'}
+  else{e.maxBitrate=VCAP.hi.br;e.maxFramerate=VCAP.hi.fps;e.scaleResolutionDownBy=1;e.priority='medium';p.degradationPreference='maintain-framerate'}
   await sn.setParameters(p)}catch(x){console.warn('tune',x)}}}
 async function setVideoCap(low){const c=call;if(!c||!c.pc)return;const sn=c.pc.getSenders().find(x=>x.track&&x.track.kind==='video');if(!sn)return;
  try{const p=sn.getParameters();if(!p.encodings||!p.encodings.length)return;const k=low?VCAP.lo:VCAP.hi,e=p.encodings[0];e.maxBitrate=k.br;e.maxFramerate=k.fps;e.scaleResolutionDownBy=k.scale;await sn.setParameters(p);c.low=low}catch{}}
@@ -1266,7 +1432,7 @@ async function qualityTick(){const c=call;if(!c||!c.pc||c.state!=='live')return;
   st.forEach(r=>{if(r.type==='candidate-pair'&&r.nominated&&r.state==='succeeded'&&r.currentRoundTripTime!=null)rtt=r.currentRoundTripTime*1000;
    if(r.type==='inbound-rtp'){lost+=r.packetsLost||0;tot+=(r.packetsReceived||0)+(r.packetsLost||0)}});
   const dl=lost-(c.pl||0),dt=tot-(c.pt||0);c.pl=lost;c.pt=tot;const lr=dt>0?Math.max(0,dl)/dt:0;
-  const q=(rtt!=null&&rtt>450)||lr>.08?0:(rtt!=null&&rtt>220)||lr>.03?1:2;c.q=q;$('#cq').dataset.q=q;
+  const q=(rtt!=null&&rtt>400)||lr>.08?0:(rtt!=null&&rtt>220)||lr>.03?1:2;c.q=q;$('#cq').dataset.q=q;
   c.bad=q===0?(c.bad||0)+1:0;c.good=q===2?(c.good||0)+1:0;
   if(c.video&&!c.low&&c.bad>=2){await setVideoCap(true);toast('Weak connection: lowering video quality to keep the call smooth.')}
   else if(c.video&&c.low&&c.good>=4)await setVideoCap(false)}catch{}}
@@ -1290,10 +1456,12 @@ async function startCall(video){
  call={id,peer:{id:peer.id,name,avatar_url:peer.avatar_url},video,dir:'out',room,state:'ring',ice:[],mic:true,cam:video,rcam:video,facing:'user'};
  const c=call;showCall();startRing(true);
  try{
-  c.local=await media(video);if(call!==c)return c.local.getTracks().forEach(t=>t.stop());
-  attachLocal();
-  c.sig=await joinSig(id);if(call!==c)return;
-  c.inb=await chanReady(sb.channel('inbox:'+peer.id));if(call!==c)return;
+  c.sigP=joinSig(id).then(ch=>c.sig=ch);
+  const inbP=chanReady(sb.channel('inbox:'+peer.id)).then(ch=>c.inb=ch);
+  const local=await media(video);if(call!==c)return local.getTracks().forEach(t=>t.stop());
+  c.local=local;attachLocal();
+  await Promise.all([c.sigP,inbP]);if(call!==c)return;
+  makePC();
   c.inb.send({type:'broadcast',event:'invite',payload:{id,from:me.id,name:me.name,avatar:me.avatar_url||null,video,room}});
   c.timer=setTimeout(()=>{if(call===c&&c.state==='ring'){sendSig({t:'end'});c.inb.send({type:'broadcast',event:'cancel',payload:{id}});logCall('missed');finish('No answer')}},45000);
  }catch(e){if(call===c)finish(mediaErr(e,video))}}
@@ -1302,18 +1470,19 @@ function onInvite(p){
  if(call||!CALLS_ON){const c=sb.channel('call:'+p.id);chanReady(c).then(()=>{c.send({type:'broadcast',event:'sig',payload:{t:'busy'}});setTimeout(()=>sb.removeChannel(c),1500)}).catch(()=>{});return}
  call={id:p.id,peer:{id:p.from,name:p.name||'Classmate',avatar_url:p.avatar},video:!!p.video,dir:'in',room:p.room,state:'ring',ice:[],mic:true,cam:!!p.video,rcam:!!p.video,facing:'user'};
  const c=call;showCall();startRing(false);
+ c.sigP=joinSig(c.id).then(ch=>c.sig=ch);c.sigP.catch(()=>{});
  c.timer=setTimeout(()=>{if(call===c&&c.state==='ring')declineCall()},45000)}
 
 async function acceptCall(){
  const c=call;if(!c||c.state!=='ring'||c.dir!=='in')return;
  stopRing();clearTimeout(c.timer);c.state='connecting';paintCall();
  try{
-  c.local=await media(c.video);if(call!==c)return c.local.getTracks().forEach(t=>t.stop());
-  attachLocal();c.sig=await joinSig(c.id);if(call!==c)return;
+  const local=await media(c.video);if(call!==c)return local.getTracks().forEach(t=>t.stop());
+  c.local=local;attachLocal();await c.sigP;if(call!==c)return;
   makePC();sendSig({t:'accept'});
- }catch(e){try{c.sig=c.sig||await joinSig(c.id);sendSig({t:'decline'})}catch{}if(call===c)finish(mediaErr(e,c.video))}}
+ }catch(e){try{await c.sigP;c.sig.send({type:'broadcast',event:'sig',payload:{t:'decline'}})}catch{}if(call===c)finish(mediaErr(e,c.video))}}
 
-function declineCall(){const c=call;if(!c)return;sendSig({t:'decline'});if(!c.sig){const s=sb.channel('call:'+c.id);chanReady(s).then(()=>{s.send({type:'broadcast',event:'sig',payload:{t:'decline'}});setTimeout(()=>sb.removeChannel(s),1500)}).catch(()=>{})}finish()}
+function declineCall(){const c=call;if(!c)return;(c.sigP||joinSig(c.id)).then(ch=>ch.send({type:'broadcast',event:'sig',payload:{t:'decline'}})).catch(()=>{});finish()}
 
 function hang(msg){const c=call;if(!c)return;
  if(c.dir==='out'&&c.state==='ring'){c.inb&&c.inb.send({type:'broadcast',event:'cancel',payload:{id:c.id}});sendSig({t:'end'});logCall('missed')}
@@ -1326,7 +1495,7 @@ function makePC(){
  pc.onicecandidate=e=>e.candidate&&sendSig({t:'ice',c:e.candidate.toJSON()});
  pc.ontrack=e=>{const v=$('#rv');if(v.srcObject!==e.streams[0])v.srcObject=e.streams[0];v.play().catch(()=>{})};
  pc.onconnectionstatechange=()=>{if(call!==c)return;const s=pc.connectionState;
-  if(s==='connected'){clearTimeout(c.dc);if(c.state!=='live'){c.state='live';c.t0=Date.now();paintCall();tickT=setInterval(paintCall,1000);tuneSenders();c.qt=setInterval(qualityTick,3000);keepAwake()}}
+  if(s==='connected'){clearTimeout(c.dc);if(c.state!=='live'){c.state='live';c.t0=Date.now();paintCall();tickT=setInterval(paintCall,1000);tuneSenders();c.qt=setInterval(qualityTick,2000);keepAwake()}}
   else if(s==='disconnected'){clearTimeout(c.dc);clearTimeout(c.rs);
    if(c.dir==='out')c.rs=setTimeout(async()=>{if(call===c&&pc.connectionState!=='connected'){try{pc.restartIce();await localDesc('offer');sendSig({t:'offer',d:pc.localDescription})}catch{}}},2500);
    c.dc=setTimeout(()=>{if(call===c&&pc.connectionState!=='connected')hang('Connection lost')},20000)}
@@ -1336,7 +1505,7 @@ async function flushIce(){const c=call;for(const x of c.ice.splice(0))try{await 
 async function onSig(p){
  const c=call;if(!c)return;
  switch(p.t){
-  case 'accept':if(c.dir==='out'&&c.state==='ring'){clearTimeout(c.timer);stopRing();c.state='connecting';paintCall();makePC();
+  case 'accept':if(c.dir==='out'&&c.state==='ring'){clearTimeout(c.timer);stopRing();c.state='connecting';paintCall();if(!c.pc)makePC();
    await localDesc('offer');sendSig({t:'offer',d:c.pc.localDescription})}break;
   case 'offer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce();await localDesc('answer');sendSig({t:'answer',d:c.pc.localDescription})}break;
   case 'answer':if(c.pc){await c.pc.setRemoteDescription(p.d);await flushIce()}break;
@@ -1355,7 +1524,7 @@ function finish(msg){const c=call;if(!c)return;call=null;
  clearTimeout(c.timer);clearTimeout(c.dc);clearTimeout(c.rs);clearInterval(c.qt);clearInterval(tickT);stopRing();try{wake&&wake.release()}catch{}wake=null;
  c.local&&c.local.getTracks().forEach(t=>t.stop());try{c.pc&&c.pc.close()}catch{}
  $('#rv').srcObject=null;$('#lv').srcObject=null;$('#call').hidden=true;document.body.classList.remove('incall');
- setTimeout(()=>{c.sig&&sb.removeChannel(c.sig);c.inb&&sb.removeChannel(c.inb)},700);
+ setTimeout(()=>{(c.sigP||Promise.resolve(c.sig)).then(ch=>ch&&sb.removeChannel(ch)).catch(()=>{});c.inb&&sb.removeChannel(c.inb)},700);
  if(msg)toast(msg)}
 
 /* call UI */
@@ -1734,7 +1903,7 @@ const _am=addMsg;
 addMsg=function(m){if(!m.body?.startsWith('e2e:'))return _am(m);_am({...m,body:'🔒 …'});
  const box=$('#msgs'),span=box.lastElementChild.querySelector('span:not(.who)');
  if(!E.k){span.textContent='🔒 Locked on this device. Tap for options';span.onclick=()=>ensureKeys(true);return}
- decode(m).then(async x=>{span.textContent=x.text;if(m.sender!==me.id)E.log.set(m.id,x);
+ decode(m).then(async x=>{span.textContent=x.text;storyLink(span,x.text);if(m.sender!==me.id)E.log.set(m.id,x);
   if(x.p){const img=new Image();img.alt='Shared image';img.onload=()=>box.scrollTop=box.scrollHeight;span.before(img);img.src=await photoURL(x.p)}box.scrollTop=box.scrollHeight})
  .catch(()=>span.textContent='🔒 Can’t read this on this device')};
 
