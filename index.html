@@ -855,14 +855,22 @@ $('#af').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),pw
    if(!/^[6-9]\d{9}$/.test(phone))throw new Error('Enter a valid 10-digit phone number.');
    const{data:taken,error:ce}=await sb.rpc('identity_check',{p_phone:phone});if(ce)throw ce;
    if(taken)throw new Error(TAKEN);
-   try{const r=await sb.rpc('name_available',{p_name:name});if(!r.error&&r.data===false)throw new Error(TAKEN_NAME)}catch(x){if(x.message===TAKEN_NAME)throw x}
-   const{data,error}=await sb.auth.signUp({email:mail(h),password:pw,options:{data:{name,roll,phone}}});if(error)throw error;
+   let free=true,data=null;
+   try{const r=await sb.rpc('name_available',{p_name:name});free=!(!r.error&&r.data===false)}catch{}
+   if(free){const r=await sb.auth.signUp({email:mail(h),password:pw,options:{data:{name,roll,phone}}});
+    if(!r.error)data=r.data;else if(!/already registered/i.test(r.error.message))throw r.error}
+   if(!data){   /* name is held: resume ONLY if it is this person's own unfinished signup (same password, no phone saved yet) */
+    const{data:s,error:se}=await sb.auth.signInWithPassword({email:mail(h),password:pw});
+    if(se)throw new Error(TAKEN_NAME);
+    const{data:mp,error:pe}=await sb.rpc('my_profile'),row=Array.isArray(mp)?mp[0]:mp;
+    if(pe||row?.phone||s.user.user_metadata?.role==='business'){await sb.auth.signOut();throw new Error(TAKEN_NAME)}
+    data=s}
    if(!data.session)throw new Error('Turn off "Confirm email" in Supabase Auth > Providers > Email, then try again.');
    const{error:ue}=await sb.rpc('finish_signup',{p_name:name,p_phone:phone});
    if(ue){await sb.auth.signOut();throw new Error(/roll_not_allowed/i.test(ue.message)?NOT_LISTED:/duplicate|unique/i.test(ue.message)?TAKEN:ue.message)}
    await window.fsRecordConsent?.()}
   await boot()
- }catch(err){toast(/invalid login/i.test(err.message)?'Name or password is wrong.':/already|registered/i.test(err.message)?'That name is already taken. Add your surname or a number.':/rate limit/i.test(err.message)?'Supabase is trying to send a confirmation email. Turn off "Confirm email" in Supabase Auth > Providers > Email.':/identity_check|finish_signup|function|column|schema cache/i.test(err.message)?'Run flowspeek_students_v2.sql in Supabase first.':err.message)}
+ }catch(err){console.error('Auth failed:',err);toast(/invalid login/i.test(err.message)?'Name or password is wrong.':/user already registered/i.test(err.message)?'That name is already taken. Add your surname or a number.':/rate limit/i.test(err.message)?'Supabase is trying to send a confirmation email. Turn off "Confirm email" in Supabase Auth > Providers > Email.':/identity_check|finish_signup|function|column|schema cache/i.test(err.message)?'Run flowspeek_students_v2.sql in Supabase first.':err.message)}
  b.disabled=false};
 $('#so').onclick=()=>sb.auth.signOut().then(()=>{history.replaceState(null,'',location.pathname);location.reload()});
 
