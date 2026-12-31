@@ -1228,12 +1228,12 @@ onpopstate=route;
 
 /* ---------- calls: WebRTC, signalling over Supabase Realtime broadcast (no tables needed) ---------- */
 // Add a TURN server below if calls fail between some mobile networks (STUN alone can't cross strict NATs).
-/* === CALLS ARE OFF UNTIL YOU SET A TURN SERVER ===
+/* === OPTIONAL TURN SERVER ===
    STUN alone fails on many mobile networks and college Wi-Fi, so calls would ring and never connect.
    Get TURN details from a provider (Metered, Cloudflare, Twilio) or your own coturn, then replace null with:
    {urls:['turn:YOUR_HOST:3478','turn:YOUR_HOST:443?transport=tcp'],username:'USER',credential:'PASS'}   */
 const TURN=null;
-var CALLS_ON=!!TURN;
+var CALLS_ON=true;   /* STUN only: free, but some networks will not connect. Set TURN above to fix that. */
 const ICE={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun2.l.google.com:19302','stun:stun.cloudflare.com:3478']}].concat(TURN?[TURN]:[]),
  iceCandidatePoolSize:4,bundlePolicy:'max-bundle',rtcpMuxPolicy:'require'};
 const VCAP={hi:{br:2500000,fps:30,scale:1},lo:{br:600000,fps:15,scale:2}},ABR=64000;
@@ -1330,7 +1330,7 @@ function makePC(){
   else if(s==='disconnected'){clearTimeout(c.dc);clearTimeout(c.rs);
    if(c.dir==='out')c.rs=setTimeout(async()=>{if(call===c&&pc.connectionState!=='connected'){try{pc.restartIce();await localDesc('offer');sendSig({t:'offer',d:pc.localDescription})}catch{}}},2500);
    c.dc=setTimeout(()=>{if(call===c&&pc.connectionState!=='connected')hang('Connection lost')},20000)}
-  else if(s==='failed')hang('Could not connect the call. A TURN server may be needed on this network.')}}
+  else if(s==='failed')hang('Could not connect the call. Try again on a different network or Wi-Fi.')}}
 
 async function flushIce(){const c=call;for(const x of c.ice.splice(0))try{await c.pc.addIceCandidate(x)}catch{}}
 async function onSig(p){
